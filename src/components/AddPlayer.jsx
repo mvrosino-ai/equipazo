@@ -22,7 +22,7 @@ export default function AddPlayer({ sport, g, onDone, onClose }) {
   return (
     <Sheet onClose={onClose}>
       <h2>Cargar jugador</h2>
-      <p className="small muted">Para el pibe del club del barrio o el que nos falta. Se guarda en tu teléfono{hasCommunity ? ' y nos llega para sumarlo a la base' : ''}.</p>
+      <p className="sub">Para el pibe del club del barrio o el que nos falta. Se guarda en tu teléfono{hasCommunity ? ' y nos llega para sumarlo a la base' : ''}.</p>
       <div className="stack" style={{ marginTop: 12 }}>
         <input placeholder="Nombre y apellido *" value={f.n} onChange={set('n')} />
         <div className="grid2">

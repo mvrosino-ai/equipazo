@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useDeferredValue } from 'react'
 import { loadPlayers, stopListening, playsFor, norm, ERAS, eraLabel, status, countries } from '../lib/data.js'
 import { FORMATIONS, BENCH, ROLES, ROLE_NAME, BUDGET, fits } from '../lib/rules.js'
 import { store } from '../lib/store.js'
-import { Chips, initials, short, toast } from './ui.jsx'
+import { Chips, Jersey, Icon, short, toast } from './ui.jsx'
 import PlayerSheet from './PlayerSheet.jsx'
 import ShareSheet, { teamSubtitle } from './ShareSheet.jsx'
 import AddPlayer from './AddPlayer.jsx'
@@ -79,6 +79,7 @@ export default function Builder({ initial, onBack }) {
     if (!tg) return toast('Equipo completo. Tocá un lugar para cambiarlo.')
     if (tg.k === 'dt') n.dt = p; else n[tg.k][tg.i] = p
     setT(n); setActive(null); setSheet(null); setQ('')
+    if (tg.k === 'xi' && n.xi.every(Boolean) && !t.xi.every(Boolean)) toast('¡Once completo! Ya podés compartirlo')
   }
   function removeP(p) {
     setT({ ...t, xi: t.xi.map(x => (x?.id === p.id ? null : x)), bench: t.bench.map(x => (x?.id === p.id ? null : x)), dt: t.dt?.id === p.id ? null : t.dt })
@@ -99,58 +100,77 @@ export default function Builder({ initial, onBack }) {
   }
   function save() { store.saveTeam({ ...t, updated: Date.now() }); toast('Equipo guardado en “Mis equipos”') }
   const full = t.xi.filter(Boolean).length
+  const missing = t.xi.findIndex(x => !x)
 
   return (
     <>
       <div className="top">
-        <button className="icon" onClick={onBack} aria-label="Volver">←</button>
-        <input value={t.name} onChange={e => setT({ ...t, name: e.target.value })} style={{ fontFamily: 'var(--head)', fontWeight: 700, fontSize: 17, border: 0, background: 'transparent', padding: '6px 0' }} />
+        <button className="icon" onClick={onBack} aria-label="Volver"><Icon name="back" stroke={2.4} /></button>
+        <input aria-label="Nombre del equipo" value={t.name} onChange={e => setT({ ...t, name: e.target.value })} style={{ fontFamily: 'var(--head)', fontWeight: 800, fontSize: 19, border: 0, background: 'transparent', padding: '6px 0', flex: 1, minWidth: 0 }} />
         <button className="btn sm" onClick={() => { save(); setShare(true) }} disabled={!full}>Compartir</button>
       </div>
-      <div className="pad small muted" style={{ marginTop: 2 }}>{teamSubtitle(t)} · {full}/{slots.length}{budget ? ` · ${spent}/${budget} pts` : ''}</div>
-      {budget > 0 && <div className="pad" style={{ marginTop: 6 }}><div className="meter"><i style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} /></div></div>}
+      <div className="pad row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
+        <span className="small muted" style={{ fontWeight: 700 }}>{teamSubtitle(t)}</span>
+        <span className="count">{full} de {slots.length}</span>
+      </div>
+      {budget > 0 && <div className="pad" style={{ marginBottom: 10 }}>
+        <div className="row tiny" style={{ justifyContent: 'space-between', fontWeight: 800, color: 'var(--muted)', marginBottom: 6 }}><span>Presupuesto</span><span>{spent} / {budget} pts</span></div>
+        <div className="meter"><i style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} /></div>
+      </div>}
       <Chips items={Object.keys(FORMATIONS[t.sport]).map(f => [f, f])} value={t.formation} onChange={f => f && setFormation(f)} />
       <div className={'field ' + t.sport}>
-        <div className="lines" />
+        <div className="lines"><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /></div>
         {slots.map((s, i) => {
           const p = t.xi[i]; const on = active?.k === 'xi' && active.i === i
           return (
-            <button key={i} className={'slot' + (p ? ' full' : '') + (on ? ' active' : '')} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => tapSlot('xi', i, p)}>
-              <span className="dot">{p ? initials(p.n) : t.sport === 'futbol' ? s.role : s.role.slice(0, 3)}</span>
-              <span className="nm">{p ? short(p.n) : ROLE_NAME[s.role] || s.role}</span>
+            <button key={i + (p ? p.id : '')} className={'slot' + (p ? ' full' : '') + (on ? ' active' : '')} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => tapSlot('xi', i, p)} aria-label={p ? p.n : `Elegir ${ROLE_NAME[s.role] || s.role}`}>
+              {p ? <Jersey n={p.x?.num || slots.length - i} kind={s.role === 'ARQ' ? 'gk' : ''} /> : <span className="plus">+</span>}
+              <span className="nm">{p ? short(p.n) : on ? '¿Quién va?' : ROLE_NAME[s.role] || s.role}</span>
             </button>
           )
         })}
       </div>
+      <div className={'tip' + (missing < 0 ? ' done' : '')}>
+        <span>{missing < 0 ? '✓' : '!'}</span>
+        <span>{missing >= 0 ? <><b>Te falta: {(ROLE_NAME[slots[missing].role] || slots[missing].role).toLowerCase()}.</b> Tocá el lugar vacío y elegilo abajo.</>
+          : (t.dt && t.bench.every(Boolean)) ? <><b>¡Qué equipazo!</b> Ya podés compartirlo.</> : <><b>¡Titulares completos!</b> Sumá suplentes y DT, o compartilo ya.</>}</span>
+      </div>
+      <div className="label" style={{ marginTop: 6, padding: '6px 18px 8px' }}>Banco y DT · {t.bench.filter(Boolean).length} de {t.bench.length} suplentes</div>
       <div className="bench">
-        <button className={'bslot' + (t.dt ? ' full' : '') + (active?.k === 'dt' ? ' active' : '')} onClick={() => tapSlot('dt', 0, t.dt)}><small>DT</small><b>{t.dt ? short(t.dt.n) : '+ Elegir'}</b></button>
-        {t.bench.map((p, i) => (
-          <button key={i} className={'bslot' + (p ? ' full' : '') + (active?.k === 'bench' && active.i === i ? ' active' : '')} onClick={() => tapSlot('bench', i, p)}>
-            <small>{t.sport === 'basket' && i === 0 ? '6° hombre' : `Suplente ${i + 1}`}</small><b>{p ? short(p.n) : '+'}</b>
-          </button>
-        ))}
+        <button className={'bslot' + (t.dt ? ' full' : '') + (active?.k === 'dt' ? ' active' : '')} onClick={() => tapSlot('dt', 0, t.dt)}>
+          {t.dt ? <><Jersey kind="dt" /><small>DT</small><b>{short(t.dt.n)}</b></> : <><span className="plus">+</span><small>DT</small></>}
+        </button>
+        {t.bench.map((p, i) => {
+          const lb = t.sport === 'basket' && i === 0 ? '6° hombre' : `Sup. ${i + 1}`
+          return (
+            <button key={i} className={'bslot' + (p ? ' full' : '') + (active?.k === 'bench' && active.i === i ? ' active' : '')} onClick={() => tapSlot('bench', i, p)}>
+              {p ? <><Jersey /><small>{lb}</small><b>{short(p.n)}</b></> : <><span className="plus">+</span><small>{lb}</small></>}
+            </button>
+          )
+        })}
       </div>
 
-      <div className="pad row" style={{ marginTop: 12 }}>
+      <div className="pad row" style={{ marginTop: 14, marginBottom: 8 }}>
         <input className="grow" placeholder={active ? `Buscar ${active.k === 'dt' ? 'DT' : active.k === 'xi' ? (ROLE_NAME[slots[active.i].role] || slots[active.i].role).toLowerCase() : 'suplente'}…` : 'Buscar jugador o club…'} value={q} onChange={e => setQ(e.target.value)} />
-        <button className="btn ghost sm" onClick={() => setAdding(true)}>+ Cargar</button>
+        <button className="btn ghost sm" style={{ borderRadius: 14, padding: '11px 14px' }} onClick={() => setAdding(true)}>+ Cargar</button>
       </div>
       {!active && <Chips items={[['', 'Todas'], ...ROLES[t.sport].map(r => [r, ROLE_NAME[r] || r])]} value={role} onChange={setRole} />}
       {t.mode !== 'epoca' && <Chips items={[['', 'Toda la historia'], ...[...ERAS].reverse().map(e => [e, eraLabel(e)])]} value={era} onChange={setEra} />}
       {['libre', 'epoca', 'presupuesto', 'club'].includes(t.mode) && ctry.length > 1 &&
         <Chips items={[['', 'Todos los países'], ...ctry.map(([c, n]) => [c, `${c} ${n}`])]} value={country} onChange={setCountry} />}
 
-      <div className="list">
-        {!all && <div className="empty">Cargando jugadores…</div>}
+      <div className="list" style={{ marginTop: 6 }}>
+        {!all && <div className="empty">Calentando a los jugadores…</div>}
         {all && results.length === 0 && <div className="empty"><b>No encontramos a nadie</b>Probá con otro filtro o cargalo vos con “+ Cargar”.</div>}
         {results.map(p => (
           <div key={p.id} className="pl">
-            <button className="av" onClick={() => setSheet(p)}>{initials(p.n)}</button>
+            <button className="av" onClick={() => setSheet(p)} aria-label={`Ver ficha de ${p.n}`}><Jersey kind={p.p === 'ARQ' ? 'gk' : p.p === 'DT' ? 'dt' : ''} /></button>
             <button className="grow" style={{ textAlign: 'left' }} onClick={() => setSheet(p)}>
-              <b>{p.n}</b><span>{[p.c, ROLE_NAME[p.p] || p.p, p.h && `${p.h} m`, status(p), p.t?.length ? `🏆 ${p.t.length}` : ''].filter(Boolean).join(' · ')}</span>
+              <b>{p.n}</b><span>{[ROLE_NAME[p.p] || p.p, p.c, p.h && `${p.h} m`, status(p)].filter(Boolean).join(' · ')}</span>
+              {p.t?.length > 0 && <span className="ach">{p.t.slice(0, 2).join(' · ')}{p.t.length > 2 ? ` · +${p.t.length - 2}` : ''}</span>}
             </button>
             {budget > 0 && <span className="price">{p.$ || 5}</span>}
-            <button className={'add' + (ids.has(p.id) ? ' in' : '')} onClick={() => (ids.has(p.id) ? removeP(p) : place(p))} aria-label="Agregar">{ids.has(p.id) ? '✓' : '+'}</button>
+            <button className={'add' + (ids.has(p.id) ? ' in' : '')} onClick={() => (ids.has(p.id) ? removeP(p) : place(p))} aria-label={ids.has(p.id) ? 'Quitar' : 'Agregar'}>{ids.has(p.id) ? '✓' : '+'}</button>
           </div>
         ))}
         {results.length === 80 && <p className="small muted" style={{ textAlign: 'center' }}>Mostramos los primeros 80. Buscá por nombre o filtrá para ver más.</p>}

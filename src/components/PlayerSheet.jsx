@@ -1,4 +1,4 @@
-import { Sheet, initials } from './ui.jsx'
+import { Sheet, Jersey } from './ui.jsx'
 import { status, eraLabel } from '../lib/data.js'
 import { ROLE_NAME } from '../lib/rules.js'
 
@@ -19,10 +19,14 @@ export default function PlayerSheet({ p, inTeam, onAdd, onRemove, onCompare, com
   const x = p.x || {}
   return (
     <Sheet onClose={onClose}>
-      <div className="row" style={{ marginBottom: 14 }}>
-        <div className="av" style={{ width: 54, height: 54, fontSize: 18 }}>{initials(p.n)}</div>
-        <div className="grow"><h2 style={{ fontSize: 22 }}>{p.n}</h2><div className="muted small">{[p.c, p.g === 'F' ? 'Femenino' : ''].filter(Boolean).join(' · ')}</div></div>
-      </div>
+      <div className="figu"><div>
+        <div className="av"><Jersey n={x.num || ''} kind={p.p === 'ARQ' ? 'gk' : p.p === 'DT' ? 'dt' : ''} /></div>
+        <div className="grow">
+          <div className="pos">{[ROLE_NAME[p.p] || p.p, p.c].filter(Boolean).join(' · ')}</div>
+          <h2>{p.n}</h2>
+          <div className="muted small" style={{ fontWeight: 700 }}>{[status(p), p.e && eraLabel(p.e), p.g === 'F' ? 'Femenino' : ''].filter(Boolean).join(' · ')}</div>
+        </div>
+      </div></div>
       <div className="kv">{facts(p).map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
       {p.t?.length > 0 && <><div className="label" style={{ padding: '14px 0 6px' }}>Títulos y logros</div>
         <div className="tags">{p.t.map(t => <span key={t} className={'tag' + (/Oro|Mundial|Copa|Campe/.test(t) ? ' gold' : '')}>{t}</span>)}</div></>}
@@ -30,10 +34,10 @@ export default function PlayerSheet({ p, inTeam, onAdd, onRemove, onCompare, com
         <div className="tags">{p.pr.map(t => <span key={t} className="tag">{t}</span>)}</div></>}
       {x.note && <p className="small" style={{ marginTop: 14 }}>{x.note}</p>}
       <p className="tiny muted" style={{ marginTop: 14 }}>Fuente: {(x.src || '').split(',').map(s => SRC[s] || s).join(' · ')}. ¿Algo mal? Usá “Sugerir corrección” en Info.</p>
-      <div className="row" style={{ marginTop: 14 }}>
+      <div className="row" style={{ marginTop: 16 }}>
         {inTeam ? <button className="btn ghost grow" onClick={onRemove}>Quitar del equipo</button>
           : onAdd && <button className="btn grow" onClick={onAdd}>Agregar al equipo</button>}
-        <button className="btn ghost" onClick={onCompare}>Comparar</button>
+        <button className="btn dark" onClick={onCompare}>Comparar</button>
       </div>
     </Sheet>
   )
@@ -44,9 +48,9 @@ function Compare({ a, b, onClose }) {
   const keys = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].filter(k => k !== 'País' || fa[k] !== fb[k])
   return (
     <Sheet onClose={onClose}>
-      <h2 style={{ marginBottom: 14 }}>Comparar</h2>
+      <h2 style={{ marginBottom: 14 }}>Mano a mano</h2>
       <div className="cmp">
-        <b className="r">{a.n}</b><span /> <b>{b.n}</b>
+        <b className="r ha">{a.n}</b><span className="c">vs</span><b className="hb">{b.n}</b>
         {keys.map(k => [<span key={k + 1} className="r">{fa[k] ?? '—'}</span>, <span key={k + 2} className="c">{k}</span>, <span key={k + 3}>{fb[k] ?? '—'}</span>])}
         <span className="r">{a.t?.length || 0}</span><span className="c">Títulos</span><span>{b.t?.length || 0}</span>
       </div>

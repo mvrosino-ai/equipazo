@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useDeferredValue } from 'react'
-import { loadPlayers, playsFor, norm, ERAS, eraLabel, status, countries } from '../lib/data.js'
+import { loadPlayers, stopListening, playsFor, norm, ERAS, eraLabel, status, countries } from '../lib/data.js'
 import { FORMATIONS, BENCH, ROLES, ROLE_NAME, BUDGET, fits } from '../lib/rules.js'
 import { store } from '../lib/store.js'
 import { Chips, initials, short, toast } from './ui.jsx'
@@ -28,7 +28,7 @@ export default function Builder({ initial, onBack }) {
   const [adding, setAdding] = useState(false)
   const [, bump] = useState(0)
 
-  useEffect(() => { loadPlayers(t.sport).then(setAll) }, [t.sport])
+  useEffect(() => { loadPlayers(t.sport, setAll).then(l => setAll(a => (a && a.length > l.length ? a : l))); return () => stopListening(t.sport, setAll) }, [t.sport])
   useEffect(() => { if (initial._resolve && all) setT(resolve(initial._raw, all, t.sport)) }, [all]) // equipos compartidos
   const slots = FORMATIONS[t.sport][t.formation]
   const chosen = [...t.xi, ...t.bench, t.dt].filter(Boolean)

@@ -98,7 +98,7 @@ function Setup({ init, onClose, onStart }) {
   const [list, setList] = useState([])
   useEffect(() => {
     setScope('')
-    if (mode === 'seleccion') loadPlayers(sport).then(all => setList(countries(all.filter(p => p.g === g)).map(([c, n]) => ({ v: c, l: c, s: `${n} jugadores` }))))
+    if (mode === 'seleccion') { const fill = all => setList(countries(all.filter(p => p.g === g)).map(([c, n]) => ({ v: c, l: c, s: `${n} jugadores` }))); loadPlayers(sport, fill).then(fill) }
     else if (mode === 'club') loadClubs().then(cs => setList(cs.filter(c => c.sport === sport && (c.g === g || g === 'M')).sort((a, b) => (a.country === 'Argentina' ? 0 : 1) - (b.country === 'Argentina' ? 0 : 1) || a.level - b.level)
       .map(c => ({ v: c.name, l: c.full, s: c.league || c.country }))))
     else if (mode === 'epoca') setList([...ERAS].reverse().map(e => ({ v: e, l: eraLabel(e) })))

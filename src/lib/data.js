@@ -6,18 +6,44 @@ const STOP = new Set(['club', 'atletico', 'ca', 'cs', 'fc', 'cd', 'de', 'del', '
 export const clubKey = (s = '') => norm(s).split(' ').filter(w => w && !STOP.has(w)).join(' ')
 
 const cache = {}
-export async function loadPlayers(sport) {
-  if (cache[sport]) return cache[sport]
-  const r = await fetch(`/data/players-${sport}.json`)
-  const raw = await r.json()
-  cache[sport] = raw.map((p, i) => ({
-    id: `${sport[0]}${i}`,
-    ...p,
-    k: norm(p.n),
-    ck: [p.a, ...(p.pr || [])].filter(v => v && v !== 'R').map(clubKey),
-  }))
-  return cache[sport]
+const listeners = {}
+function decode(raw, sport, offset) {
+  if (Array.isArray(raw)) return raw.map((p, i) => prep({ ...p }, sport, offset + i)) // formato viejo
+  const S = raw.s
+  return raw.r.map((r, i) => prep({ n: r[0], c: S[r[1]], p: r[2], h: r[3], a: S[r[4]], pr: r[5].map(j => S[j]), e: r[6], $: r[7], t: r[8], g: r[9], x: r[10] || {} }, sport, offset + i))
 }
+function prep(p, sport, i) {
+  p.id = `${sport[0]}${i}`
+  p.k = norm(p.n)
+  p.ck = [p.a, ...(p.pr || [])].filter(v => v && v !== 'R').map(clubKey)
+  return p
+}
+// Carga la base (rápida) y después, en segundo plano, el resto de la historia.
+export async function loadPlayers(sport, onMore) {
+  if (onMore) (listeners[sport] = listeners[sport] || new Set()).add(onMore)
+  if (cache[sport]) return cache[sport].list
+  if (!cache[sport + ':p']) {
+    cache[sport + ':p'] = fetch(`/data/players-${sport}.json`).then(r => r.json()).then(raw => {
+      const list = decode(raw, sport, 0)
+      cache[sport] = { list, full: false }
+      loadMeta().then(async meta => {
+        const n = meta?.parts?.[sport] || 0
+        let full = list
+        for (let i = 1; i <= n; i++) {
+          try {
+            const ex = await (await fetch(`/data/players-${sport}-${i}.json`)).json()
+            full = full.concat(decode(ex, sport, full.length))
+            cache[sport] = { list: full, full: i === n }
+            for (const f of listeners[sport] || []) f(full)
+          } catch { break }
+        }
+      })
+      return list
+    })
+  }
+  return cache[sport + ':p']
+}
+export function stopListening(sport, f) { listeners[sport]?.delete(f) }
 
 let clubsCache
 export async function loadClubs() {
@@ -27,14 +53,25 @@ export async function loadClubs() {
   return clubsCache
 }
 
-export async function loadMeta() {
-  try { return await (await fetch('/data/meta.json')).json() } catch { return null }
+let metaP
+export function loadMeta() {
+  metaP = metaP || fetch('/data/meta.json').then(r => r.json()).catch(() => null)
+  return metaP
 }
 
+// Coincidencia de club: exacta, o variantes del mismo nombre ("Boca" = "Boca Juniors"),
+// pero sin mezclar clubes distintos ("Independiente" ≠ "Independiente Medellín").
+const GENERIC = new Set(['juniors', 'jrs', 'avellaneda', 'almagro', 'buenos', 'aires', 'capital', 'federal', 'caba', 'arg', 'argentina', 'ba', 'sarsfield', 'old', 'boys', 'plate', 'ii', 'reserva', 'mar', 'plata', 'cordoba', 'rosario', 'mendoza', 'tucuman', 'santa', 'fe'])
 export function playsFor(p, club) {
   const k = clubKey(club)
   if (!k) return false
-  return p.ck.some(c => c && (c === k || (k.length >= 4 && (c.includes(k) || k.includes(c)))))
+  return p.ck.some(c => {
+    if (!c) return false
+    if (c === k) return true
+    if (k.startsWith(c + ' ') && c.length >= 4) return true // el dato usa el nombre corto
+    if (c.startsWith(k + ' ')) return c.slice(k.length + 1).split(' ').every(w => GENERIC.has(w))
+    return false
+  })
 }
 
 export const ERAS = ['1930', '1940', '1950', '1960', '1970', '1980', '1990', '2000', '2010', '2020']

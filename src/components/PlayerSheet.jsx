@@ -2,7 +2,7 @@ import { Sheet, initials } from './ui.jsx'
 import { status, eraLabel } from '../lib/data.js'
 import { ROLE_NAME } from '../lib/rules.js'
 
-const SRC = { manual: 'Curado a mano', seleccion: 'Selección (Wikipedia)', lpf2026: 'Plantel LPF 2026', lnb2026: 'Plantel LNB 26/27', lnbhist: 'Historia LNB', olympedia: 'Olympedia', mundiales: 'Mundiales FIFA', tm: 'Transfermarkt', nba: 'NBA', custom: 'Cargado por vos' }
+const SRC = { manual: 'Curado a mano', seleccion: 'Selección (Wikipedia)', lpf2026: 'Plantel LPF 2026', lnb2026: 'Plantel LNB 26/27', lnbhist: 'Historia LNB', olympedia: 'Olympedia', mundiales: 'Mundiales FIFA', tm: 'Transfermarkt', nba: 'NBA', espn: 'ESPN', fiba: 'Selecciones FIBA', clubes: 'Historia de clubes', squads: 'Planteles por temporada (footballsquads)', historia: 'Historia de clubes (worldfootball)', ligas: '49 ligas (RealGM)', registro: 'Registro FIBA', custom: 'Cargado por vos' }
 
 export function facts(p) {
   const x = p.x || {}
@@ -10,7 +10,7 @@ export function facts(p) {
     ['País', p.c], ['Posición', ROLE_NAME[p.p] || p.p || 'Sin dato (comodín)'], ['Altura', p.h && `${p.h} m`],
     ['Hoy', status(p) || 'Sin dato'], ['Época', p.e && eraLabel(p.e)], ['Valor', p.$ && `${p.$} pts`],
     ['Partidos Selección', x.caps], ['Goles Selección', x.goals], ['En la Selección', x.nt], ['Pie hábil', x.foot],
-    ['Camiseta', x.num], ['Juegos Olímpicos', x.games && x.games.replace(/,/g, ', ')], ['Mundiales', x.wc], ['NBA', x.nba], ['Nacimiento', x.born],
+    ['Camiseta', x.num], ['Juegos Olímpicos', x.games && x.games.replace(/,/g, ', ')], ['Mundiales', x.wc], ['NBA', x.nba], ['Selección (FIBA)', x.fiba], ['Torneos con la selección', x.torneos], ['Ligas', x.ligas], ['Nacimiento', x.born],
   ].filter(([, v]) => v !== undefined && v !== null && v !== '')
 }
 

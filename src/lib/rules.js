@@ -66,7 +66,7 @@ const CHALLENGES = [
   { t: 'Uruguay: el 11 celeste ideal', s: 'futbol', m: 'seleccion', sc: 'Uruguay' },
 ]
 export function weekly(date = new Date()) {
-  const start = new Date(date.getFullYear(), 0, 1)
+  const start = new Date(2025, 11, 29) // lunes: el desafío cambia cada lunes
   const wk = Math.floor((date - start) / 6048e5)
   return { ...CHALLENGES[wk % CHALLENGES.length], week: wk + 1 }
 }

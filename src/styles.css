@@ -72,7 +72,7 @@ a.btn { display: block; text-decoration: none }
 .art.futbol { background: repeating-linear-gradient(90deg, var(--pitch) 0 8px, var(--pitch2) 8px 16px) }
 .art.basket { background: repeating-linear-gradient(90deg, var(--court) 0 6px, var(--court2) 6px 12px) }
 .sport { padding: 0; overflow: hidden; text-align: left; background: var(--card); border-radius: 20px; box-shadow: var(--lift) }
-.sport .art { height: 92px; border-radius: 0; position: relative }
+.sport .art { height: 92px; border-radius: 0; position: relative; overflow: hidden }
 .sport .art::before, .sport .art::after { content: ''; position: absolute; border: 2px solid rgba(255,255,255,.7) }
 .sport .art.futbol::before { left: 50%; top: 50%; width: 46px; height: 46px; margin: -25px 0 0 -25px; border-radius: 50% }
 .sport .art.futbol::after { left: 50%; top: 0; bottom: 0; border-width: 0 0 0 2px }

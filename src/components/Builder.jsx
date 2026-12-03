@@ -35,6 +35,8 @@ export default function Builder({ initial, onBack }) {
   const ids = new Set(chosen.map(p => p.id))
   const spent = chosen.reduce((s, p) => s + (p.$ || 5), 0)
   const budget = t.mode === 'presupuesto' ? BUDGET[t.sport] : 0
+  const emptyXI = t.xi.filter(x => !x).length
+  const maxPrice = budget ? budget - spent - 5 * Math.max(0, emptyXI - (active?.k === 'xi' || !active ? 1 : 0)) : Infinity // reserva para completar los titulares
 
   const [wideSel, setWide] = useState(null) // null = automático
   const { base, home } = useMemo(() => {
@@ -58,11 +60,12 @@ export default function Builder({ initial, onBack }) {
       if (wantRole && !fits(p, wantRole)) return false
       if (era && p.e !== era) return false
       if (country && p.c !== country) return false
+      if (budget && !ids.has(p.id) && (p.$ || 5) > maxPrice) return false // solo lo que te alcanza
       return true
     })
     const score = p => (wide && homeIds.has(p.id) ? 500 : 0) + (wantRole === 'DT' && p.p === 'DT' ? 1000 : 0) + (wantRole && p.p === wantRole ? 50 : 0) + (p.$ || 0) + (p.x?.src?.includes('manual') ? 8 : 0) + (p.p ? 3 : 0)
     return r.sort((a, b) => score(b) - score(a)).slice(0, 80)
-  }, [pool, dq, wantRole, era, country, wide, homeIds])
+  }, [pool, dq, wantRole, era, country, wide, homeIds, maxPrice])
 
   const ctry = useMemo(() => countries(pool).slice(0, 40), [pool])
 

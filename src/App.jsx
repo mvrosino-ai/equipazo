@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SPORTS, MODES, weekly, BUDGET } from './lib/rules.js'
-import { loadPlayers, loadClubs, loadMeta, countries, ERAS, eraLabel, norm } from './lib/data.js'
+import { loadPlayers, stopListening, loadClubs, loadMeta, countries, ERAS, eraLabel, norm } from './lib/data.js'
 import { store, decodeTeam, hasCommunity, community } from './lib/store.js'
 import Builder, { newTeam } from './components/Builder.jsx'
 import { teamSubtitle } from './components/ShareSheet.jsx'
@@ -110,12 +110,17 @@ function Setup({ init, onClose, onStart }) {
   const [q, setQ] = useState('')
   const [list, setList] = useState([])
   useEffect(() => {
-    setScope('')
-    if (mode === 'seleccion') { const fill = all => setList(countries(all.filter(p => p.g === g)).map(([c, n]) => ({ v: c, l: c, s: `${n} jugadores` }))); loadPlayers(sport, fill).then(fill) }
-    else if (mode === 'club') loadClubs().then(cs => setList(cs.filter(c => c.sport === sport && (c.g === g || g === 'M')).sort((a, b) => (a.country === 'Argentina' ? 0 : 1) - (b.country === 'Argentina' ? 0 : 1) || a.level - b.level)
+    let live = true
+    setScope(''); setList([]); setQ('')
+    if (mode === 'seleccion') {
+      const fill = all => live && setList(countries(all.filter(p => p.g === g)).map(([c, n]) => ({ v: c, l: c, s: `${n} jugadores` })))
+      loadPlayers(sport, fill).then(fill)
+      return () => { live = false; stopListening(sport, fill) }
+    }
+    if (mode === 'club') loadClubs().then(cs => live && setList(cs.filter(c => c.sport === sport && (c.g === g || g === 'M')).sort((a, b) => (a.country === 'Argentina' ? 0 : 1) - (b.country === 'Argentina' ? 0 : 1) || a.level - b.level)
       .map(c => ({ v: c.sc, l: c.full, s: c.league || c.country })).filter((o, i, a) => a.findIndex(x => x.v === o.v && x.l === o.l) === i)))
     else if (mode === 'epoca') setList([...ERAS].reverse().map(e => ({ v: e, l: eraLabel(e) })))
-    else setList([])
+    return () => { live = false }
   }, [sport, g, mode])
   const k = norm(q)
   const shown = list.filter(o => !k || norm(o.l).includes(k)).slice(0, 60)

@@ -174,6 +174,62 @@ for name, country, sp, g, h, e, medals, games, by, bc in json.load(open(os.path.
     book.add(base(name, country, '', h, 'R' if int(games.split(',')[-1]) < 2016 else '', [], e, price, titles, g,
                   games=games, born=' · '.join(filter(None, [by, bc])), src='olympedia'), merge=False)
 
+def same_person(ex, country, g='M'):
+    return ex is not None and ex['g'] == g and (not ex['c'] or not country or ex['c'] == country)
+
+
+def opt(name):
+    p = os.path.join(SRC, name)
+    return json.load(open(p)) if os.path.exists(p) else []
+
+
+# 6. Mundiales (masculino y femenino) — jfjelstul/worldcup
+for name, country, pos, g, years, titles, born in opt('worldcup.json'):
+    ys = [int(y) for y in years.split(',')]
+    t = [x for x in titles.split(';') if x]
+    x = {'wc': years.replace(',', ', '), 'src': 'mundiales'}
+    if born:
+        x['born'] = born
+    ex = fb.find(name)
+    if same_person(ex, country, g):
+        if not ex['p']:
+            ex['p'] = pos
+        has = lambda z: any(z[-4:] in y and 'Mundial' in y for y in ex['t'])
+        ex['t'] = ex['t'] + [z for z in t if z not in ex['t'] and not has(z)]
+        ex.setdefault('x', {}).setdefault('wc', x['wc'])
+        merge_into(ex, {'x': {'src': 'mundiales'}})
+        continue
+    price = min(22, 6 + 2 * len(ys) + 4 * len(t))
+    fb.add(base(name, country, pos, '', 'R' if ys[-1] < 2014 else '', [], era((ys[0] + ys[-1]) // 2), price, t, g, **x), merge=False)
+
+# 7. Transfermarkt — jugadores de todo el mundo (actuales e históricos desde ~2004)
+for name, country, pos, h, act, prev, e, price, foot, born, peak in opt('transfermarkt.json'):
+    pr = [c for c in prev.split(';') if c]
+    ex = fb.find(name)
+    if same_person(ex, country):
+        if not ex['p']:
+            ex['p'] = pos
+        if not ex['h']:
+            ex['h'] = h
+        if not ex['a'] and act:
+            ex['a'] = act
+        ex['$'] = max(ex['$'], price)
+        merge_into(ex, {'pr': pr, 'x': {'foot': foot, 'born': born, 'src': 'tm'}})
+        continue
+    fb.add(base(name, country, pos, h, act, pr, e, price, [], 'M', foot=foot, born=born, src='tm'), merge=False)
+
+# 8. NBA — todos los jugadores 1947-2018 + activos actuales (nba_api)
+for name, country, pos, h, act, teams, e, price, span in opt('nba.json'):
+    ex = bb.find(name)
+    if same_person(ex, country):
+        if not ex['p']:
+            ex['p'] = pos
+        if not ex['h']:
+            ex['h'] = h
+        merge_into(ex, {'pr': [c for c in teams.split(';') if c], 'x': {'nba': span, 'src': 'nba'}})
+        continue
+    bb.add(base(name, country, pos, h, act, [c for c in teams.split(';') if c], e, price, [], 'M', nba=span, src='nba'), merge=False)
+
 # Salida
 for sp, book in books.items():
     items = book.items

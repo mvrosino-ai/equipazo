@@ -50,11 +50,11 @@ export async function loadClubs() {
   if (clubsCache) return clubsCache
   const r = await fetch('/data/clubs.json')
   const raw = await r.json()
-  const seen = {}
-  for (const c of raw) { const id = c.sport + '|' + clubKey(c.name); seen[id] = (seen[id] || 0) + 1 }
+  const seen = {} // homónimos: mismo nombre en ciudades distintas
+  for (const c of raw) { const id = c.sport + '|' + clubKey(c.name); (seen[id] = seen[id] || new Set()).add(c.city || '') }
   clubsCache = raw.map(c => {
     const full = c.city ? `${c.name} (${c.city})` : c.name
-    return { ...c, k: clubKey(c.name), full, sc: seen[c.sport + '|' + clubKey(c.name)] > 1 && c.city ? full : c.name } // sc: nombre con ciudad si hay homónimos
+    return { ...c, k: clubKey(c.name), full, sc: seen[c.sport + '|' + clubKey(c.name)].size > 1 && c.city ? full : c.name } // sc: nombre con ciudad si hay homónimos
   })
   return clubsCache
 }
@@ -71,10 +71,11 @@ const GENERIC = new Set(['juniors', 'jrs', 'avellaneda', 'almagro', 'buenos', 'a
 export function playsFor(p, club) {
   const m = /^(.*) \(([^)]*)\)$/.exec(club || '') // "Independiente (General Pico)": club con homónimos
   if (m) {
-    const k = clubKey(m[1]), city = clubKey(m[2].split(',')[0]).split(' ').filter(w => w.length > 2 && !GENERIC.has(w))
+    const k = clubKey(m[1]), full = clubKey(m[1] + ' ' + m[2])
+    const city = clubKey(m[2].split(',')[0]).split(' ').filter(w => w.length > 2)
+    const plainOk = city.every(w => GENERIC.has(w)) // p. ej. Independiente (Avellaneda): el nombre solo también vale
     if (!k) return false
-    if (!city.length) return playsFor(p, m[1])
-    return p.ck.some(c => c && (c === k + ' ' + city.join(' ') || (c.startsWith(k + ' ') && city.some(w => c.split(' ').includes(w)))))
+    return p.ck.some(c => c && (c === full || (c.startsWith(k + ' ') && city.some(w => c.slice(k.length + 1).split(' ').includes(w))) || (plainOk && c === k)))
   }
   const k = clubKey(club)
   if (!k) return false

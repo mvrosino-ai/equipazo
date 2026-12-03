@@ -111,3 +111,21 @@ h1, h2, h3 { font-family: var(--head); margin: 0; letter-spacing: -.01em }
 .empty { text-align: center; padding: 30px 20px; color: var(--muted) }
 .empty b { display: block; color: var(--ink); font-family: var(--head); font-size: 17px; margin-bottom: 4px }
 a { color: var(--red) }
+
+.logo.big { grid-template-columns: repeat(3, 14px); gap: 5px; margin: 0 auto }
+.logo.big i { width: 14px; height: 14px; background: #fff }
+[data-theme='oscuro'] .logo.big i { background: #1a1a1a }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 8px; text-align: center }
+.stats b { display: block; font-family: var(--head); font-size: 18px; color: var(--red) }
+.stats span { font-size: 11px; color: var(--muted) }
+.lc-title { font-family: var(--head); font-weight: 700; margin-bottom: 4px }
+.lc-row { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line) }
+.lc-row:last-of-type { border-bottom: 0 }
+.lc-row b { display: block; font-size: 14px } .lc-row span { font-size: 12.5px; color: var(--muted) }
+.lc-ic { font-size: 20px; width: 26px; flex-shrink: 0; text-align: center }
+.switch { width: 44px; height: 26px; border-radius: 26px; background: var(--line); position: relative; flex-shrink: 0; transition: .2s }
+.switch i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: .2s }
+.switch.on { background: var(--red) } .switch.on i { left: 21px }
+a.btn { display: block; text-decoration: none }
+.grid2 a.btn { display: flex; align-items: center; justify-content: center }

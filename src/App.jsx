@@ -9,13 +9,13 @@ import { Logo, Toaster, Sheet, toast } from './components/ui.jsx'
 const CONTACT = import.meta.env.VITE_CONTACT_EMAIL || 'hola@equipazo.dev.ar'
 const X = import.meta.env.VITE_X_HANDLE || 'equipazoapp'
 const IG = import.meta.env.VITE_IG_HANDLE || 'equipazo.app'
-const THEMES = [['', 'Rojo'], ['violeta', 'Violeta'], ['celeste', 'Celeste'], ['oscuro', 'Oscuro']]
+
 
 export default function App() {
   const [tab, setTab] = useState('home')
   const [team, setTeam] = useState(null)
   const [setup, setSetup] = useState(null)
-  const [theme, setTheme] = useState(() => localStorage.getItem('equipazo:theme') || '')
+  const [theme, setTheme] = useState(() => (localStorage.getItem('equipazo:theme') === 'oscuro' ? 'oscuro' : ''))
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('equipazo:theme', theme) }, [theme])
 
   useEffect(() => { // links compartidos: #t= equipo, #d= desafío
@@ -238,28 +238,46 @@ function Community({ onOpen }) {
 }
 
 function Info({ theme, setTheme }) {
+  const [meta, setMeta] = useState(null)
+  useEffect(() => { loadMeta().then(setMeta) }, [])
+  const n = v => (v ? v.toLocaleString('es-AR') : '…')
+  const dark = theme === 'oscuro'
   return (
     <>
       <div className="top"><h1>Info</h1></div>
       <div className="pad stack">
-        <div className="card">
-          <b style={{ fontFamily: 'var(--head)' }}>Colores</b>
-          <div className="row" style={{ marginTop: 8, flexWrap: 'wrap' }}>{THEMES.map(([v, l]) => <button key={v} className={'chip' + (theme === v ? ' on' : '')} onClick={() => setTheme(v)}>{l}</button>)}</div>
+        <div className="hero" style={{ textAlign: 'center', padding: '26px 18px' }}>
+          <div className="logo big"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+          <h2 style={{ margin: '12px 0 4px', fontSize: 24 }}>Equipazo</h2>
+          <div className="small" style={{ opacity: .9 }}>Armá tu equipo ideal de fútbol y básquet</div>
         </div>
-        <div className="card small" style={{ lineHeight: 1.55 }}>
-          <b style={{ fontFamily: 'var(--head)', fontSize: 15 }}>De dónde salen los datos</b>
-          <ul style={{ paddingLeft: 18, margin: '6px 0 0' }}>
-            <li>Planteles 2026 de la Liga Profesional y de la Liga Nacional de Básquet 2026/27.</li>
-            <li>Todos los jugadores de la historia de la Selección Argentina de fútbol.</li>
-            <li>Figuras históricas de la Liga Nacional y leyendas cargadas a mano.</li>
-            <li>Jugadores olímpicos de fútbol y básquet de todos los países (Olympedia).</li>
-            <li>Clubes: AFA (de Primera a Promocional), ligas de básquet de la CABB y openfootball.</li>
-          </ul>
-          <p className="muted">Los jugadores sin posición conocida funcionan como comodín. Si ves un dato mal, avisanos.</p>
+        <div className="stats">
+          <div><b>{n(meta?.counts?.futbol)}</b><span>futbolistas</span></div>
+          <div><b>{n(meta?.counts?.basket)}</b><span>basquetbolistas</span></div>
+          <div><b>{n(meta?.clubs)}</b><span>clubes</span></div>
+        </div>
+        <div className="card list-card">
+          <div className="lc-title">De dónde salen los datos</div>
+          {[
+            ['🇦🇷', 'Fútbol argentino', 'Liga Profesional 2026, todas las categorías de AFA y la historia de cada club'],
+            ['🌎', 'Fútbol del mundo', 'Mundiales desde 1930, 35 ligas y los grandes clubes de Europa y Sudamérica'],
+            ['🏀', 'Básquet', 'Liga Nacional, NBA, EuroLiga, ACB, 49 ligas y el registro FIBA de 199 países'],
+            ['🏅', 'Juegos Olímpicos', 'Todos los jugadores olímpicos de fútbol y básquet'],
+          ].map(([ic, t, d]) => (
+            <div key={t} className="lc-row"><span className="lc-ic">{ic}</span><div><b>{t}</b><span>{d}</span></div></div>
+          ))}
+          <p className="tiny muted" style={{ margin: '10px 0 0' }}>¿Ves un dato mal o falta alguien? Avisanos y lo corregimos.</p>
         </div>
         <a className="btn" href={`mailto:${CONTACT}?subject=${encodeURIComponent('Corrección / jugador para Equipazo')}`}>Sugerir jugador o corrección</a>
-        <div className="row"><a className="btn ghost grow" href={`https://x.com/${X}`} target="_blank" rel="noreferrer">X @{X}</a><a className="btn ghost grow" href={`https://instagram.com/${IG}`} target="_blank" rel="noreferrer">IG @{IG}</a></div>
-        <p className="tiny muted" style={{ textAlign: 'center' }}>Equipazo · hecho en Argentina · Proyecto de fans, sin relación con ligas ni clubes.</p>
+        <div className="grid2">
+          <a className="btn ghost" href={`https://x.com/${X}`} target="_blank" rel="noreferrer">𝕏 @{X}</a>
+          <a className="btn ghost" href={`https://instagram.com/${IG}`} target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+        <button className="card row" style={{ width: '100%', textAlign: 'left' }} onClick={() => setTheme(dark ? '' : 'oscuro')}>
+          <span className="grow"><b>Modo oscuro</b></span>
+          <span className={'switch' + (dark ? ' on' : '')}><i /></span>
+        </button>
+        <p className="tiny muted" style={{ textAlign: 'center' }}>Hecho en Argentina 🇦🇷 · Proyecto de fans, sin relación con ligas ni clubes.</p>
       </div>
     </>
   )

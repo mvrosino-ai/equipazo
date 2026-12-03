@@ -113,7 +113,7 @@ function Setup({ init, onClose, onStart }) {
     setScope('')
     if (mode === 'seleccion') { const fill = all => setList(countries(all.filter(p => p.g === g)).map(([c, n]) => ({ v: c, l: c, s: `${n} jugadores` }))); loadPlayers(sport, fill).then(fill) }
     else if (mode === 'club') loadClubs().then(cs => setList(cs.filter(c => c.sport === sport && (c.g === g || g === 'M')).sort((a, b) => (a.country === 'Argentina' ? 0 : 1) - (b.country === 'Argentina' ? 0 : 1) || a.level - b.level)
-      .map(c => ({ v: c.name, l: c.full, s: c.league || c.country }))))
+      .map(c => ({ v: c.sc, l: c.full, s: c.league || c.country }))))
     else if (mode === 'epoca') setList([...ERAS].reverse().map(e => ({ v: e, l: eraLabel(e) })))
     else setList([])
   }, [sport, g, mode])
@@ -214,7 +214,7 @@ function Clubs({ onStart }) {
               <div key={c.full + c.league} className="pl plain">
                 <span className="club-sw"><Icon name="shield" size={18} /></span>
                 <span className="grow"><b>{c.name}</b><span>{[c.city, c.league && c.country !== 'Argentina' ? c.country : ''].filter(Boolean).join(' · ')}</span></span>
-                <button className="btn sm dark" onClick={() => onStart({ sport, g: c.g || 'M', mode: 'club', scope: c.name })}>Armar</button>
+                <button className="btn sm dark" onClick={() => onStart({ sport, g: c.g || 'M', mode: 'club', scope: c.sc })}>Armar</button>
               </div>
             ))}
           </div>

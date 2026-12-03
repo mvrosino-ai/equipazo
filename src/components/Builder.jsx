@@ -36,13 +36,17 @@ export default function Builder({ initial, onBack }) {
   const spent = chosen.reduce((s, p) => s + (p.$ || 5), 0)
   const budget = t.mode === 'presupuesto' ? BUDGET[t.sport] : 0
 
-  const pool = useMemo(() => {
-    if (!all) return []
-    const base = [...store.custom(t.sport), ...all].filter(p => p.g === t.g)
-    if (t.mode === 'seleccion') return base.filter(p => p.c === t.scope)
-    if (t.mode === 'club') return base.filter(p => playsFor(p, t.scope))
-    return base
+  const [wideSel, setWide] = useState(null) // null = automático
+  const { base, home } = useMemo(() => {
+    if (!all) return { base: [], home: [] }
+    const b = [...store.custom(t.sport), ...all].filter(p => p.g === t.g)
+    const h = t.mode === 'seleccion' ? b.filter(p => p.c === t.scope) : t.mode === 'club' ? b.filter(p => playsFor(p, t.scope)) : b
+    return { base: b, home: h }
   }, [all, t.sport, t.g, t.mode, t.scope, adding])
+  const narrow = t.mode === 'seleccion' || t.mode === 'club'
+  const wide = narrow && (wideSel ?? (all ? home.length < 5 : false))
+  const homeIds = useMemo(() => new Set(home.map(p => p.id)), [home])
+  const pool = !narrow ? base : wide ? base : home
 
   const wantRole = active?.k === 'xi' ? slots[active.i].role : active?.k === 'dt' ? 'DT' : role
   const results = useMemo(() => {
@@ -56,9 +60,9 @@ export default function Builder({ initial, onBack }) {
       if (country && p.c !== country) return false
       return true
     })
-    const score = p => (wantRole === 'DT' && p.p === 'DT' ? 1000 : 0) + (wantRole && p.p === wantRole ? 50 : 0) + (p.$ || 0) + (p.x?.src?.includes('manual') ? 8 : 0) + (p.p ? 3 : 0)
+    const score = p => (wide && homeIds.has(p.id) ? 500 : 0) + (wantRole === 'DT' && p.p === 'DT' ? 1000 : 0) + (wantRole && p.p === wantRole ? 50 : 0) + (p.$ || 0) + (p.x?.src?.includes('manual') ? 8 : 0) + (p.p ? 3 : 0)
     return r.sort((a, b) => score(b) - score(a)).slice(0, 80)
-  }, [pool, dq, wantRole, era, country])
+  }, [pool, dq, wantRole, era, country, wide, homeIds])
 
   const ctry = useMemo(() => countries(pool).slice(0, 40), [pool])
 
@@ -101,6 +105,11 @@ export default function Builder({ initial, onBack }) {
   function save() { store.saveTeam({ ...t, updated: Date.now() }); toast('Equipo guardado en “Mis equipos”') }
   const full = t.xi.filter(Boolean).length
   const missing = t.xi.findIndex(x => !x)
+  const nums = (() => { // dorsales sin repetir: el real si está libre, si no uno del puesto
+    const used = new Set(), out = []
+    t.xi.forEach((p, i) => { if (!p) return; let n = +p.x?.num || 0; if (!n || used.has(n)) { n = slots.length - i; while (used.has(n)) n = n + 11 > 99 ? 1 : n + 11 } used.add(n); out[i] = n })
+    return out
+  })()
 
   return (
     <>
@@ -124,7 +133,7 @@ export default function Builder({ initial, onBack }) {
           const p = t.xi[i]; const on = active?.k === 'xi' && active.i === i
           return (
             <button key={i + (p ? p.id : '')} className={'slot' + (p ? ' full' : '') + (on ? ' active' : '')} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => tapSlot('xi', i, p)} aria-label={p ? p.n : `Elegir ${ROLE_NAME[s.role] || s.role}`}>
-              {p ? <Jersey n={p.x?.num || slots.length - i} kind={s.role === 'ARQ' ? 'gk' : ''} /> : <span className="plus">+</span>}
+              {p ? <Jersey n={nums[i]} kind={s.role === 'ARQ' ? 'gk' : ''} /> : <span className="plus">+</span>}
               <span className="nm">{p ? short(p.n) : on ? '¿Quién va?' : ROLE_NAME[s.role] || s.role}</span>
             </button>
           )
@@ -150,13 +159,20 @@ export default function Builder({ initial, onBack }) {
         })}
       </div>
 
-      <div className="pad row" style={{ marginTop: 14, marginBottom: 8 }}>
+      {narrow && all && <div className="pad" style={{ marginTop: 14 }}>
+        <div className="seg">
+          <button className={!wide ? 'on' : ''} onClick={() => setWide(false)}>{t.mode === 'club' ? 'Del club' : `Solo ${t.scope}`} · {home.length.toLocaleString('es-AR')}</button>
+          <button className={wide ? 'on' : ''} onClick={() => setWide(true)}>Todos los jugadores</button>
+        </div>
+        {home.length < 5 && <p className="small muted" style={{ margin: '8px 2px 0', fontWeight: 600 }}>{home.length === 0 ? `Todavía no tenemos jugadores de ${t.scope}.` : `Tenemos pocos jugadores de ${t.scope}.`} {wide ? ` Te mostramos de todos lados${t.mode === 'club' ? ' (los del club primero)' : ''}.` : ' Tocá “Todos los jugadores” para sumar de otros lados.'} ¿Conocés a los del club? Sumalos con “+ Cargar”.</p>}
+      </div>}
+      <div className="pad row" style={{ marginTop: narrow ? 10 : 14, marginBottom: 8 }}>
         <input className="grow" placeholder={active ? `Buscar ${active.k === 'dt' ? 'DT' : active.k === 'xi' ? (ROLE_NAME[slots[active.i].role] || slots[active.i].role).toLowerCase() : 'suplente'}…` : 'Buscar jugador o club…'} value={q} onChange={e => setQ(e.target.value)} />
         <button className="btn ghost sm" style={{ borderRadius: 14, padding: '11px 14px' }} onClick={() => setAdding(true)}>+ Cargar</button>
       </div>
       {!active && <Chips items={[['', 'Todas'], ...ROLES[t.sport].map(r => [r, ROLE_NAME[r] || r])]} value={role} onChange={setRole} />}
       {t.mode !== 'epoca' && <Chips items={[['', 'Toda la historia'], ...[...ERAS].reverse().map(e => [e, eraLabel(e)])]} value={era} onChange={setEra} />}
-      {['libre', 'epoca', 'presupuesto', 'club'].includes(t.mode) && ctry.length > 1 &&
+      {(['libre', 'epoca', 'presupuesto', 'club'].includes(t.mode) || wide) && ctry.length > 1 &&
         <Chips items={[['', 'Todos los países'], ...ctry.map(([c, n]) => [c, `${c} ${n}`])]} value={country} onChange={setCountry} />}
 
       <div className="list" style={{ marginTop: 6 }}>
@@ -180,7 +196,7 @@ export default function Builder({ initial, onBack }) {
       {sheet && <PlayerSheet p={sheet} inTeam={ids.has(sheet.id)} compareWith={cmp} onClose={() => { setSheet(null); if (cmp && cmp.id !== sheet.id) setCmp(null) }}
         onAdd={() => place(sheet)} onRemove={() => removeP(sheet)} onCompare={() => { setCmp(sheet); setSheet(null); toast('Elegí otro jugador para comparar') }} />}
       {share && <ShareSheet team={t} onClose={() => setShare(false)} />}
-      {adding && <AddPlayer sport={t.sport} g={t.g} onClose={() => setAdding(false)} onDone={p => { setAdding(false); bump(x => x + 1); place(p) }} />}
+      {adding && <AddPlayer sport={t.sport} g={t.g} club={t.mode === 'club' ? t.scope.replace(/ \((.*)\)$/, ' $1') : ''} onClose={() => setAdding(false)} onDone={p => { setAdding(false); bump(x => x + 1); place(p) }} />}
     </>
   )
 }

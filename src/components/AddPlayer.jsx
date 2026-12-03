@@ -4,8 +4,8 @@ import { ROLES, ROLE_NAME } from '../lib/rules.js'
 import { ERAS, eraLabel, norm, clubKey } from '../lib/data.js'
 import { store, hasCommunity, community } from '../lib/store.js'
 
-export default function AddPlayer({ sport, g, onDone, onClose }) {
-  const [f, setF] = useState({ n: '', c: 'Argentina', p: '', h: '', a: '', pr: '', e: '2020', t: '' })
+export default function AddPlayer({ sport, g, club = '', onDone, onClose }) {
+  const [f, setF] = useState({ n: '', c: 'Argentina', p: '', h: '', a: club, pr: '', e: '2020', t: '' })
   const set = k => e => setF({ ...f, [k]: e.target.value })
   async function save() {
     if (f.n.trim().length < 3) return toast('Poné el nombre completo')

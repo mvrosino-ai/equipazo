@@ -1,0 +1,181 @@
+Argentino (Junín)|Jeremías Sandrini|Base|Argentina
+Argentino (Junín)|Santiago Capelli|Base|Argentina
+Argentino (Junín)|Joaquín Fernández|Base|Argentina
+Argentino (Junín)|Piero Di Prinzio|Base|Argentina
+Argentino (Junín)|Dylan Smith|Escolta|EE.UU.
+Argentino (Junín)|Santiago Bilbao|Escolta|Argentina
+Argentino (Junín)|Santiago Pérez Douthat|Escolta|Argentina
+Argentino (Junín)|Martino Caporaletti|Alero|Argentina
+Argentino (Junín)|Cristian Cardo|Alero|Argentina
+Argentino (Junín)|Rómulo Gusmao|Interno|Brasil
+Argentino (Junín)|Leandro Cerminato|Interno|Argentina
+Argentino (Junín)|Adrián Capelli|DT|Argentina
+Atenas (Córdoba)|Franco Balbi|Base|Argentina
+Atenas (Córdoba)|Facundo Vázquez|Base|Argentina
+Atenas (Córdoba)|Santiago Ferreyra|Escolta|Argentina
+Atenas (Córdoba)|Juan Arengo|Escolta|Argentina
+Atenas (Córdoba)|Germán Misetich|Escolta|Argentina
+Atenas (Córdoba)|Adonys Henríquez|Alero|República Dominicana
+Atenas (Córdoba)|Tomás Cavallero|Alero|Argentina
+Atenas (Córdoba)|Gonzalo Bressan|Interno|Argentina
+Atenas (Córdoba)|Daniel "DJ" Laster|Interno|EE.UU.
+Atenas (Córdoba)|Bryan Carabalí|Interno|Ecuador
+Atenas (Córdoba)|Leonardo Gutiérrez|DT|Argentina
+Boca Juniors|José Vildoza|Base|Argentina
+Boca Juniors|Lucas Faggiano|Base|Argentina
+Boca Juniors|Martín Cuello|Escolta|Argentina
+Boca Juniors|Michael Warren|Escolta|EE.UU.
+Boca Juniors|Tomás Monacchi|Alero|Argentina
+Boca Juniors|Nicolás Stenta|Alero|Argentina
+Boca Juniors|Leonardo Lema|Alero|Argentina
+Boca Juniors|Agustín Barreiro|Interno|Argentina
+Boca Juniors|Francisco Cáffaro|Interno|Argentina
+Boca Juniors|Kriss Helmanis|Interno|Letonia
+Boca Juniors|Nicolás Casalánguida|DT|Argentina
+Ferro Carril Oeste|Jano Martínez|Base|Argentina
+Ferro Carril Oeste|Rodrigo Gallegos|Base|Argentina
+Ferro Carril Oeste|José Defelippo|Escolta|Argentina
+Ferro Carril Oeste|Emiliano Lezcano|Escolta|Argentina
+Ferro Carril Oeste|Camilo Rodríguez|Escolta|Argentina
+Ferro Carril Oeste|Valentín Bettiga|Alero|Argentina
+Ferro Carril Oeste|Federico Zezular|Alero|Argentina
+Ferro Carril Oeste|Felipe Rodríguez|Alero|Argentina
+Ferro Carril Oeste|Facundo Piñero|Interno|Argentina
+Ferro Carril Oeste|Kevin Hernández|Interno|Argentina
+Ferro Carril Oeste|Eduardo Vasirani|Interno|Argentina
+Ferro Carril Oeste|Alejandro Diez|Interno|Argentina
+Ferro Carril Oeste|Federico Fernández|DT|Argentina
+Gimnasia y Esgrima (Comodoro Rivadavia)|Emiliano Toretta|Base|Argentina
+Gimnasia y Esgrima (Comodoro Rivadavia)|Sebastián Carrasco|Base|Chile
+Gimnasia y Esgrima (Comodoro Rivadavia)|Martiniano Dato|Escolta|Argentina
+Gimnasia y Esgrima (Comodoro Rivadavia)|Marcos Chacón|Escolta|Cuba
+Gimnasia y Esgrima (Comodoro Rivadavia)|Felipe Inyaco|Escolta|Chile
+Gimnasia y Esgrima (Comodoro Rivadavia)|Gino Balbo|Escolta|Argentina
+Gimnasia y Esgrima (Comodoro Rivadavia)|Anyelo Cisneros|Alero|Venezuela
+Gimnasia y Esgrima (Comodoro Rivadavia)|Obiajulum Okafor|Alero|EE.UU.
+Gimnasia y Esgrima (Comodoro Rivadavia)|Carlos Rivero|Interno|Argentina
+Gimnasia y Esgrima (Comodoro Rivadavia)|Jesús Centeno|Interno|Venezuela
+Gimnasia y Esgrima (Comodoro Rivadavia)|Amar Sylla|Interno|Senegal
+Gimnasia y Esgrima (Comodoro Rivadavia)|Pablo Favarel|DT|Argentina
+Independiente (Oliva)|Juan Martín Guerrero|Base|Argentina
+Independiente (Oliva)|Felipe Barrionuevo|Base|Argentina
+Independiente (Oliva)|Nicolás Marcucci|Escolta|Argentina
+Independiente (Oliva)|Fortunato Rolfi|Escolta|Argentina
+Independiente (Oliva)|Agustín Pautasso|Alero|Argentina
+Independiente (Oliva)|Patricio Tabárez|Alero|Argentina
+Independiente (Oliva)|Enzo Filippetti|Interno|Argentina
+Independiente (Oliva)|Agustín Cáffaro|Interno|Argentina
+Independiente (Oliva)|Rolando Vallejos|Interno|Argentina
+Independiente (Oliva)|Andriy Grytsak|Interno|Ucrania
+Independiente (Oliva)|Martín González|DT|Argentina
+Instituto (Córdoba)|Leandro Vildoza|Base|Argentina
+Instituto (Córdoba)|Gastón Whelan|Base|Argentina
+Instituto (Córdoba)|Juan Pablo Corbalán|Escolta|Argentina
+Instituto (Córdoba)|Xavier Carreras|Alero|Argentina
+Instituto (Córdoba)|Bautista Lugarini|Interno|Argentina
+Instituto (Córdoba)|Vicente Garello|Interno|Argentina
+Instituto (Córdoba)|Federico Aguerre|Interno|Argentina
+Instituto (Córdoba)|Sebastián González|DT|Argentina
+Lanús|Juan Ignacio Brussino|Base|Argentina
+Lanús|Lucas Andújar|Base|Argentina
+Lanús|Edgar Merchant|Alero|Argentina
+Lanús|Martín Franchino|Interno|Argentina
+Lanús|Fabián Ramírez Barrios|Interno|Argentina
+Lanús|Manuel Anglese|DT|Argentina
+La Unión (Formosa)|Agustín Facello|Base|Argentina
+La Unión (Formosa)|Mariano Marina|Escolta|Argentina
+La Unión (Formosa)|Brandon Beavers|Escolta|EE.UU.
+La Unión (Formosa)|Alexis Elsener|Alero|Argentina
+La Unión (Formosa)|Sebastián Acevedo|Alero|Argentina
+La Unión (Formosa)|Tomas Larsen Nuno|Alero|EE.UU.
+La Unión (Formosa)|Franco Alorda|Interno|Argentina
+La Unión (Formosa)|Windi Graterol|Interno|Venezuela
+La Unión (Formosa)|Guillermo Narvarte|DT|Argentina
+Oberá Tenis Club|Bruno Sansimoni|Base|Argentina
+Oberá Tenis Club|Víctor Fernández|Base|Argentina
+Oberá Tenis Club|Agustín Brocal|Escolta|Argentina
+Oberá Tenis Club|Jonatan Torresi|Escolta|Argentina
+Oberá Tenis Club|Santiago Barrales|Alero|Argentina
+Oberá Tenis Club|Alejo Azpilicueta|Alero|Argentina
+Oberá Tenis Club|Will Vorhees|Interno|EE.UU.
+Oberá Tenis Club|Juan Cruz Oberto|Interno|Argentina
+Oberá Tenis Club|Fabio Demti|DT|Argentina
+Olímpico (La Banda)|Lucas Pérez|Base|Argentina
+Olímpico (La Banda)|Jeremías Frontera|Base|Argentina
+Olímpico (La Banda)|Austin Wrighten|Escolta|EE.UU.
+Olímpico (La Banda)|Ezequiel Paz|Escolta|Argentina
+Olímpico (La Banda)|Agustín Vergara|Alero|Argentina
+Olímpico (La Banda)|Guido Mariani|Alero|Argentina
+Olímpico (La Banda)|Santino Romegialli|Alero|Argentina
+Olímpico (La Banda)|Ilisias Hall|Interno|EE.UU.
+Olímpico (La Banda)|Andrew Corum|Interno|EE.UU.
+Olímpico (La Banda)|Joaquín López Lorenz|Interno|Argentina
+Olímpico (La Banda)|Leonardo Costa|DT|Argentina
+Peñarol de Mar del Plata|Luciano Guerra|Base|Argentina
+Peñarol de Mar del Plata|Andrés Jaime|Base|Argentina
+Peñarol de Mar del Plata|Selem Safar|Escolta|Argentina
+Peñarol de Mar del Plata|Agustín Pérez Tapia|Escolta|Argentina
+Peñarol de Mar del Plata|Sebastián Vega|Alero|Argentina
+Peñarol de Mar del Plata|Nicolás Chiaraviglio|Alero|Argentina
+Peñarol de Mar del Plata|Iván Basualdo|Interno|Argentina
+Peñarol de Mar del Plata|Franco Giorgetti|Interno|Argentina
+Peñarol de Mar del Plata|Ignacio Bednarek|Interno|Argentina
+Peñarol de Mar del Plata|Al Thornton|Interno|EE.UU.
+Peñarol de Mar del Plata|Leandro Ramella|DT|Argentina
+Platense|Ramiro Santiago|Base|Argentina
+Platense|Facundo Terra|Base|Uruguay
+Platense|Federico Grun|Escolta|Argentina
+Platense|Franco Smaniotti|Escolta|Argentina
+Platense|Julián Morales|Alero|Argentina
+Platense|Mauro Cosolito|Alero|Argentina
+Platense|Gastón Córdoba|Alero|Argentina
+Platense|Nicolás Burgos|Interno|Argentina
+Platense|Martín Yangüela|DT|Argentina
+Quimsa|Francisco Conrradi|Base|Argentina
+Quimsa|Juan Ignacio Laterza|Base|Argentina
+Quimsa|Matías Solanas|Escolta|Argentina
+Quimsa|Nicolás Copello|Escolta|Argentina
+Quimsa|Diego Collomb|Escolta|Argentina
+Quimsa|Nicolás Martínez|Alero|Uruguay
+Quimsa|Tayavek Gallizzi|Interno|Argentina
+Quimsa|Javier Saiz|Interno|Argentina
+Quimsa|Lucas Victoriano|DT|Argentina
+Racing (Chivilcoy)|Pedro Barral|Base|Argentina
+Racing (Chivilcoy)|Juan Ignacio Respaud|Base|Argentina
+Racing (Chivilcoy)|Joaquín Valinotti|Base|Argentina
+Racing (Chivilcoy)|Santiago Assum|Escolta|Argentina
+Racing (Chivilcoy)|Mateo Chiarini|Escolta|Argentina
+Racing (Chivilcoy)|Juan Bocca|Alero|Argentina
+Racing (Chivilcoy)|Matías Morera|Alero|Argentina
+Racing (Chivilcoy)|Manuel Rodríguez|Interno|Argentina
+Racing (Chivilcoy)|Abraham Barahona|Interno|Ecuador
+Racing (Chivilcoy)|Nicolás Romano|Interno|Argentina
+Racing (Chivilcoy)|Tomás Delía|Interno|Argentina
+Racing (Chivilcoy)|Emilio Stucky|Interno|Argentina
+Racing (Chivilcoy)|Marcos Delía|Interno|Argentina
+Racing (Chivilcoy)|Diego D'Ambrosio|DT|Argentina
+Regatas (Corrientes)|Sebastián Orresta|Base|Argentina
+Regatas (Corrientes)|Exequiel Lezcano|Base|Argentina
+Regatas (Corrientes)|Francisco Farabello|Base|Argentina
+Regatas (Corrientes)|Francisco Ferraro|Escolta|Argentina
+Regatas (Corrientes)|Viktor Bender|Escolta|Argentina
+Regatas (Corrientes)|Iván Gramajo|Alero|Argentina
+Regatas (Corrientes)|Fausto Ruesga|Alero|Argentina
+Regatas (Corrientes)|Roberto Acuña|Interno|Argentina
+Regatas (Corrientes)|Martín Villagrán|DT|Argentina
+San Lorenzo|Santiago Calderón|Base|Argentina
+San Lorenzo|Nicolás Aguirre|Base|Argentina
+San Lorenzo|Eric Flor|Escolta|Argentina
+San Lorenzo|Leonel Schattmann|Escolta|Argentina
+San Lorenzo|Lucas Gargallo|Alero|Argentina
+San Lorenzo|Marcos Mata|Alero|Argentina
+San Lorenzo|Gonzalo García|DT|Argentina
+San Martín (Corrientes)|Gastón García|Base|Argentina
+San Martín (Corrientes)|Franco Méndez|Escolta|Argentina
+San Martín (Corrientes)|Mateo Rearte|Escolta|Argentina
+San Martín (Corrientes)|Sebastián Lugo|Alero|Argentina
+San Martín (Corrientes)|Gerónimo Ramallo|Alero|Argentina
+San Martín (Corrientes)|Lautaro Berra|Interno|Argentina
+San Martín (Corrientes)|Salvador Giletto|Interno|Argentina
+San Martín (Corrientes)|Daniel Moreira|Interno|Brasil
+San Martín (Corrientes)|Gabriel Revidatti|DT|Argentina

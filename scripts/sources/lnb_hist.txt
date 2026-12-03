@@ -1,0 +1,36 @@
+Héctor Campana|Argentina|River Plate;GEPU;Atenas|1990
+Juan Espil|Argentina|GEPU;Atenas|1990
+Leonardo Gutiérrez|Argentina|Olimpia de Venado Tuerto;Atenas;Peñarol de Mar del Plata;Obras Sanitarias;Boca Juniors|2000
+Paolo Quinteros|Argentina|Boca Juniors|2000
+Marcelo Richotti|Argentina|Pacífico;Peñarol de Mar del Plata|1990
+Miguel Cortijo|Argentina|Ferro Carril Oeste|1980
+Héctor Haile|Argentina|Echagüe|1990
+Facundo Sucatzky|Argentina|Independiente de General Pico;Libertad de Sunchales;Atenas|2000
+Pablo Rodríguez|Argentina|Peñarol de Mar del Plata|2000
+Sebastián Ginóbili|Argentina|Quilmes de Mar del Plata|2000
+Hernando Salles|Argentina|Regatas (Corrientes)|2000
+Luis Cequeira|Argentina|Sionista|2010
+Juan Ignacio Sánchez|Argentina|Estudiantes de Bahía Blanca|2010
+Federico Kammerichs|Argentina|Regatas (Corrientes)|2000
+Juan Pedro Gutiérrez|Argentina|Obras Sanitarias|2010
+Román González|Argentina|Libertad de Sunchales|2000
+Maximiliano Stanic|Argentina|Olímpico (La Banda)|2010
+Diego Osella|Argentina||1990
+Bruno Lábaque|Argentina||2000
+Marcelo Milanesio|Argentina|Atenas|1990
+Martín Leiva|Argentina||2000
+Gustavo Ismael Fernández|Argentina||1990
+Diego Maggi|Argentina||1980
+Andrés Pelussi|Argentina||2000
+Germán Filloy|Argentina||1980
+Alejandro Reinick|Argentina||2000
+Joe Bunn|EE.UU.|Peñarol de Mar del Plata;Atenas;Argentino (Junín)|2000
+Dennis Still|EE.UU.|Echagüe;Santa Paula de Gálvez;Obras Sanitarias;Regatas (San Nicolás)|1990
+Andrew Moten|EE.UU.|Gimnasia y Esgrima (Comodoro Rivadavia)|1990
+Ryan Perryman|EE.UU.|Regatas (San Nicolás);Conarpesa|2000
+Sam Clancy Jr.|EE.UU.|Olímpico (La Banda);Gimnasia y Esgrima (Comodoro Rivadavia)|2010
+Walter Baxley|EE.UU.|Quilmes de Mar del Plata|2010
+Jasiel Rivero|Cuba|Boca Juniors|2010
+Mac Hopson|Argentina|Regatas (Corrientes)|2010
+Caio Pacheco|Brasil|Bahía Basket|2020
+Jack Michael Martínez|República Dominicana|San Martín (Corrientes)|2010

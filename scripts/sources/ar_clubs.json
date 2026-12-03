@@ -1,0 +1,2990 @@
+[
+{
+"name": "Aldosivi",
+"city": "Mar del Plata",
+"extra": "José María Minella",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Argentinos Juniors",
+"city": "Buenos Aires",
+"extra": "Diego Armando Maradona",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Atlético Tucumán",
+"city": "San Miguel de Tucumán",
+"extra": "Monumental José Fierro",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Banfield",
+"city": "Banfield",
+"extra": "Florencio Sola",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Barracas Central",
+"city": "Buenos Aires",
+"extra": "Claudio Chiqui Tapia",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Belgrano",
+"city": "Córdoba",
+"extra": "Julio César Villagra",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Boca Juniors",
+"city": "Buenos Aires",
+"extra": "La Bombonera",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Central Córdoba (SdE)",
+"city": "Santiago del Estero",
+"extra": "Único Madre de Ciudades",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Defensa y Justicia",
+"city": "Florencio Varela",
+"extra": "Norberto Tito Tomaghello",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Deportivo Riestra",
+"city": "Buenos Aires",
+"extra": "Guillermo Laza",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Estudiantes",
+"city": "La Plata",
+"extra": "Jorge Luis Hirschi",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Estudiantes (Río Cuarto)",
+"city": "Río Cuarto",
+"extra": "Antonio Candini",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima La Plata",
+"city": "La Plata",
+"extra": "Juan Carmelo Zerillo",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima (Mendoza)",
+"city": "Mendoza",
+"extra": "Víctor Legrotaglie",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Huracán",
+"city": "Buenos Aires",
+"extra": "Tomás Adolfo Ducó",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Independiente",
+"city": "Avellaneda",
+"extra": "Libertadores de América",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Independiente Rivadavia",
+"city": "Mendoza",
+"extra": "Bautista Gargantini",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Instituto",
+"city": "Córdoba",
+"extra": "Juan Domingo Perón",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Lanús",
+"city": "Lanús",
+"extra": "Ciudad de Lanús",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Newell's",
+"city": "Rosario",
+"extra": "Marcelo Bielsa",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Platense",
+"city": "Vicente López",
+"extra": "Ciudad de Vicente López",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Racing",
+"city": "Avellaneda",
+"extra": "El Cilindro",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "River Plate",
+"city": "Buenos Aires",
+"extra": "Monumental",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Rosario Central",
+"city": "Rosario",
+"extra": "Gigante de Arroyito",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "San Lorenzo",
+"city": "Buenos Aires",
+"extra": "Pedro Bidegain",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Sarmiento",
+"city": "Junín",
+"extra": "Eva Perón",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Talleres",
+"city": "Córdoba",
+"extra": "Mario Alberto Kempes",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Tigre",
+"city": "Victoria",
+"extra": "José Dellagiovanna",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Unión",
+"city": "Santa Fe",
+"extra": "15 de Abril",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Vélez Sarsfield",
+"city": "Buenos Aires",
+"extra": "José Amalfitani",
+"sport": "futbol",
+"league": "Liga Profesional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Acassuso",
+"city": "Boulogne",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Agropecuario",
+"city": "Carlos Casares",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "All Boys",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Almagro",
+"city": "José Ingenieros",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Almirante Brown",
+"city": "Isidro Casanova",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Atlanta",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Atlético de Rafaela",
+"city": "Rafaela",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Central Norte",
+"city": "Salta",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Chacarita Juniors",
+"city": "Villa Maipú",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Chaco For Ever",
+"city": "Resistencia",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Ciudad de Bolívar",
+"city": "San Carlos de Bolívar",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Colegiales",
+"city": "Florida Oeste",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Colón",
+"city": "Santa Fe",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Defensores de Belgrano",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Deportivo Madryn",
+"city": "Puerto Madryn",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Deportivo Maipú",
+"city": "Maipú",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Deportivo Morón",
+"city": "Morón",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Estudiantes (Caseros)",
+"city": "Caseros",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Ferrocarril Midland",
+"city": "Libertad",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Ferro Carril Oeste",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima (Jujuy)",
+"city": "San Salvador de Jujuy",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Gimnasia y Tiro",
+"city": "Salta",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Godoy Cruz",
+"city": "Godoy Cruz",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Güemes",
+"city": "Santiago del Estero",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Los Andes",
+"city": "Lomas de Zamora",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Mitre (SdE)",
+"city": "Santiago del Estero",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Nueva Chicago",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Patronato",
+"city": "Paraná",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Quilmes",
+"city": "Quilmes",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Racing (Córdoba)",
+"city": "Córdoba",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "San Martín (San Juan)",
+"city": "San Juan",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "San Martín (Tucumán)",
+"city": "San Miguel de Tucumán",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "San Miguel",
+"city": "Los Polvorines",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "San Telmo",
+"city": "Dock Sud",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Temperley",
+"city": "Temperley",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Tristán Suárez",
+"city": "Tristán Suárez",
+"extra": "",
+"sport": "futbol",
+"league": "Primera Nacional",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Excursionistas",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Arsenal",
+"city": "Sarandí",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sportivo Italiano",
+"city": "Ciudad Evita",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Talleres (Remedios de Escalada)",
+"city": "Remedios de Escalada",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Camioneros",
+"city": "Esteban Echeverría",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Villa Dálmine",
+"city": "Campana",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Real Pilar",
+"city": "Pilar",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Deportivo Armenio",
+"city": "Ingeniero Maschwitz",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Comunicaciones",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Deportivo Laferrere",
+"city": "Gregorio de Laferrere",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Villa San Carlos",
+"city": "Berisso",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Martín (Burzaco)",
+"city": "Burzaco",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Argentino de Merlo",
+"city": "Merlo",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Flandria",
+"city": "Jáuregui",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Deportivo Merlo",
+"city": "Merlo",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Liniers",
+"city": "San Justo",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Argentino de Quilmes",
+"city": "Quilmes",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Dock Sud",
+"city": "Dock Sud",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Defensores Unidos",
+"city": "Zárate",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Brown de Adrogué",
+"city": "Adrogué",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "UAI Urquiza",
+"city": "Villa Lynch",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Ituzaingó",
+"city": "Ituzaingó",
+"extra": "",
+"sport": "futbol",
+"league": "Primera B Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atenas (Río Cuarto)",
+"city": "Río Cuarto",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Alvarado",
+"city": "Mar del Plata",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Argentino (Monte Maíz)",
+"city": "Monte Maíz",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atlético Escobar",
+"city": "Ingeniero Maschwitz",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Bartolomé Mitre",
+"city": "Posadas",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Boca Unidos",
+"city": "Corrientes",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Cipolletti",
+"city": "Cipolletti",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Círculo Deportivo",
+"city": "Comandante Nicanor Otamendi",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Costa Brava",
+"city": "General Pico",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Defensores de Belgrano (Villa Ramallo)",
+"city": "Villa Ramallo",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Defensores de Vilelas",
+"city": "Puerto Vilelas",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Deportivo Rincón",
+"city": "Rincón de los Sauces",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Douglas Haig",
+"city": "Pergamino",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "El Linqueño",
+"city": "Lincoln",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "FADEP",
+"city": "Russell",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Germinal",
+"city": "Rawson",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Guillermo Brown",
+"city": "Puerto Madryn",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima (Chivilcoy)",
+"city": "Chivilcoy",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima (Concepción del Uruguay)",
+"city": "Concepción del Uruguay",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Huracán Las Heras",
+"city": "Las Heras",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Independiente (Chivilcoy)",
+"city": "Chivilcoy",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Juventud Antoniana",
+"city": "Salta",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Juventud Unida Universitario",
+"city": "San Luis",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Kimberley",
+"city": "Mar del Plata",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Olimpo",
+"city": "Bahía Blanca",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Martín (Formosa)",
+"city": "Formosa",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Martín (Mendoza)",
+"city": "San Martín",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Santamarina",
+"city": "Tandil",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sarmiento (La Banda)",
+"city": "La Banda",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sarmiento (Resistencia)",
+"city": "Resistencia",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sol de América",
+"city": "Formosa",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sol de Mayo",
+"city": "Viedma",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sportivo Belgrano",
+"city": "San Francisco",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sportivo Las Parejas",
+"city": "Las Parejas",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Tucumán Central",
+"city": "San Miguel de Tucumán",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Villa Mitre",
+"city": "Bahía Blanca",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "9 de Julio (Rafaela)",
+"city": "Rafaela",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Federal A",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Argentino de Rosario",
+"city": "Rosario",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Berazategui",
+"city": "Berazategui",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Atlas",
+"city": "General Rodríguez",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Claypole",
+"city": "Claypole",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Lugano",
+"city": "Tapiales",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Puerto Nuevo",
+"city": "Campana",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Muñiz",
+"city": "Muñiz",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Centro Español",
+"city": "Villa Sarmiento",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Cañuelas",
+"city": "Cañuelas",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Central Ballester",
+"city": "José León Suárez",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Central Córdoba (Rosario)",
+"city": "Rosario",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Defensores de Cambaceres",
+"city": "Ensenada",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Deportivo Español",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Deportivo Paraguayo",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "El Porvenir",
+"city": "Gerli",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Estrella del Sur",
+"city": "Lomas de Zamora",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Fénix",
+"city": "Pilar",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "General Lamadrid",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Justo José de Urquiza",
+"city": "Caseros",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Juventud Unida (San Miguel)",
+"city": "San Miguel",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Leandro N. Alem",
+"city": "General Rodríguez",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Leones FC",
+"city": "Rosario",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Luján",
+"city": "Luján",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Mercedes",
+"city": "Mercedes",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Sacachispas",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Sportivo Barracas",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Victoriano Arenas",
+"city": "Valentín Alsina",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Yupanqui",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Primera C",
+"level": 4,
+"g": "M"
+},
+{
+"name": "Náutico Hacoaj",
+"city": "Tigre",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Estrella de Berisso",
+"city": "Berisso",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Provincial de Lobos",
+"city": "Lobos",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Atlético Pilar",
+"city": "Pilar",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Defensores de Glew",
+"city": "Glew",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "SAT",
+"city": "Moreno",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Juventud de Bernal",
+"city": "Bernal",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Deportivo Metalúrgico",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Control Orientado",
+"city": "Benavídez",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Everton (La Plata)",
+"city": "La Plata",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Las Mandarinas",
+"city": "Brandsen",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Belgrano (Zárate)",
+"city": "Zárate",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Alumni (Los Hornos)",
+"city": "Los Hornos",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Barrancas FC",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Buenos Aires City",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Ezeiza FC",
+"city": "Ezeiza",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Uribelarrea FC",
+"city": "Uribelarrea",
+"extra": "",
+"sport": "futbol",
+"league": "Torneo Promocional Amateur",
+"level": 5,
+"g": "M"
+},
+{
+"name": "Argentino",
+"city": "Junín",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Atenas",
+"city": "Córdoba",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Boca Juniors",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Ferro Carril Oeste",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima",
+"city": "Comodoro Rivadavia",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Independiente",
+"city": "Oliva",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Instituto",
+"city": "Córdoba",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "La Unión",
+"city": "Formosa",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Lanús",
+"city": "Lanús",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Oberá Tenis Club",
+"city": "Oberá",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Olímpico",
+"city": "La Banda",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Peñarol",
+"city": "Mar del Plata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Platense",
+"city": "Vicente López",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Quimsa",
+"city": "Santiago del Estero",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Racing",
+"city": "Chivilcoy",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "Regatas",
+"city": "Corrientes",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "San Lorenzo",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "San Martín",
+"city": "Corrientes",
+"extra": "",
+"sport": "basket",
+"league": "Liga Nacional",
+"level": 1,
+"g": "M"
+},
+{
+"name": "San Isidro",
+"city": "San Francisco",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "El Ceibo",
+"city": "San Francisco",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Amancay",
+"city": "La Rioja",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Barrio Jardín",
+"city": "San Miguel de Tucumán",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Barrio Parque",
+"city": "Córdoba",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Bartolomé Mitre",
+"city": "Posadas",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Bochas Sport Club",
+"city": "Colonia Caroya",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Comunicaciones",
+"city": "Mercedes",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Hindú Club",
+"city": "Córdoba",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Independiente BBC",
+"city": "Santiago del Estero",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Jujuy Básquet",
+"city": "San Salvador de Jujuy",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Riachuelo",
+"city": "La Rioja",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Salta Basket",
+"city": "Salta",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Santa Paula",
+"city": "Gálvez",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Sportivo Suardi",
+"city": "Suardi",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Unión",
+"city": "Santa Fe",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Villa San Martín",
+"city": "Resistencia",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Norte",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Centenario",
+"city": "Venado Tuerto",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Central Entrerriano",
+"city": "Gualeguaychú",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Ciclista Juninense",
+"city": "Junín",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Deportivo Norte",
+"city": "Armstrong",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Deportivo Viedma",
+"city": "Viedma",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Gimnasia y Esgrima",
+"city": "La Plata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "La Unión",
+"city": "Colón",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Pergamino Básquet",
+"city": "Pergamino",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Pico Football Club",
+"city": "General Pico",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Provincial",
+"city": "Rosario",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Quilmes",
+"city": "Mar del Plata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Racing Club",
+"city": "Avellaneda",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Regatas",
+"city": "San Nicolás",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "River Plate",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Tomás de Rocamora",
+"city": "Concepción del Uruguay",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Unión",
+"city": "Mar del Plata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Villa Mitre",
+"city": "Bahía Blanca",
+"extra": "",
+"sport": "basket",
+"league": "Liga Argentina · Conferencia Sur",
+"level": 2,
+"g": "M"
+},
+{
+"name": "Capri",
+"city": "Posadas",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Córdoba",
+"city": "Corrientes",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Cultural",
+"city": "Santa Sylvina",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Don Bosco",
+"city": "Resistencia",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Hércules",
+"city": "Charata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Hindú Club",
+"city": "Resistencia",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Mitre",
+"city": "Posadas",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Regatas",
+"city": "Resistencia",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Lorenzo",
+"city": "Monte Caseros",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Tokio",
+"city": "Posadas",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NEA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "9 de Julio",
+"city": "Salta",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Asociación Mitre",
+"city": "San Miguel de Tucumán",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Belgrano",
+"city": "San Miguel de Tucumán",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "El Carmen Municipal",
+"city": "Jujuy",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Montmartre",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Red Star",
+"city": "Catamarca",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Talleres",
+"city": "Tafí Viejo",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia NOA",
+"level": 3,
+"g": "M"
+},
+{
+"name": "All Boys",
+"city": "Santa Rosa",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Estudiantes",
+"city": "Olavarría",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Ferro",
+"city": "General Pico",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Independiente",
+"city": "General Pico",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Independiente",
+"city": "Tandil",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Racing",
+"city": "Olavarría",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atenas",
+"city": "La Plata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atlético Pilar",
+"city": "Pilar",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Belgrano",
+"city": "San Nicolás",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Ciudad Campana",
+"city": "Campana",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Estudiantes",
+"city": "La Plata",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Regatas",
+"city": "San Nicolás",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Fernando",
+"city": "San Fernando",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Somisa",
+"city": "San Nicolás",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sudeste",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atlético Regina",
+"city": "Villa Regina",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Centro Español",
+"city": "Plottier",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Deportivo Plottier",
+"city": "Plottier",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Deportivo Roca",
+"city": "General Roca",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Independiente",
+"city": "Neuquén",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Pacífico",
+"city": "Neuquén",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Pérfora",
+"city": "Plaza Huincul",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Petrolero Argentino",
+"city": "Plaza Huincul",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Sur",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Banda Norte",
+"city": "Río Cuarto",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "El Ceibo",
+"city": "San Francisco",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Matienzo",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sparta",
+"city": "Villa María",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Unión",
+"city": "Oncativo",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Unión Central",
+"city": "Villa María",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Urquiza",
+"city": "San Juan",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Alma Juniors",
+"city": "Esperanza",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Almagro",
+"city": "Esperanza",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atlético Rafaela",
+"city": "Rafaela",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atlético Sastre",
+"city": "Sastre",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Atlético Tostado",
+"city": "Tostado",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "María Juana",
+"city": "María Juana",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sanjustino",
+"city": "San Justo",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Unión y Juventud",
+"city": "Bandera",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Centro",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Gimnasia",
+"city": "Santa Fe",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "La Armonía",
+"city": "Colón",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Quique",
+"city": "Paraná",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Recreativo",
+"city": "Paraná",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Rivadavia Juniors",
+"city": "Santa Fe",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sionista",
+"city": "Paraná",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Urquiza",
+"city": "Santa Elena",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Argentino",
+"city": "Marcos Juárez",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Gimnasia",
+"city": "Rosario",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Náutico",
+"city": "Rosario",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Olimpia",
+"city": "Venado Tuerto",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Rosario Central",
+"city": "Rosario",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Martín",
+"city": "Marcos Juárez",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Temperley",
+"city": "Rosario",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Litoral",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Alejandro Korn",
+"city": "Alejandro Korn",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "APV",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Casa de Padua",
+"city": "San Antonio de Padua",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Caza y Pesca",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "CEPA",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Claridad",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Estudiantil Porteño",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "GEVP",
+"city": "Villa del Parque",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Gimnasia",
+"city": "Ituzaingó",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Independiente",
+"city": "Avellaneda",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "José Hernández",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Los Indios",
+"city": "Moreno",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Midland",
+"city": "Libertad",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Morón",
+"city": "Morón",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Náutico Hacoaj",
+"city": "Tigre",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Pinocho",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Presidente Derqui",
+"city": "Derqui",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "River Plate",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Andrés",
+"city": "San Andrés",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "San Miguel",
+"city": "San Miguel",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sportivo Escobar",
+"city": "Escobar",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Sportivo Pilar",
+"city": "Pilar",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Tres de Febrero",
+"city": "",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Unión Vecinal",
+"city": "Munro",
+"extra": "",
+"sport": "basket",
+"league": "Liga Federal · Conferencia Metropolitana",
+"level": 3,
+"g": "M"
+},
+{
+"name": "Bochas Sport Club",
+"city": "Colonia Caroya",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Chañares",
+"city": "Jesús María",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Deportivo Berazategui",
+"city": "Berazategui",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "El Biguá",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "El Talar",
+"city": "El Talar",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Ferro Carril Oeste",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Gorriones",
+"city": "Río Cuarto",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Hindú Club",
+"city": "Córdoba",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Independiente",
+"city": "Neuquén",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Instituto",
+"city": "Córdoba",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Lanús",
+"city": "Lanús",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Náutico",
+"city": "Rosario",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Obras Sanitarias",
+"city": "Buenos Aires",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Quimsa",
+"city": "Santiago del Estero",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Riachuelo",
+"city": "La Rioja",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Tomás de Rocamora",
+"city": "Concepción del Uruguay",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "San José",
+"city": "Mendoza",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+},
+{
+"name": "Unión Florida",
+"city": "Florida",
+"extra": "",
+"sport": "basket",
+"league": "Liga Femenina",
+"level": 1,
+"g": "F"
+}
+]

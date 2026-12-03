@@ -113,7 +113,7 @@ function Setup({ init, onClose, onStart }) {
     setScope('')
     if (mode === 'seleccion') { const fill = all => setList(countries(all.filter(p => p.g === g)).map(([c, n]) => ({ v: c, l: c, s: `${n} jugadores` }))); loadPlayers(sport, fill).then(fill) }
     else if (mode === 'club') loadClubs().then(cs => setList(cs.filter(c => c.sport === sport && (c.g === g || g === 'M')).sort((a, b) => (a.country === 'Argentina' ? 0 : 1) - (b.country === 'Argentina' ? 0 : 1) || a.level - b.level)
-      .map(c => ({ v: c.sc, l: c.full, s: c.league || c.country }))))
+      .map(c => ({ v: c.sc, l: c.full, s: c.league || c.country })).filter((o, i, a) => a.findIndex(x => x.v === o.v && x.l === o.l) === i)))
     else if (mode === 'epoca') setList([...ERAS].reverse().map(e => ({ v: e, l: eraLabel(e) })))
     else setList([])
   }, [sport, g, mode])
@@ -140,8 +140,9 @@ function Setup({ init, onClose, onStart }) {
       {needs && <>
         <div className="label" style={{ paddingTop: 16 }}>{mode === 'seleccion' ? 'País' : mode === 'club' ? 'Club' : 'Época'}</div>
         {mode !== 'epoca' && <input placeholder={mode === 'club' ? 'Buscá tu club (ej: Ferro, Atenas, Boca)' : 'Buscá un país'} value={q} onChange={e => setQ(e.target.value)} />}
-        <div className="plain" style={{ maxHeight: 240, overflowY: 'auto', marginTop: 6 }}>
-          {shown.map(o => <button key={o.v + o.l} className="pl" style={{ width: '100%', textAlign: 'left' }} onClick={() => setScope(o.v)}>
+        <div key={k} className="plain" style={{ maxHeight: 240, overflowY: 'auto', marginTop: 6 }}>
+          {shown.length === 0 && <p className="small muted" style={{ padding: '10px 2px' }}>No encontramos “{q}”. Probá con otra palabra o sugerí el club desde Clubes.</p>}
+          {shown.map(o => <button key={o.v + '|' + o.l} className="pl" style={{ width: '100%', textAlign: 'left' }} onClick={() => setScope(o.v)}>
             <span className="grow"><b>{o.l}</b>{o.s && <span>{o.s}</span>}</span>{scope === o.v && <span className="ok">✓</span>}
           </button>)}
         </div>

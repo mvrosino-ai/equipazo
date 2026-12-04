@@ -52,26 +52,30 @@ async function verify(token) {
   return payload
 }
 
-// Usuario logueado (o null). Lee el JWT que manda el cliente de Neon Auth.
+// Usuario logueado (o null). Lee el JWT que manda el cliente de Neon Auth;
+// si no es un JWT válido, lo prueba como token de sesión (tabla neon_auth.session).
+async function fromDb(sqlText, params) {
+  try { return (await hasAuthTable()) ? await sql.query(sqlText, params) : [] } catch (e) { console.error('auth db', e.message); return [] }
+}
 export async function getUser(req) {
   const h = req.headers.authorization || ''
   const token = h.startsWith('Bearer ') ? h.slice(7) : ''
   if (!token) return null
-  try {
-    const p = await verify(token)
-    const id = String(p.sub || p.id || '')
-    if (!id) return null
-    let name = p.name, email = p.email, image = p.image
-    if (!name || !email) {
-      try {
-        const r = (await hasAuthTable()) ? await sql.query('select name, email, image from neon_auth."user" where id = $1', [id]) : []
-        if (r[0]) ({ name, email, image } = { name: name || r[0].name, email: email || r[0].email, image: image || r[0].image })
-      } catch {}
-    }
-    return { id, name: name || 'Hincha', email: email || '', image: image || '' }
-  } catch {
-    return null
+  let p = null
+  try { p = await verify(token) } catch (e) { console.warn('jwt no válido:', e.code || e.message, 'partes:', token.split('.').length) }
+  let id = p ? String(p.sub || p.id || '') : ''
+  let name = p?.name, email = p?.email, image = p?.image
+  if (!id) {
+    const r = await fromDb('select "userId" as uid from neon_auth."session" where token = $1 and "expiresAt" > now()', [token])
+    id = r[0]?.uid || ''
   }
+  if (!id) { console.warn('auth: usuario no encontrado'); return null }
+  if (!name || !email) {
+    const r = await fromDb('select name, email, image from neon_auth."user" where id = $1', [id])
+    if (r[0]) { name = name || r[0].name; email = email || r[0].email; image = image || r[0].image }
+  }
+  if (!email) console.warn('auth: usuario sin email', id, Object.keys(p || {}).join(','))
+  return { id, name: name || 'Hincha', email: email || '', image: image || '' }
 }
 
 export function isAdmin(user) {

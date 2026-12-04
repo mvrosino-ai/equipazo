@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { SPORTS, MODES, weekly, BUDGET } from './lib/rules.js'
+import { SPORTS, MODES, weekly, BUDGET, FORMATIONS } from './lib/rules.js'
 import { loadPlayers, stopListening, loadClubs, loadMeta, countries, ERAS, eraLabel, norm } from './lib/data.js'
-import { store, decodeTeam, hasCommunity, community } from './lib/store.js'
+import { store, decodeTeam, encodeTeam } from './lib/store.js'
+import { api, vkey, track, hasAuth } from './lib/api.js'
+import { initSession, useSession, deleteCloud, requireLogin } from './lib/session.js'
+import { LoginGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel } from './components/Social.jsx'
 import Builder, { newTeam } from './components/Builder.jsx'
 import { teamSubtitle } from './components/ShareSheet.jsx'
 import { Logo, Toaster, Sheet, toast, Icon, Seg } from './components/ui.jsx'
@@ -11,51 +14,102 @@ const X = import.meta.env.VITE_X_HANDLE || 'equipazoapp'
 const IG = import.meta.env.VITE_IG_HANDLE || 'equipazo.app'
 
 
+function visitRef() {
+  const u = new URLSearchParams(location.search)
+  let ref = u.get('utm_source') || u.get('ref') || ''
+  if (!ref && document.referrer) { try { const h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname) ref = h } catch {} }
+  return ref || (location.hash.match(/^#[tdc]=/) || location.pathname.startsWith('/d/') ? 'link' : 'directo')
+}
+
 export default function App() {
   const [tab, setTab] = useState('home')
   const [team, setTeam] = useState(null)
   const [setup, setSetup] = useState(null)
+  const [chal, setChal] = useState(null) // id de desafío abierto
+  const [submit, setSubmit] = useState(null) // equipo listo para mandar al desafío
+  const [acct, setAcct] = useState(false)
+  const [panel, setPanel] = useState(false)
   const [theme, setTheme] = useState(() => (localStorage.getItem('equipazo:theme') === 'oscuro' ? 'oscuro' : ''))
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('equipazo:theme', theme) }, [theme])
 
-  useEffect(() => { // links compartidos: #t= equipo, #d= desafío
+  useEffect(() => {
+    if (!sessionStorage.getItem('equipazo:visit')) { sessionStorage.setItem('equipazo:visit', '1'); track('visit', { ref: visitRef(), path: location.pathname }) }
+    initSession()
+    // volver a donde estaba antes del login con Google
+    let back = null
+    try { back = sessionStorage.getItem('equipazo:after-login'); sessionStorage.removeItem('equipazo:after-login') } catch {}
+    if (back?.startsWith('team:')) { const t = store.teams().find(x => x.id === back.slice(5)); if (t) { setTeam(t); toast('¡Listo! Ya podés compartir') } }
+    else if (back?.startsWith('#') && !location.hash) location.hash = back
+    openHash()
+    const f = () => openHash()
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+
+  function openHash() { // links: #c= desafío 1 vs 1, #t= equipo, #d= desafío viejo, #panel
+    if (location.hash === '#panel') { history.replaceState(null, '', '/'); return setPanel(true) }
+    const c = location.hash.match(/^#c=([\w-]+)/)
+    if (c) { history.replaceState(null, '', '/'); setTeam(null); return setChal(c[1]) }
     const m = location.hash.match(/^#([td])=(.+)/)
     if (!m) return
     const o = decodeTeam(m[2])
     history.replaceState(null, '', '/')
     if (!o || !['futbol', 'basket'].includes(o.s)) return toast('Link inválido')
     const base = newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n })
-    setTeam(m[1] === 't' ? { ...base, _resolve: true, _raw: o } : { ...base, formation: base.formation })
+    setTeam(m[1] === 't' ? { ...base, _resolve: true, _raw: o } : { ...base, formation: FORMATIONS[o.s]?.[o.f] ? o.f : base.formation })
     if (m[1] === 'd') toast('¡Te desafiaron! Armá tu versión')
-  }, [])
+  }
+
+  async function sendChallenge(name) {
+    const { t, c } = submit
+    try {
+      await api('challenges', { method: 'POST', body: { action: 'enter', id: c.id, vkey, name, code: encodeTeam(t) } })
+      track('challenge_enter', { sport: t.sport })
+      store.saveTeam({ ...t, name: `Desafío de ${c.creator}`, _challenge: undefined, updated: Date.now() })
+      setSubmit(null); setTeam(null); setChal(c.id); toast('¡Enviado! Ahora votá')
+    } catch (e) { toast(e.message || 'No se pudo enviar') }
+  }
 
   const start = cfg => { setSetup(null); setTeam(newTeam(cfg)) }
-  if (team) return <div className="app" style={{ paddingBottom: 30 }}><Builder key={team.id} initial={team} onBack={() => { setTeam(null); setTab('teams') }} /><Toaster /></div>
+  const shell = x => <div className="app">{x}<LoginGate /><Toaster /></div>
 
-  return (
-    <div className="app">
-      {tab === 'home' && <Home onSetup={setSetup} onStart={start} />}
-      {tab === 'teams' && <Teams onOpen={t => setTeam(t)} onNew={() => setSetup({})} />}
-      {tab === 'clubs' && <Clubs onStart={start} />}
-      {tab === 'community' && <Community onOpen={o => setTeam({ ...newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n }), _resolve: true, _raw: o })} />}
-      {tab === 'info' && <Info theme={theme} setTheme={setTheme} />}
-      {setup && <Setup init={setup} onClose={() => setSetup(null)} onStart={start} />}
-      <nav className="nav"><div>
-        {[['home', 'home', 'Inicio'], ['teams', 'shirt', 'Mis equipos'], ['clubs', 'shield', 'Clubes'], ['community', 'people', 'Comunidad'], ['info', 'info', 'Info']].map(([id, ic, l]) =>
-          <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}><span className="ni"><Icon name={ic} size={tab === id ? 18 : 21} stroke={tab === id ? 2.2 : 2} /></span>{l}</button>)}
-      </div></nav>
-      <Toaster />
-    </div>
-  )
+  if (team) return shell(<div style={{ paddingBottom: 30 }}>
+    <Builder key={team.id} initial={team} onBack={() => { setTeam(null); if (team._challenge) setChal(team._challenge.id); else setTab('teams') }} onSubmitChallenge={t => setSubmit({ t, c: team._challenge })} />
+    {submit && <SubmitChallenge challenge={submit.c} onSend={sendChallenge} onClose={() => setSubmit(null)} />}
+  </div>)
+  if (panel) return shell(<Panel onBack={() => setPanel(false)} />)
+  if (chal) return shell(<ChallengeView id={chal} onBack={() => setChal(null)} onHome={() => { setChal(null); setTab('home') }}
+    onPlay={(r, c) => setTeam({ ...newTeam({ sport: c.sport, g: r.g, mode: r.m, scope: r.sc, name: 'Mi respuesta' }), ...(FORMATIONS[c.sport]?.[r.f] ? { formation: r.f } : {}), _challenge: { id: c.id, creator: c.creator } })} />)
+
+  return shell(<>
+    {tab === 'home' && <Home onSetup={setSetup} onStart={start} onAccount={() => setAcct(true)} />}
+    {tab === 'teams' && <Teams onOpen={t => setTeam(t)} onNew={() => setSetup({})} />}
+    {tab === 'clubs' && <Clubs onStart={start} />}
+    {tab === 'community' && <Community onOpen={o => setTeam({ ...newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n }), _resolve: true, _raw: o })} />}
+    {tab === 'info' && <Info theme={theme} setTheme={setTheme} />}
+    {setup && <Setup init={setup} onClose={() => setSetup(null)} onStart={start} />}
+    {acct && <AccountSheet onClose={() => setAcct(false)} onPanel={() => setPanel(true)} />}
+    <nav className="nav"><div>
+      {[['home', 'home', 'Inicio'], ['teams', 'shirt', 'Mis equipos'], ['clubs', 'shield', 'Clubes'], ['community', 'people', 'Comunidad'], ['info', 'info', 'Info']].map(([id, ic, l]) =>
+        <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}><span className="ni"><Icon name={ic} size={tab === id ? 18 : 21} stroke={tab === id ? 2.2 : 2} /></span>{l}</button>)}
+    </div></nav>
+  </>)
+}
+
+function AccountButton({ onAccount }) {
+  const { user } = useSession()
+  if (!hasAuth || user === undefined) return <span className="hello">¡Hola, DT!</span>
+  if (!user) return <button className="btn sm soft" onClick={() => requireLogin()}>Entrar</button>
+  return <button className="acct" onClick={onAccount} aria-label="Mi cuenta"><span>{user.name.split(' ')[0]}</span><Avatar user={user} size={34} /></button>
 }
 
 const CH_DESC = {
-  futbol: { seleccion: '¿Quién va al arco? ¿Quién es tu 10? Armalo y desafiá a tus amigos.', club: 'Los mejores de la historia de tu club, en una sola cancha.', epoca: 'Solo vale una década. ¿Cuál fue la mejor?', libre: 'Sin límites de país ni época. El mejor de todos los tiempos.' },
-  basket: { seleccion: 'Cinco titulares, banco y DT. ¿Te animás a superar a los originales?', presupuesto: 'Cada jugador cuesta. Armá el mejor quinteto sin pasarte.', libre: 'Cualquier jugador de cualquier liga. Tu quinteto soñado.' },
+  futbol: { seleccion: '¿Quién va al arco? ¿Quién es tu 10? Armalo y desafiá a tus amigos.', club: 'Los mejores de la historia de tu club, en una sola cancha.', epoca: 'Solo vale una década. ¿Cuál fue la mejor?', libre: 'Sin límites de país ni época. El mejor de todos los tiempos.', presupuesto: 'Cada jugador cuesta. Armá el mejor 11 sin pasarte.' },
+  basket: { seleccion: 'Cinco titulares, banco y DT. ¿Te animás a superar a los originales?', presupuesto: 'Cada jugador cuesta. Armá el mejor quinteto sin pasarte.', libre: 'Cualquier jugador de cualquier liga. Tu quinteto soñado.', club: 'La historia de tu club de básquet en un quinteto.', epoca: 'Solo vale una década. ¿Qué quinteto armás?' },
 }
 const STEP_C = [['var(--red-soft)', 'var(--red-dark)'], ['var(--green-soft)', 'var(--green-ink)'], ['var(--gold-soft)', 'var(--gold-ink)']]
 
-function Home({ onSetup, onStart }) {
+function Home({ onSetup, onStart, onAccount }) {
   const w = weekly()
   const [meta, setMeta] = useState(null)
   useEffect(() => { loadMeta().then(setMeta) }, [])
@@ -63,17 +117,19 @@ function Home({ onSetup, onStart }) {
   const n = v => v.toLocaleString('es-AR')
   return (
     <>
-      <div className="top"><h1><Logo />Equipazo</h1><span className="hello">¡Hola, DT!</span></div>
+      <div className="top"><h1><Logo />Equipazo</h1><AccountButton onAccount={onAccount} /></div>
       <div className="pad stack" style={{ paddingTop: 6 }}>
-        <div className="hero">
-          <span className="pill">Desafío de la semana #{w.week}</span>
-          <h2>{w.t}</h2>
-          <p>{CH_DESC[w.s]?.[w.m] || 'Armalo, compartilo y desafiá a tus amigos.'}</p>
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <button className="btn" onClick={() => (w.m === 'club' ? onSetup({ sport: w.s, mode: 'club' }) : onStart({ sport: w.s, mode: w.m, scope: w.sc }))}>Jugar el desafío</button>
-            <span className="tiny" style={{ fontWeight: 700, opacity: .85 }}>Cambia el lunes</span>
-          </div>
+        <div className="weekly">
+          {[w.futbol, w.basket].map(c => (
+            <div key={c.s} className={'hero wk ' + c.s}>
+              <span className="pill">{c.s === 'basket' ? '🏀 Básquet' : '⚽ Fútbol'} · Semana #{w.week}</span>
+              <h2>{c.t}</h2>
+              <p>{CH_DESC[c.s]?.[c.m] || 'Armalo, compartilo y desafiá a tus amigos.'}</p>
+              <button className="btn" onClick={() => (c.m === 'club' ? onSetup({ sport: c.s, mode: 'club' }) : onStart({ sport: c.s, mode: c.m, scope: c.sc, week: w.week }))}>Jugar</button>
+            </div>
+          ))}
         </div>
+        <p className="tiny muted" style={{ textAlign: 'center', margin: '-4px 0 0', fontWeight: 700 }}>Los desafíos cambian cada lunes · deslizá para ver los dos</p>
         <div style={{ marginTop: 22 }}>
           <h3 className="h3">¿Qué armamos hoy?</h3>
           <div className="grid2">
@@ -91,7 +147,7 @@ function Home({ onSetup, onStart }) {
         <div style={{ marginTop: 22 }}>
           <h3 className="h3">Así se juega</h3>
           <div className="stack" style={{ gap: 10 }}>
-            {[[<><b>Elegí el modo:</b> selección, tu club, libre, una época o con presupuesto.</>], [<><b>Tocá un lugar</b> en la cancha y elegí al jugador. Sumá suplentes y DT.</>], [<><b>Compartí tu placa</b> y mandale el desafío a tus amigos.</>]].map(([t], i) => (
+            {[[<><b>Elegí el modo:</b> selección, tu club, libre, una época o con presupuesto.</>], [<><b>Tocá un lugar</b> en la cancha y elegí al jugador. Sumá suplentes y DT.</>], [<><b>Desafiá a un amigo:</b> arma el suyo sin ver el tuyo y los demás votan.</>]].map(([t], i) => (
               <div key={i} className="step"><span style={{ background: STEP_C[i][0], color: STEP_C[i][1] }}>{i + 1}</span><span>{t}</span></div>
             ))}
           </div>
@@ -158,13 +214,24 @@ function Setup({ init, onClose, onStart }) {
 }
 
 function Teams({ onOpen, onNew }) {
+  const { user } = useSession()
   const [list, setList] = useState(store.teams())
+  const [cloud, setCloud] = useState(store.cloud())
+  useEffect(() => { // trae los equipos de la cuenta (de otros dispositivos)
+    if (!user) return
+    api('teams').then(r => { store.setCloud(r.teams); setCloud(r.teams) }).catch(() => {})
+  }, [user?.id])
+  const localIds = new Set(list.map(t => t.id))
+  const remote = cloud.filter(t => !localIds.has(t.id)).map(t => { const o = decodeTeam(t.code); return o && { id: t.id, o, name: t.name, sport: t.sport } }).filter(Boolean)
+  const del = async id => { if (!confirm('¿Borrar este equipo?')) return; store.deleteTeam(id); await deleteCloud(id); setList(store.teams()); setCloud(cloud.filter(t => t.id !== id)); store.setCloud(cloud.filter(t => t.id !== id)) }
   return (
     <>
       <div className="top"><h1>Mis equipos</h1><button className="btn sm" onClick={onNew}>+ Nuevo</button></div>
-      <p className="pad small muted" style={{ margin: '0 0 14px', fontWeight: 600 }}>Tus equipos se guardan en este teléfono. Tocá uno para seguir armándolo.</p>
+      <p className="pad small muted" style={{ margin: '0 0 14px', fontWeight: 600 }}>
+        {user ? 'Se guardan en tu cuenta: los ves desde cualquier celular o compu.' : <>Se guardan en este teléfono. {hasAuth && <button className="linkbtn" onClick={() => requireLogin('Entrá para guardar tus equipos en tu cuenta y verlos desde cualquier lado.')}>Entrá con Google</button>} para no perderlos.</>}
+      </p>
       <div className="list">
-        {list.length === 0 && <div className="invite"><b>Todavía no armaste ninguno</b>Tocá “+ Nuevo” y empezá con tu selección o tu club.</div>}
+        {list.length + remote.length === 0 && <div className="invite"><b>Todavía no armaste ninguno</b>Tocá “+ Nuevo” y empezá con tu selección o tu club.</div>}
         {list.map(t => (
           <div key={t.id} className="pl">
             <button className={'art ' + t.sport} style={{ width: 56, height: 56, borderRadius: 14, display: 'grid', placeItems: 'center' }} onClick={() => onOpen(t)} aria-label={`Abrir ${t.name}`}><Logo /></button>
@@ -173,7 +240,17 @@ function Teams({ onOpen, onNew }) {
               <span>{teamSubtitle(t)}</span>
               <span>{t.xi.filter(Boolean).length}/{t.xi.length} titulares · {t.bench.filter(Boolean).length + (t.dt ? 1 : 0)} en el banco</span>
             </button>
-            <button className="icon flat" aria-label="Borrar" onClick={() => { if (confirm('¿Borrar este equipo?')) { store.deleteTeam(t.id); setList(store.teams()) } }}><Icon name="trash" size={18} /></button>
+            <button className="icon flat" aria-label="Borrar" onClick={() => del(t.id)}><Icon name="trash" size={18} /></button>
+          </div>
+        ))}
+        {remote.map(t => (
+          <div key={t.id} className="pl">
+            <button className={'art ' + t.sport} style={{ width: 56, height: 56, borderRadius: 14, display: 'grid', placeItems: 'center' }} onClick={() => onOpen({ ...newTeam({ sport: t.o.s, g: t.o.g, mode: t.o.m, scope: t.o.sc, name: t.o.n }), _resolve: true, _raw: { ...t.o, id: t.id } })} aria-label={`Abrir ${t.name}`}><Logo /></button>
+            <button className="grow" style={{ textAlign: 'left' }} onClick={() => onOpen({ ...newTeam({ sport: t.o.s, g: t.o.g, mode: t.o.m, scope: t.o.sc, name: t.o.n }), _resolve: true, _raw: { ...t.o, id: t.id } })}>
+              <b style={{ fontFamily: 'var(--head)', fontSize: 16 }}>{t.name}</b>
+              <span>{t.sport === 'basket' ? 'Básquet' : 'Fútbol'} · desde otro dispositivo</span>
+            </button>
+            <button className="icon flat" aria-label="Borrar" onClick={() => del(t.id)}><Icon name="trash" size={18} /></button>
           </div>
         ))}
         {list.length > 0 && list.every(t => t.sport === list[0].sport) && <div className="invite" style={{ marginTop: 14 }}><b>¿Y si armás uno de {list[0].sport === 'futbol' ? 'básquet' : 'fútbol'}?</b>Tocá “+ Nuevo” y probá el otro deporte.</div>}
@@ -233,33 +310,43 @@ function Clubs({ onStart }) {
 
 function Community({ onOpen }) {
   const [sport, setSport] = useState('futbol')
+  const [sort, setSort] = useState('week')
   const [list, setList] = useState(null)
-  useEffect(() => { if (hasCommunity) { setList(null); community.list(sport).then(setList) } }, [sport])
+  const [err, setErr] = useState(false)
+  const { user } = useSession()
+  useEffect(() => { setList(null); setErr(false); api('community', { query: { sport, sort, vkey } }).then(r => setList(r.teams)).catch(() => setErr(true)) }, [sport, sort, user?.id])
+  async function like(t) {
+    if (t.liked) return
+    setList(list.map(x => (x.id === t.id ? { ...x, liked: true, likes: x.likes + 1 } : x)))
+    try { await api('community', { method: 'POST', body: { action: 'like', id: t.id, vkey } }); track('like', { sport }) } catch {}
+  }
+  async function unpublish(t) {
+    if (!confirm('¿Sacar este equipo de la comunidad?')) return
+    try { await api('community', { method: 'POST', body: { action: 'unpublish', id: t.id } }); setList(list.filter(x => x.id !== t.id)) } catch (e) { toast(e.message) }
+  }
   return (
     <>
       <div className="top"><h1>Comunidad</h1></div>
-      {!hasCommunity ? (
-        <div className="pad stack">
-          <div className="darkcard"><span className="pill">Muy pronto</span><h2>La tribuna de Equipazo</h2><p>Vas a poder publicar tu equipo, votar los mejores y ver el ranking semanal.</p></div>
-          <div className="pinkcard"><b style={{ display: 'block', fontFamily: 'var(--head)', fontSize: 16, marginBottom: 4 }}>Mientras tanto…</b>Compartí tu placa en X o Instagram con <b>#Equipazo</b> y seguinos en <a href={`https://x.com/${X}`} target="_blank" rel="noreferrer" style={{ fontWeight: 800 }}>@{X}</a>.</div>
+      <div className="pad stack">
+        <Seg items={[['futbol', 'Fútbol'], ['basket', 'Básquet']]} value={sport} onChange={setSport} />
+        <div className="row" style={{ gap: 8 }}>
+          {[['week', '🏆 Ranking de la semana'], ['new', 'Nuevos']].map(([v, l]) => <button key={v} className={'chip' + (sort === v ? ' on' : '')} onClick={() => setSort(v)}>{l}</button>)}
         </div>
-      ) : (
-        <>
-          <div className="pad stack">
-            <Seg items={[['futbol', 'Fútbol'], ['basket', 'Básquet']]} value={sport} onChange={setSport} />
-            {!list && <div className="empty">Cargando…</div>}
-            {list?.length === 0 && <div className="empty"><b>Nadie publicó todavía</b>¡Sé el primero!</div>}
-            {list?.map(t => (
-              <div key={t.id} className="card row">
-                <button className="grow" style={{ textAlign: 'left' }} onClick={() => { const o = decodeTeam(t.code); o && onOpen(o) }}>
-                  <b style={{ fontFamily: 'var(--head)' }}>{t.name}</b><div className="small muted">{[t.scope, t.author].filter(Boolean).join(' · ')}</div>
-                </button>
-                <button className="btn sm soft row" style={{ gap: 6 }} onClick={async () => { await community.like(t.id); setList(list.map(x => (x.id === t.id ? { ...x, likes: x.likes + 1 } : x))) }}><Icon name="heart" size={16} />{t.likes}</button>
-              </div>
-            ))}
+        {err && <div className="empty"><b>No se pudo cargar</b>Probá de nuevo en un rato.</div>}
+        {!list && !err && <div className="empty">Cargando…</div>}
+        {list?.length === 0 && <div className="invite"><b>{sort === 'week' ? 'Nadie publicó esta semana' : 'Nadie publicó todavía'}</b>Armá tu equipo, tocá “Compartir” y después “Publicar”. ¡Sé el primero del ranking!</div>}
+        {list?.map((t, i) => (
+          <div key={t.id} className="card row cm">
+            {sort === 'week' && <span className={'rank r' + (i + 1)}>{i + 1}</span>}
+            <button className="grow" style={{ textAlign: 'left' }} onClick={() => { const o = decodeTeam(t.code); o && onOpen(o) }}>
+              <b style={{ fontFamily: 'var(--head)' }}>{t.name}</b><div className="small muted">{[t.author || 'Anónimo', t.scope].filter(Boolean).join(' · ')}</div>
+            </button>
+            {t.mine && <button className="icon flat" aria-label="Sacar de la comunidad" onClick={() => unpublish(t)}><Icon name="trash" size={16} /></button>}
+            <button className={'btn sm row ' + (t.liked ? 'dark' : 'soft')} style={{ gap: 6 }} onClick={() => like(t)} aria-label="Me gusta"><Icon name="heart" size={16} />{t.likes}</button>
           </div>
-        </>
-      )}
+        ))}
+        <div className="pinkcard small">Compartí tu placa en X o Instagram con <b>#Equipazo</b> y seguinos en <a href={`https://x.com/${X}`} target="_blank" rel="noreferrer" style={{ fontWeight: 800 }}>@{X}</a>.</div>
+      </div>
     </>
   )
 }

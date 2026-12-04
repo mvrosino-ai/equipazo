@@ -55,18 +55,31 @@ export const MODES = [
 ]
 export const BUDGET = { futbol: 230, basket: 140 }
 
-const CHALLENGES = [
-  { t: 'El 11 ideal de la Selección', s: 'futbol', m: 'seleccion', sc: 'Argentina' },
-  { t: 'Los 5 de la Generación Dorada… o mejores', s: 'basket', m: 'seleccion', sc: 'Argentina' },
-  { t: 'Tu club, toda la historia', s: 'futbol', m: 'club', sc: '' },
-  { t: 'Solo jugadores de los 90', s: 'futbol', m: 'epoca', sc: '1990' },
-  { t: 'Quinteto con presupuesto ajustado', s: 'basket', m: 'presupuesto', sc: '' },
-  { t: 'El mejor equipo del mundo, sin límites', s: 'futbol', m: 'libre', sc: '' },
-  { t: 'La Liga Nacional de todos los tiempos', s: 'basket', m: 'libre', sc: '' },
-  { t: 'Uruguay: el 11 celeste ideal', s: 'futbol', m: 'seleccion', sc: 'Uruguay' },
+// Dos desafíos por semana: uno de fútbol y uno de básquet (cambian los lunes)
+const CH_FUTBOL = [
+  { t: 'El 11 ideal de la Selección', m: 'seleccion', sc: 'Argentina' },
+  { t: 'Tu club, toda la historia', m: 'club', sc: '' },
+  { t: 'Solo jugadores de los 90', m: 'epoca', sc: '1990' },
+  { t: 'El mejor equipo del mundo, sin límites', m: 'libre', sc: '' },
+  { t: 'Uruguay: el 11 celeste ideal', m: 'seleccion', sc: 'Uruguay' },
+  { t: 'El 11 de los 2000', m: 'epoca', sc: '2000' },
+  { t: 'Un 11 de crack con presupuesto', m: 'presupuesto', sc: '' },
+  { t: 'Brasil: el jogo bonito ideal', m: 'seleccion', sc: 'Brasil' },
+]
+const CH_BASKET = [
+  { t: 'Los 5 de la Generación Dorada… o mejores', m: 'seleccion', sc: 'Argentina' },
+  { t: 'La Liga Nacional de todos los tiempos', m: 'libre', sc: '' },
+  { t: 'Quinteto con presupuesto ajustado', m: 'presupuesto', sc: '' },
+  { t: 'Tu club de básquet, toda la historia', m: 'club', sc: '' },
+  { t: 'El quinteto de los 90', m: 'epoca', sc: '1990' },
+  { t: 'El Dream Team ideal', m: 'seleccion', sc: 'EE.UU.' },
 ]
 export function weekly(date = new Date()) {
   const start = new Date(2025, 11, 29) // lunes: el desafío cambia cada lunes
   const wk = Math.floor((date - start) / 6048e5)
-  return { ...CHALLENGES[wk % CHALLENGES.length], week: wk + 1 }
+  return {
+    week: wk + 1,
+    futbol: { ...CH_FUTBOL[wk % CH_FUTBOL.length], s: 'futbol' },
+    basket: { ...CH_BASKET[wk % CH_BASKET.length], s: 'basket' },
+  }
 }

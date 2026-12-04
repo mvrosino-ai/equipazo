@@ -2,18 +2,20 @@ import { useEffect, useMemo, useState, useDeferredValue } from 'react'
 import { loadPlayers, stopListening, playsFor, norm, ERAS, eraLabel, status, countries } from '../lib/data.js'
 import { FORMATIONS, BENCH, ROLES, ROLE_NAME, BUDGET, fits } from '../lib/rules.js'
 import { store } from '../lib/store.js'
+import { track } from '../lib/api.js'
+import { saveCloud, getSession } from '../lib/session.js'
 import { Chips, Jersey, Icon, short, toast } from './ui.jsx'
 import PlayerSheet from './PlayerSheet.jsx'
 import ShareSheet, { teamSubtitle } from './ShareSheet.jsx'
 import AddPlayer from './AddPlayer.jsx'
 
-export function newTeam({ sport, g = 'M', mode = 'libre', scope = '', name }) {
+export function newTeam({ sport, g = 'M', mode = 'libre', scope = '', name, week }) {
   const formation = Object.keys(FORMATIONS[sport])[0]
   const auto = mode === 'seleccion' ? `${scope} ideal` : mode === 'club' ? `${scope} de todos los tiempos` : mode === 'epoca' ? `Mi equipo de los ${scope.slice(2)}` : mode === 'presupuesto' ? 'Mi equipo con presupuesto' : 'Mi equipo ideal'
-  return { id: 't' + Date.now(), sport, g, mode, scope, formation, name: name || auto, xi: FORMATIONS[sport][formation].map(() => null), bench: Array(BENCH[sport]).fill(null), dt: null, created: Date.now() }
+  return { id: 't' + Date.now(), sport, g, mode, scope, formation, name: name || auto, xi: FORMATIONS[sport][formation].map(() => null), bench: Array(BENCH[sport]).fill(null), dt: null, created: Date.now(), ...(week ? { week } : {}) }
 }
 
-export default function Builder({ initial, onBack }) {
+export default function Builder({ initial, onBack, onSubmitChallenge }) {
   const [t, setT] = useState(initial)
   const [all, setAll] = useState(null)
   const [q, setQ] = useState('')
@@ -30,6 +32,14 @@ export default function Builder({ initial, onBack }) {
 
   useEffect(() => { loadPlayers(t.sport, setAll).then(l => setAll(a => (a && a.length > l.length ? a : l))); return () => stopListening(t.sport, setAll) }, [t.sport])
   useEffect(() => { if (initial._resolve && all) setT(resolve(initial._raw, all, t.sport)) }, [all]) // equipos compartidos
+  useEffect(() => { // métricas: equipo nuevo
+    if (!initial._resolve && !initial.xi.some(Boolean)) track('team_start', { sport: initial.sport, mode: initial.mode, scope: initial.scope || '', g: initial.g, weekly: !!initial.week, challenge: !!initial._challenge })
+  }, [])
+  const isFull = t.xi.every(Boolean)
+  const [wasFull, setWasFull] = useState(!!initial._resolve || initial.xi.every(Boolean))
+  useEffect(() => {
+    if (isFull && !wasFull) { setWasFull(true); track('team_complete', { sport: t.sport, mode: t.mode, scope: t.scope || '', challenge: !!initial._challenge, xi: t.xi.map(p => p.n) }) }
+  }, [isFull])
   const slots = FORMATIONS[t.sport][t.formation]
   const chosen = [...t.xi, ...t.bench, t.dt].filter(Boolean)
   const ids = new Set(chosen.map(p => p.id))
@@ -105,7 +115,13 @@ export default function Builder({ initial, onBack }) {
     for (const p of rest) { const i = xi.findIndex(x => !x); if (i >= 0) xi[i] = p }
     setT({ ...t, formation: f, xi }); setActive(null)
   }
-  function save() { store.saveTeam({ ...t, updated: Date.now() }); toast('Equipo guardado en “Mis equipos”') }
+  async function save() {
+    const n = { ...t, updated: Date.now() }
+    store.saveTeam(n)
+    track('team_save', { sport: t.sport, mode: t.mode })
+    if (getSession().user) toast((await saveCloud(n)) ? 'Guardado en tu cuenta' : 'Guardado en este celular (sin conexión)')
+    else toast('Guardado en este celular. Entrá con Google para tenerlo en todos lados')
+  }
   const full = t.xi.filter(Boolean).length
   const missing = t.xi.findIndex(x => !x)
   const nums = (() => { // dorsales sin repetir: el real si está libre, si no uno del puesto
@@ -119,7 +135,9 @@ export default function Builder({ initial, onBack }) {
       <div className="top">
         <button className="icon" onClick={onBack} aria-label="Volver"><Icon name="back" stroke={2.4} /></button>
         <input aria-label="Nombre del equipo" value={t.name} onChange={e => setT({ ...t, name: e.target.value })} style={{ fontFamily: 'var(--head)', fontWeight: 800, fontSize: 19, border: 0, background: 'transparent', padding: '6px 0', flex: 1, minWidth: 0 }} />
-        <button className="btn sm" onClick={() => { save(); setShare(true) }} disabled={!full}>Compartir</button>
+        {initial._challenge
+          ? <button className="btn sm" onClick={() => onSubmitChallenge(t)} disabled={!isFull}>Enviar</button>
+          : <button className="btn sm" onClick={() => { save(); setShare(true); track('share_open', { sport: t.sport }) }} disabled={!full}>Compartir</button>}
       </div>
       <div className="pad row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
         <span className="small muted" style={{ fontWeight: 700 }}>{teamSubtitle(t)}</span>
@@ -145,6 +163,7 @@ export default function Builder({ initial, onBack }) {
       <div className={'tip' + (missing < 0 ? ' done' : '')}>
         <span>{missing < 0 ? '✓' : '!'}</span>
         <span>{missing >= 0 ? <><b>Te falta: {(ROLE_NAME[slots[missing].role] || slots[missing].role).toLowerCase()}.</b> Tocá el lugar vacío y elegilo abajo.</>
+          : initial._challenge ? <><b>¡Listo!</b> Tocá “Enviar” para comparar con el equipo de {initial._challenge.creator}.</>
           : (t.dt && t.bench.every(Boolean)) ? <><b>¡Qué equipazo!</b> Ya podés compartirlo.</> : <><b>¡Titulares completos!</b> Sumá suplentes y DT, o compartilo ya.</>}</span>
       </div>
       <div className="label" style={{ marginTop: 6, padding: '6px 18px 8px' }}>Banco y DT · {t.bench.filter(Boolean).length} de {t.bench.length} suplentes</div>
@@ -211,7 +230,7 @@ function resolve(o, all, sport) {
   const formation = FORMATIONS[sport][o.f] ? o.f : Object.keys(FORMATIONS[sport])[0]
   const n = FORMATIONS[sport][formation].length
   return {
-    id: 't' + Date.now(), sport, g: o.g || 'M', mode: o.m || 'libre', scope: o.sc || '', formation, name: o.n || 'Equipo compartido',
+    id: o.id || 't' + Date.now(), ...(o.w ? { week: o.w } : {}), sport, g: o.g || 'M', mode: o.m || 'libre', scope: o.sc || '', formation, name: o.n || 'Equipo compartido',
     xi: Array.from({ length: n }, (_, i) => r(o.x?.[i])), bench: Array.from({ length: BENCH[sport] }, (_, i) => r(o.b?.[i])), dt: r(o.d), created: Date.now(),
   }
 }

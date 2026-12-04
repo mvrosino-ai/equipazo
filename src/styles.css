@@ -214,3 +214,40 @@ a { color: var(--red) }
 .darkcard h2 { font-size: 24px; line-height: 1.1; margin: 12px 0 6px } .darkcard p { margin: 0; font-size: 14px; opacity: .9 }
 .pinkcard { background: var(--red-soft); border-radius: 18px; padding: 16px; font-size: 14px }
 .club-sw { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; background: var(--sunk); color: var(--muted) }
+.challenge-cta { display: flex; gap: 12px; align-items: center; background: var(--gold-soft); border-radius: 18px; padding: 14px }
+.challenge-cta b { display: block; font-family: var(--head); font-size: 17px } .challenge-cta span { font-size: 13px; color: var(--muted); font-weight: 600 }
+.challenge-cta .btn { flex-shrink: 0 }
+.weekly { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none }
+.weekly::-webkit-scrollbar { display: none }
+.weekly .hero { flex: 0 0 86%; scroll-snap-align: center; display: flex; flex-direction: column; margin: 0 }
+.weekly .hero p { flex: 1 } .weekly .hero .btn { align-self: flex-start }
+.hero.wk.basket { background: linear-gradient(135deg, #e8702a, #b8461a) }
+.acct { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px }
+.avatar { display: inline-grid; place-items: center; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-family: var(--head) }
+.btn.google { width: 100%; background: #fff; color: #1f1f1f; border: 1.5px solid #dadce0; gap: 10px; display: flex; justify-content: center; align-items: center }
+.linkbtn { color: var(--red); font-weight: 800; text-decoration: underline; padding: 0 }
+.chip.on { background: var(--ink); color: var(--bg) }
+.cm { gap: 10px }
+.rank { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-family: var(--head); background: var(--soft, #eee) }
+.rank.r1 { background: #f5c542; color: #3b2a00 } .rank.r2 { background: #d5d8dc; color: #333 } .rank.r3 { background: #e0a370; color: #3b1d00 }
+.matchup { padding: 14px }
+.mu-title { display: flex; justify-content: center; align-items: baseline; gap: 8px; font-family: var(--head); font-size: 17px; margin-bottom: 10px }
+.mu-title span { font-size: 13px; color: var(--muted) }
+.mu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.lineup { border-radius: 14px; background: var(--bg2, rgba(0,0,0,.04)); padding: 10px; font-size: 13px; border: 2px solid transparent }
+.lineup.hl { border-color: var(--red) }
+.lu-h { font-weight: 800; font-family: var(--head); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.lu-r { display: flex; gap: 6px; padding: 2px 0; white-space: nowrap; overflow: hidden }
+.lu-r small { width: 28px; flex-shrink: 0; color: var(--muted); font-weight: 800; font-size: 10px; padding-top: 2px }
+.lu-r span { overflow: hidden; text-overflow: ellipsis; font-weight: 600 }
+.lu-r.dt { border-top: 1px dashed var(--line, #ddd); margin-top: 4px; padding-top: 4px }
+.mu-vote { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px }
+.mu-vote .btn { font-size: 12px; padding: 8px 6px; white-space: normal; line-height: 1.2 }
+.bar { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr auto; gap: 8px; align-items: center; font-size: 13px; padding: 3px 0 }
+.bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600 }
+.bar .meter { height: 8px; border-radius: 4px; background: rgba(0,0,0,.07); overflow: hidden }
+.bar .meter i { display: block; height: 100%; background: var(--red); border-radius: 4px }
+.bar b { font-size: 12px; white-space: nowrap }
+.daily { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 4px 8px; font-size: 13px }
+.daily > span:nth-child(-n+4) { font-weight: 800; color: var(--muted); font-size: 11px }
+.daily b { font-weight: 700 }

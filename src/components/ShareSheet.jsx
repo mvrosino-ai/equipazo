@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
 import { Sheet, toast, short, Icon } from './ui.jsx'
-import { encodeTeam, hasCommunity, community } from '../lib/store.js'
+import { encodeTeam } from '../lib/store.js'
+import { api, track } from '../lib/api.js'
+import { requireLogin, cloudTeam } from '../lib/session.js'
 import { FORMATIONS, MODES } from '../lib/rules.js'
 
 const STYLES = [['', 'Cancha'], ['figu-s', 'Figurita'], ['dark', 'Noche']]
@@ -11,12 +13,22 @@ export function teamSubtitle(t) {
   return [t.sport === 'futbol' ? 'Fútbol' : 'Básquet', t.g === 'F' ? 'Femenino' : '', m, t.scope, t.formation].filter(Boolean).join(' · ')
 }
 
+export function ruleTitle(t) {
+  const sp = t.sport === 'basket' ? 'quinteto' : '11'
+  if (t.mode === 'seleccion') return `El ${sp} ideal de ${t.scope}`
+  if (t.mode === 'club') return `${t.scope}: el ${sp} de todos los tiempos`
+  if (t.mode === 'epoca') return `El mejor ${sp} de los ${String(t.scope).slice(2)}`
+  if (t.mode === 'presupuesto') return `El mejor ${sp} con presupuesto`
+  return `Tu ${sp} ideal, sin límites`
+}
+const emptyOf = t => ({ ...t, xi: t.xi.map(() => null), bench: t.bench.map(() => null), dt: null })
+
 export default function ShareSheet({ team, onClose }) {
   const [style, setStyle] = useState('')
   const [busy, setBusy] = useState(false)
   const ref = useRef()
   const url = `${location.origin}/#t=${encodeTeam(team)}`
-  const challenge = `${location.origin}/#d=${encodeTeam({ ...team, name: `Desafío: ${team.name}`, xi: team.xi.map(() => null), bench: team.bench.map(() => null), dt: null })}`
+  const [dlink, setDlink] = useState(null)
   const slots = FORMATIONS[team.sport][team.formation] || []
   const bench = team.bench.filter(Boolean)
   const text = `Armé mi ${team.name} en Equipazo ⚽🏀 ¿El tuyo?`
@@ -27,6 +39,7 @@ export default function ShareSheet({ team, onClose }) {
       const data = await toPng(ref.current, { pixelRatio: 3, cacheBust: true, style: { margin: '0' } })
       const blob = await (await fetch(data)).blob()
       const file = new File([blob], 'equipazo.png', { type: 'image/png' })
+      track('share_png', { sport: team.sport })
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: `${text} ${url}` })
       else { const a = document.createElement('a'); a.href = data; a.download = 'equipazo.png'; a.click() }
     } catch (e) { if (e?.name !== 'AbortError') toast('No se pudo generar la imagen') }
@@ -34,7 +47,26 @@ export default function ShareSheet({ team, onClose }) {
   }
   const copy = async (u, msg) => { try { await navigator.clipboard.writeText(u); toast(msg) } catch { prompt('Copiá el link', u) } }
   async function publish() {
-    try { await community.publish(team, encodeTeam(team)); toast('¡Publicado en la comunidad!') } catch { toast('No se pudo publicar') }
+    if (!requireLogin('Para publicar en la comunidad entrá con tu cuenta. Así tu equipo queda a tu nombre.', 'team:' + team.id)) return
+    try { await api('community', { method: 'POST', body: { action: 'publish', team: cloudTeam(team) } }); track('publish', { sport: team.sport }); toast('¡Publicado en la comunidad!') }
+    catch (e) { toast(e.message || 'No se pudo publicar') }
+  }
+  async function challenge() {
+    if (dlink) return sendChallenge(dlink)
+    if (!requireLogin('Para desafiar a un amigo entrá con tu cuenta. Así sabe quién lo desafía.', 'team:' + team.id)) return
+    setBusy(true)
+    try {
+      const r = await api('challenges', { method: 'POST', body: { action: 'create', sport: team.sport, title: ruleTitle(team), rules: encodeTeam(emptyOf(team)), code: encodeTeam(team) } })
+      const link = `${location.origin}/d/${r.id}`
+      setDlink(link); track('challenge_create', { sport: team.sport, mode: team.mode })
+      await sendChallenge(link)
+    } catch (e) { toast(e.message || 'No se pudo crear el desafío') }
+    setBusy(false)
+  }
+  async function sendChallenge(link) {
+    const msg = `Te desafío en Equipazo: ${ruleTitle(team)}. Armá el tuyo sin ver el mío y después comparamos. ¿Quién arma el mejor? 👉`
+    if (navigator.share) { try { await navigator.share({ title: 'Desafío Equipazo', text: msg, url: link }); return } catch (e) { if (e?.name === 'AbortError') return } }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${msg} ${link}`)}`, '_blank')
   }
 
   return (
@@ -56,14 +88,20 @@ export default function ShareSheet({ team, onClose }) {
         <div className="pfoot"><span>¿Y el tuyo?</span><span>equipazo.dev.ar</span></div>
       </div>
       <div className="stack" style={{ marginTop: 18 }}>
-        <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={png}>{busy ? 'Generando…' : 'Descargar / compartir imagen'}</button>
-        <div className="grid2">
-          <a className="btn soft" target="_blank" rel="noreferrer" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}><Icon name="x" size={18} />Publicar en X</a>
-          <a className="btn soft" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}><Icon name="chat" size={18} />WhatsApp</a>
-          <button className="btn soft" onClick={() => copy(url, 'Link copiado')}><Icon name="link" size={18} />Copiar link</button>
-          <button className="btn gold" onClick={() => copy(challenge, 'Desafío copiado: mandáselo a un amigo')}><Icon name="bolt" size={18} />Desafiar amigo</button>
+        <div className="challenge-cta">
+          <div><b>Desafiá a un amigo</b><span>Arma el suyo sin ver el tuyo y después comparan. Los demás votan.</span></div>
+          <button className="btn gold" disabled={busy} onClick={challenge}><Icon name="bolt" size={18} />{dlink ? 'Mandar de nuevo' : 'Desafiar'}</button>
         </div>
-        {hasCommunity && <button className="btn ghost" style={{ width: '100%' }} onClick={publish}>Publicar en la comunidad</button>}
+        {dlink && <button className="btn soft" style={{ width: '100%' }} onClick={() => copy(dlink, 'Link del desafío copiado')}><Icon name="link" size={18} />Copiar link del desafío</button>}
+        <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={png}>{busy ? 'Un momento…' : 'Descargar / compartir imagen'}</button>
+        <div className="grid2">
+          <a className="btn soft" target="_blank" rel="noreferrer" onClick={() => track('share_x', { sport: team.sport })} href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}><Icon name="x" size={18} />Publicar en X</a>
+          <a className="btn soft" target="_blank" rel="noreferrer" onClick={() => track('share_wa', { sport: team.sport })} href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}><Icon name="chat" size={18} />WhatsApp</a>
+        </div>
+        <div className="grid2">
+          <button className="btn soft" onClick={() => { copy(url, 'Link copiado'); track('share_link', { sport: team.sport }) }}><Icon name="link" size={18} />Copiar link</button>
+          <button className="btn soft" onClick={publish}><Icon name="people" size={18} />Publicar</button>
+        </div>
       </div>
     </Sheet>
   )

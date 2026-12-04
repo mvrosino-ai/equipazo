@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Sheet, toast } from './ui.jsx'
 import { ROLES, ROLE_NAME } from '../lib/rules.js'
 import { ERAS, eraLabel, norm, clubKey } from '../lib/data.js'
-import { store, hasCommunity, community } from '../lib/store.js'
+import { store } from '../lib/store.js'
+import { track } from '../lib/api.js'
 
 export default function AddPlayer({ sport, g, club = '', onDone, onClose }) {
   const [f, setF] = useState({ n: '', c: 'Argentina', p: '', h: '', a: club, pr: '', e: '2020', t: '' })
@@ -15,14 +16,14 @@ export default function AddPlayer({ sport, g, club = '', onDone, onClose }) {
     }
     p.k = norm(p.n); p.ck = [p.a, ...p.pr].filter(Boolean).map(clubKey)
     store.addCustom(p)
-    if (hasCommunity) community.suggest('player', { ...p, k: undefined, ck: undefined }).catch(() => {})
+    track('custom_player', { sport, n: p.n, c: p.c, club: p.club || club || '' })
     toast(`${p.n} cargado`)
     onDone(p)
   }
   return (
     <Sheet onClose={onClose}>
       <h2>Cargar jugador</h2>
-      <p className="sub">Para el pibe del club del barrio o el que nos falta. Se guarda en tu teléfono{hasCommunity ? ' y nos llega para sumarlo a la base' : ''}.</p>
+      <p className="sub">Para el pibe del club del barrio o el que nos falta. Se guarda en tu teléfono y nos llega para sumarlo a la base.</p>
       <div className="stack" style={{ marginTop: 12 }}>
         <input placeholder="Nombre y apellido *" value={f.n} onChange={set('n')} />
         <div className="grid2">

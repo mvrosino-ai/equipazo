@@ -204,6 +204,53 @@ def load_roster(fname, srctag, league):
 load_roster('lnb_2026_27_full.txt', 'lnb2026', 'Liga Nacional')
 load_roster('lla_2026_27.txt', 'lla2026', 'Liga Argentina')
 
+# Liga Federal 2026 (CAB): se convierte del formato crudo al de planteles. Solo mayores.
+def lfb_convert():
+  import unicodedata
+  raw = open(os.path.join(SRC, 'lfb_2026_raw.txt'), encoding='utf-8').read().split('\n')
+  ti, ri = raw.index('TEAMS'), raw.index('ROWS')
+  teams = [t for t in raw[ti + 1:ri] if t.strip()]
+  ABBR = {'ATL.': 'Atlético', 'SP.': 'Sportivo', 'DEP.': 'Deportivo', 'JRS.': 'Juniors', 'PTE.': 'Presidente', 'ASOC.': 'Asociación', 'GRAL.': 'General'}
+  SMALL = {'de', 'del', 'la', 'y', 'el', 'los', 'da', 'das', 'di', 'von', 'van'}
+  def tc(t):
+    out = []
+    for i, w in enumerate(t.split()):
+      if w in ABBR: out.append(ABBR[w]); continue
+      lw = w.lower()
+      out.append(lw if (i and lw in SMALL) else ('-'.join(x[:1].upper() + x[1:] for x in lw.split('-'))))
+    s = ' '.join(out)
+    return re.sub(r"(['’])([a-z])", lambda m: m.group(1) + m.group(2).upper(), s)
+  KEEP_UP = {'APV', 'CEPA', 'GEVP', 'CASA'}
+  lines = ['# generado desde lfb_2026_raw.txt']
+  by = {}
+  for r in raw[ri + 1:]:
+    if not r.strip(): continue
+    i, name, dob = r.split('|')
+    by.setdefault(int(i), []).append((name, dob))
+  parsed = []
+  for t in teams:
+    m = re.match(r'^(.*?)\s*\((.*)\)\s*$', t)
+    club, city = (m.group(1), m.group(2)) if m else (t, '')
+    parsed.append((club if club in KEEP_UP else tc(club), tc(city) if city else ''))
+  from collections import Counter
+  dup = Counter(_ckey(c) for c, _ in parsed)
+  for i, (club, city) in enumerate(parsed):
+    ccities = {c.get('city', '') for c in _bclubs if _ckey(c['name']) == _ckey(club) and c.get('city')}
+    if city and (dup[_ckey(club)] > 1 or len(ccities) > 1):
+      ck = _ckey(city)
+      best = next((c for c in ccities if _ckey(c).startswith(ck) or ck.startswith(_ckey(c))), city)
+      lines.append(f'@{club} ({best})')
+    else:
+      lines.append('@' + club + ('|' + city if city else ''))
+    for name, dob in by.get(i, []):
+      last, _, first = name.partition(',')
+      first = first.strip().split()
+      full = tc(((first[0] + ' ') if first else '') + last.strip())
+      lines.append(f'{full}||{dob}|||')
+  open(os.path.join(SRC, 'lfb_2026.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+lfb_convert()
+load_roster('lfb_2026.txt', 'lfb2026', 'Liga Federal')
+
 for line in open(os.path.join(SRC, 'lnb_hist.txt'), encoding='utf-8'):
     name, nat, clubs, e = line.strip().split('|')
     ex = bb.find(name)
@@ -487,7 +534,7 @@ for sp, book in books.items():
     before = len(book.items)
     items = [p for p in book.items if adult(p)]
     print(sp, 'menores excluidos:', before - len(items))
-    TOP = {'manual', 'seleccion', 'lpf2026', 'lnb2026', 'lla2026', 'lnbhist'}
+    TOP = {'manual', 'seleccion', 'lpf2026', 'lnb2026', 'lla2026', 'lfb2026', 'lnbhist'}
     def fame(p):
         s = set(p.get('x', {}).get('src', '').split(','))
         return (bool(TOP & s), bool(CORE_SRC & s), p['$'], len(p['t']))

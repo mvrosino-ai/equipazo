@@ -1,0 +1,1331 @@
+# generado desde lfb_2026_raw.txt
+@9 de Julio|Salta
+Farid Abud||13/07/99|||
+Cesar Aguilera||08/03/05|||
+Nazareno Alveira||20/05/06|||
+Marcelo Aybar||27/11/94|||
+Thiago Fonseca Perez||17/12/07|||
+Oscar Lopez||28/08/86|||
+Thiago Masnaghetti Grifell||29/12/06|||
+Tomas Morales||17/05/05|||
+Tiziano Ortega Fernandez||07/07/06|||
+Luis Quiroga||28/02/01|||
+Ariel Quiñonero||12/01/02|||
+Gonzalo Serpa||16/05/07|||
+Angel Torino Flores||03/12/89|||
+Gustavo Torino||02/07/88|||
+Alan Vides Molina||07/10/00|||
+Lucas Villalba||06/02/96|||
+Facundo Zalazar||04/01/08|||
+Santiago Zerdan Zampini||25/06/08|||
+@Alejandro Korn
+Valentino Antonini||04/09/04|||
+Leandro Baez||09/07/05|||
+Federico Castiarena||02/01/01|||
+Ivan Frutos||27/06/05|||
+Federico Inchauspe||30/04/08|||
+Nicolás Lemes da Cruz||04/01/99|||
+Gonzalo Pereyra||23/06/06|||
+Joaquin Pre||07/05/96|||
+Manuel Rioyo||10/08/96|||
+Lautaro Roldan||27/12/07|||
+Felipe Ruiz Diaz||06/08/05|||
+Leonardo Soto||11/02/86|||
+Bruno Suarez||21/05/08|||
+Santiago Telechea||04/10/02|||
+Luca Vazquez||25/10/05|||
+@All Boys|Santa Rosa
+Ignacio Algañaraz||09/04/95|||
+Juan Bellozas||17/02/93|||
+Camilo Bonino||25/04/07|||
+Thiago Dasso||22/09/00|||
+Axel Gil||16/08/05|||
+Martin Herrero||11/11/97|||
+Fermin Ingrassia||22/03/07|||
+Antonio Manera Desortes||19/03/94|||
+Lucas Manis||12/04/05|||
+Agustin Sanchez||12/02/97|||
+Federico Torres||15/04/06|||
+Franco Zalabardo||07/03/91|||
+@Alma Juniors|Esperanza
+Ezequiel Bidondo||07/07/02|||
+Santiago Blainq||03/03/07|||
+Nicolas Bravo||31/10/00|||
+Facundo Breques||17/08/99|||
+Stefano Castoldi||24/11/08|||
+Nicolas Correnti||15/08/91|||
+Enzo Eberhardt||19/03/08|||
+Juan Lauxmann||20/06/07|||
+Lucas Lauxmann||28/01/08|||
+Mariano Maine||06/03/97|||
+Valentino Medrano||19/05/06|||
+Ignacio Morelli||01/04/04|||
+Tomas Oggier||08/03/05|||
+Facundo Rittiner||17/09/92|||
+@Almagro|Esperanza
+Octavio Donzino||15/01/06|||
+Enzo Durigon||30/08/03|||
+Matias Felcaro||19/01/01|||
+Ulises Gonzalez||01/09/05|||
+Ezequiel Heinzen||27/12/02|||
+Joaquin Jeandrevin||16/06/05|||
+Thiago Mathieu||29/03/08|||
+Franco Parola||17/01/03|||
+Juan Riquelme||28/02/06|||
+Rodrigo Riquelme||01/07/92|||
+Bruno Santillan||25/07/06|||
+Mateo Spies||25/03/03|||
+@APV
+Lautaro Cisterna||06/09/94|||
+German Fernandez||09/05/91|||
+Santino Ferreyra||16/10/06|||
+Ignacio Garcia de Rogatis||19/08/97|||
+Thiago Gomez Colloca||16/02/06|||
+Francisco Liverani Diaz||04/04/07|||
+Agustin Lopez Peralta||16/06/06|||
+Jonathan Maldonado||21/04/90|||
+Ceferino Paniagua Gasparin||20/01/05|||
+Julian Sesarego Espiña||08/12/05|||
+Lucas Vieitez Padin||04/07/04|||
+Adriano Vittor||22/02/05|||
+Juan Yaskulka||26/05/07|||
+Santiago Yaskulka||22/11/99|||
+@Argentino (Marcos Juárez)
+Pedro Boccardo Beraza||18/02/05|||
+Emiliano Carpinetti||17/07/87|||
+Dante Dal Dosso||13/04/04|||
+Maximiliano Dal Dosso||04/05/01|||
+Tomas Ercoli Calleri||19/08/06|||
+Luca Feresin||12/04/07|||
+Julian Marin||10/04/05|||
+Pablo Renzi||18/10/94|||
+Enzo Sarasola||15/03/03|||
+Tadeo Verbauwede Marchisio||19/12/05|||
+Ignacio Zaffetti||14/07/04|||
+@Asociación Mitre|Tucumán
+Diego Ariza||15/11/07|||
+Reyes Banegas||24/11/92|||
+Benjamín Bichara||23/12/05|||
+Micaias Dupuy||02/05/06|||
+Ivan Julian||16/09/88|||
+Graciano Moreno||03/02/06|||
+Jose Muruaga||06/09/84|||
+Facundo Orresta||10/03/00|||
+Walter Osores||10/01/91|||
+Lautaro Rossetti||27/08/99|||
+Maximo Salvatore||27/04/07|||
+Pablo Walter||03/03/86|||
+@Atenas (La Plata)
+Ignacio Aman||02/02/01|||
+Santiago Aman||08/04/05|||
+Federico Borrajo||20/06/96|||
+Eugenio Devece||23/04/03|||
+Federico Erra||07/05/98|||
+Facundo Ferraro Dieguez||18/06/05|||
+Valentin Hoses||15/01/08|||
+Kevin Mac' Allister||30/06/06|||
+Salvador Machinandiarena||13/03/07|||
+Lazaro Morales||19/01/05|||
+Juan Pagella||18/01/96|||
+Yago Sanchez||31/05/99|||
+Andrés Schroeder||06/02/97|||
+@Atlético Pilar
+Bruno Arias||28/05/07|||
+Juan Carrete||20/12/07|||
+Ignacio Delelis||10/04/03|||
+Santiago Esquivel||03/10/05|||
+Franco Ferri||21/05/02|||
+Marlon Hanson Bellosta||09/05/07|||
+Julio Lastra||13/01/05|||
+Martin Longo||16/11/04|||
+Santiago Pacheco||23/01/04|||
+Bautista Pelozo||16/03/07|||
+Tomas Pereyra||09/11/00|||
+Iñaki Quintana Andrine||18/05/07|||
+Jonatan Treise||01/02/85|||
+Pascual Trotta||13/05/08|||
+Matias von Schmeling||28/07/01|||
+@Atlético Rafaela
+Francisco Balangero||17/10/90|||
+Bautista Barlasina||19/01/08|||
+Benjamin Caballero||22/07/94|||
+Antonio Calcabrini Giacosa||11/09/08|||
+Santiago Caligaris||10/06/97|||
+Nicolas Crotti||20/02/85|||
+Baltazar Gribaudo||12/11/08|||
+Ian Marzalek||11/08/08|||
+Valentino Massi||10/06/08|||
+Tadeo Mire||07/05/98|||
+Mika Montoya||31/08/05|||
+Gonzalo Nasi||02/03/94|||
+Nehuen Rose||29/04/08|||
+Ian Scavino||02/11/03|||
+@Atlético Regina
+Juan Borghese||03/08/07|||
+Ignacio Claris Mejias||30/04/93|||
+Santino Culasso Dalmazzo||02/02/06|||
+Ignacio Eder||14/02/05|||
+Martin Fagotti||05/11/01|||
+German Frencia||06/05/88|||
+Santiago Godoy||21/04/97|||
+Thiago Gonzalez Meschini||03/02/05|||
+Franco Herbik||01/11/05|||
+Cesar Lavoratornuovo||12/08/91|||
+Marcos Leal||18/12/02|||
+Manuel Navarro||23/05/95|||
+Francisco Ullua||15/05/06|||
+@Atlético Sastre
+Tomas Aimaretti||04/03/96|||
+Juan Avila||08/04/97|||
+Martin Becerra||23/03/06|||
+Bautista Benitez Ruesta||07/04/05|||
+Eugenio Broda||14/08/08|||
+Octavio Corsico Boero||27/11/08|||
+Ignacio Ferrari||23/02/94|||
+Oscar Funes||04/03/83|||
+Luciano Melastro||25/04/02|||
+Tomás Paschetto||26/10/01|||
+Alexis Ramos||10/06/92|||
+@Atlético Tostado
+Santiago Benitez||01/09/04|||
+Emanuel Boveri||05/04/05|||
+Mario Espeche||28/01/91|||
+Ignacio Luna||06/09/06|||
+Bruno Martinez||29/10/05|||
+Alberto Morard||19/02/90|||
+Matias Nuñez||24/08/99|||
+Maximiliano Robledo||17/09/97|||
+Ernesto Skidelsky||14/12/00|||
+Ivan Yonni||12/07/05|||
+@Banda Norte|Rio Iv
+Franco Barjacoba||11/11/94|||
+Leandro Barlasina||25/10/90|||
+Adrian Beltran||25/03/93|||
+Facundo Caceres||05/04/07|||
+Alvaro Caraffa||20/03/00|||
+Nicolas de Rivas||06/10/05|||
+Salvador Dho||14/09/04|||
+Valentin Ferrero||04/10/99|||
+Gonzalo Guidugli||26/06/03|||
+Joaquin Imaz Echandia||16/09/05|||
+Tomas Muñoz||18/01/06|||
+Santino Nadal||30/09/05|||
+Santiago Oviedo||05/07/05|||
+Cristian Perez||22/03/01|||
+Benjamin Titarelli||29/06/07|||
+@Belgrano (San Nicolás)
+Alonso Auriti Campero||26/04/07|||
+Juan Boccardi Ybarra||24/01/07|||
+Victorio Dente||12/08/92|||
+Lorenzo Giaccio||24/01/05|||
+Humberto Grunale||28/01/02|||
+Joaquin Lallana||19/04/96|||
+Dante Mazzoni||31/05/05|||
+Lucas Nuñez||16/12/97|||
+Francisco Ochoa||02/01/05|||
+Joel Ortiz Angella||28/02/07|||
+Facundo Pascolatt||05/04/91|||
+Santiago Perez Pezzutti||11/02/05|||
+@Belgrano (Tucuman)
+Ulises Amaya||10/06/05|||
+Maximo Araujo||13/09/02|||
+Jose Armando||15/04/08|||
+Saulo Bieschke||20/05/98|||
+Bautista Casares||28/07/08|||
+Nicolas Garcia Serventich||04/04/02|||
+Matias Gonzalez||16/04/05|||
+Luciano Marostica||22/04/03|||
+Cristian Ortiz||04/06/90|||
+Mauro Ponce Moyano||10/01/08|||
+Nataniel Rodriguez||30/01/95|||
+Sergio Rojas||22/04/05|||
+@Capri|Posadas
+Angel Azucar||18/01/06|||
+Joaquin Cajal||26/12/05|||
+Juan del Bue||28/09/98|||
+Tomas Djenderedjian||06/11/03|||
+Fabricio Ertle||22/01/05|||
+Nicolas Falero||09/10/88|||
+Marcos Gonzalez||02/11/00|||
+Facundo Jerez||26/09/95|||
+Franco Pettinaroli||16/11/05|||
+Emiliano Vassolo||02/01/06|||
+Franco Zandomeni||17/06/99|||
+@CASA|Padua
+Manuel Acosta||01/12/04|||
+Franco Aibar||24/05/05|||
+Matias Alluchon||11/01/00|||
+Valentin Bauducco||08/04/02|||
+Ayrton Bonald||22/03/02|||
+Facundo Bragado||14/09/05|||
+Ivo Caimaris||14/11/05|||
+Luca Chiapella||03/09/02|||
+Helmut Esquivel Alpírez||12/03/00|||
+Diego Ibarra||28/04/05|||
+Facundo Latorre||15/09/05|||
+Joaquin Lencina||23/05/07|||
+Jonathan Thorp||16/07/92|||
+@Caza y Pesca
+Juan Bello||24/03/91|||
+Juan Bello||06/01/99|||
+Ignacio Echevarria||05/12/98|||
+Thiago Franceschini||29/05/07|||
+Jeremias Koleff||08/03/06|||
+Mateo Leis||06/10/06|||
+Tadeo Leiva Vascellari||25/08/04|||
+Brian Osuna||14/10/01|||
+Leandro Quarroz||28/09/96|||
+Raul Salvatierra Vaca||15/07/91|||
+Joaquin Soto||01/02/08|||
+Bautista Souza||07/11/07|||
+Ian van Wageningen||08/01/07|||
+Franco Villegas||11/07/05|||
+@Centro Español|Plottier
+Adriel Acosta||05/09/96|||
+Valentín Aranda Vielma||25/10/06|||
+Manuel Caratino||09/02/05|||
+Franco Casacchia Vallejo||13/10/95|||
+Luciano Garcia||28/08/95|||
+Juan González||20/04/07|||
+Lautaro Guiñez||10/02/08|||
+Ian Kolf Martini||13/10/08|||
+Emilio Marillan Santana||19/10/02|||
+Juan Peral Solana||15/05/05|||
+Hector Perello||02/02/07|||
+Cesar Ramadori||21/12/99|||
+@CEPA
+Dante Cao||31/05/06|||
+Braian Corea||09/02/07|||
+Santiago Daglio||17/10/06|||
+Juan Germano||21/09/99|||
+Juan Goldaraz||01/08/06|||
+Alen Mansilla||28/06/01|||
+Enzo Pedalino||04/06/06|||
+Santiago Ramirez||01/04/08|||
+Matias Revello||28/04/93|||
+Tomas Revello||17/12/04|||
+Mateo Spraggon||23/02/04|||
+@Ciudad Campana
+Joaquín Aguilar||20/11/00|||
+Pablo Aguilera||07/08/89|||
+Josué Bonesi||10/10/07|||
+Bautista Boumera||17/05/06|||
+Juan Delacroix||06/05/02|||
+Dante Diaz||14/01/03|||
+Valentino Diaz||27/05/08|||
+Andres Ferriccioni||06/09/06|||
+Ivo Franzese Macino||16/05/07|||
+Jeronimo Genero||09/06/08|||
+Santiago Pulera Dalpra||20/08/08|||
+Lautaro Requejo Clavel||31/10/05|||
+Valentin Rivero||16/12/94|||
+Francisco Santini||16/07/93|||
+Santiago Somoza||18/01/05|||
+Lautaro Toranzo||17/08/96|||
+@Claridad
+Alejo Amaya||04/12/06|||
+Mateo Banus||03/01/05|||
+Mateo Betanzos||22/02/06|||
+Felipe Ciurana||27/07/02|||
+Rodrigo Lopez||17/04/04|||
+Mathias Meli Candeloro||30/06/07|||
+Kareem Mohamed||25/04/08|||
+Lautaro Oliva||16/11/07|||
+Gabriel Pires das Eiras||30/12/94|||
+Teo Poggi||09/04/05|||
+Federico Rellihan||18/04/96|||
+Julian Vaccani Signe||13/06/07|||
+Mateo Wajsglus||05/03/98|||
+Juan Zolezzi||14/08/02|||
+@Concepcion|Tucumán
+Raul Albertus||11/03/05|||
+Fernando Alderete||27/04/04|||
+Mario Corbalan Defrancisi||21/09/92|||
+Tomas Fernandez Romano||13/10/08|||
+Cesar Gordillo Ortiz||07/04/05|||
+Leandro Monteros||02/09/98|||
+Lautaro Rivadeneira||23/08/06|||
+Enrique Rodriguez Manrique||10/03/00|||
+Tomas Rodriguez||22/10/05|||
+Lucas Velazquez||03/04/94|||
+Juan Vigiani||03/01/00|||
+@Cordoba|Corrientes
+Máximo Aranda Josuran||15/04/08|||
+Juan Cequeira||18/07/97|||
+Mateo di Toto||06/03/07|||
+Alexander Lopez Fernandez||07/01/06|||
+Ricardo Marturet||27/12/90|||
+Facundo Montti||17/04/07|||
+Natalio Montti||17/04/07|||
+Demian Moreyra||14/09/05|||
+Jorge Nuñez||06/12/07|||
+Pablo Quagliozzi||09/12/95|||
+Lucas Ramirez||03/06/08|||
+Jeronimo Ramirez Acevedo||24/07/97|||
+Juan Rinaldi Saez||28/07/99|||
+Lucas Sanchez||16/05/05|||
+Valentino Yordan||09/11/03|||
+@Cultural|Santa Sylvina
+Carlos Araujo||08/01/97|||
+Roberto Arevalo Soto||07/07/05|||
+Lautaro Arold||29/03/99|||
+Lautaro Ayala||18/05/04|||
+Nicolas Ayala||11/04/07|||
+Teo Czyz||07/11/08|||
+Lighuen Diankoff Kraeff||21/01/07|||
+Eliam Lopez||10/09/02|||
+Lautaro Pereyra||20/10/06|||
+Aldo Stacul||05/01/84|||
+Santiago Viera||20/03/07|||
+Juan Wall||04/05/89|||
+@Deportivo Roca
+Ignacio Almonacid||21/03/06|||
+Cristian Cadillac||21/11/83|||
+Genaro Corte Kuspiel||10/01/08|||
+Juan Epifanio||16/02/83|||
+Jeremias Fernanez||24/12/04|||
+Benjamin Fuentes Alessandroni||08/09/06|||
+Adolfo Garcia Barros||19/05/84|||
+Gabriel Hiller||22/11/08|||
+Felix Jerez||06/09/05|||
+Lautaro Luengo Pustula||26/10/08|||
+Agustin Montero||26/09/03|||
+Martin Pamich||08/08/06|||
+Tomas Sagarzazu||13/06/00|||
+@Don Bosco|Resistencia
+Ian Camnasio Kalyna||16/07/05|||
+Luciano Cardenas||16/12/94|||
+Simon Cespedes Maidana||20/08/06|||
+Oscar Colman||07/08/05|||
+Facundo Cordoba||31/10/98|||
+Joaquin Fernandez Rivas||27/02/04|||
+Facundo Gomez Brocal||11/02/89|||
+Nahuel Henain||31/05/94|||
+Luciano Lemos Grosso||02/03/05|||
+Ivan Lugo||19/03/97|||
+Albaro Magallanes||06/04/99|||
+Cesar Perez Barrios||01/11/07|||
+Julian Sosa||03/05/07|||
+@El Carmen|Jujuy
+Ivan Albornoz||05/11/86|||
+Mateo Attwell||25/03/05|||
+Leandro Cayuman||17/10/05|||
+Marcos Gambino||01/02/97|||
+Ignacio Gonzalez||10/03/05|||
+Dylan Gorini||12/07/06|||
+Juan Rodriguez Llarena||21/08/02|||
+Leonel Rodriguez Seu||19/02/96|||
+Pascual Santini||17/04/08|||
+Agustin Sigel||28/09/01|||
+Alexander Wilches||05/02/06|||
+Victor Zabala||29/05/96|||
+@El Ceibo|San Francisco
+Santiago Andrione||14/07/03|||
+Matteo Blengini||04/10/06|||
+Martin Confalonieri||03/04/03|||
+Emanuel Cordoba||07/08/06|||
+Francisco Dobler||28/06/07|||
+Sebastian Fux||15/08/04|||
+Pablo Grosso||12/10/03|||
+Ezequiel Horen||18/10/05|||
+Esteban Ledesma||11/07/95|||
+Manuel Moran||02/03/07|||
+Joaquin Prata||22/11/07|||
+Genaro Rinaldi||11/05/06|||
+Gabriel Rojas||05/06/00|||
+Juan Rovedatti||27/07/08|||
+Mateo Scarmagnan||07/01/08|||
+@Estudiantes (La Plata)
+Facundo Attademo||21/03/96|||
+Michele Castro||22/08/92|||
+Martin Fabris||12/03/01|||
+Bruno Frutos||22/01/06|||
+Gonzalo Genoro||15/05/91|||
+Natalio Gerdau||18/01/05|||
+Lucas Jara Delgado||14/10/98|||
+Benjamin Jurado||23/10/07|||
+Juan Larraburu||26/02/08|||
+Felipe Mateos||02/05/06|||
+Juan Orlandi||30/03/05|||
+Thiago Rojas||01/09/08|||
+Tomas Sanchez||26/10/00|||
+Lucas Schefer||16/02/06|||
+Facundo Vallejos||25/09/95|||
+@Estudiantes (Olavarría)
+Santiago Arese||15/04/87|||
+Martin Chapero||24/11/07|||
+Valentino Cuadrillero||22/05/08|||
+Mateo Framiñan||11/07/07|||
+Adriano Maretto||11/03/99|||
+Facundo Mariano||09/12/05|||
+Anibal Marin||02/05/82|||
+Sebastian Masson||18/12/89|||
+Martin Molina Flores||27/02/02|||
+Ignacio Murias||07/07/05|||
+Franco Piccinelli||05/08/00|||
+Mateo Rincon||25/03/08|||
+Federico Silveyra D'Avila||30/05/84|||
+Valentino Torres Gisler||28/07/08|||
+Juan Ulloa Menchi||28/04/08|||
+@Estudiantil Porteño
+Federico Antivero||05/09/07|||
+Joaquin Caumo||16/10/08|||
+Tiago Coll||12/12/02|||
+Bruno Galassi||06/12/01|||
+Matias Huarachi Cubilla||09/11/07|||
+Joaquin Ortiz||27/06/01|||
+Santiago Palazzo||17/01/01|||
+Mariano Rabazano||02/05/98|||
+Lisandro Rodriguez||15/09/05|||
+Tiziano Turello||02/01/06|||
+@Ferro|General Pico
+Giuliano Alisandroni Walas||26/11/08|||
+Valentín Campano||26/07/05|||
+Luca Capello||23/01/07|||
+Martin Chervo||30/08/92|||
+Agustin Ecker||04/04/01|||
+Ricardo Fernandez Martin||08/11/96|||
+Facundo Garmendia||02/01/97|||
+Nicolas Gimenez||03/02/94|||
+Felipe Giraudo||09/06/06|||
+Ignacio Josserand||27/11/07|||
+Santiago Lescano||03/08/06|||
+Franco Maeso||29/08/00|||
+Juan Menna||23/02/98|||
+Agustin Pantano||12/09/06|||
+Rafael Rosende||06/06/97|||
+Leonel Singh||01/11/05|||
+Valentino Vigna||19/01/08|||
+@GEVP
+Franco Alvarez||01/11/04|||
+Facundo Brondo Carrasco||19/02/99|||
+Matias de Simone||30/04/05|||
+Matías Fernández||21/06/88|||
+Francisco Gregorio Costa||03/09/02|||
+Bautista Guerrero Penas||24/04/07|||
+Gael Hernández||16/06/05|||
+Lautaro Murahovsky||06/10/04|||
+Juan Posadas||07/03/08|||
+Franco Prandi||14/10/99|||
+Santiago Riccetti||29/09/05|||
+Juan Ruffet Casas||23/04/06|||
+Valentin Stocco Bernardi||19/01/07|||
+@Gimnasia (Ituzaingó)
+Fabrizio Canal||28/08/06|||
+Facundo de la Peña Pantano||24/10/07|||
+Joaquin Embon Melgarejo||11/01/06|||
+Tomas Flehr||05/12/05|||
+Thiago Flossi||05/07/04|||
+Nicolas Franck||10/02/05|||
+Santiago Fuentes||26/10/04|||
+Alejo Maggi||07/04/02|||
+Bruno Magnifico||22/01/05|||
+Mateo Pozzi||11/10/08|||
+Nicolas Stanic||31/05/84|||
+Carlos Trimboli||28/10/85|||
+Ayrton Valdivieso||22/08/03|||
+@Gimnasia (Rosario)
+Fabricio Altamirano||14/06/07|||
+Santiago Bagni||28/05/08|||
+Marcos Boldt||02/04/06|||
+Santiago Cabrejas Montenegro||30/07/92|||
+Felipe Carasatorre||03/12/07|||
+Alejandro Ettorre||16/03/00|||
+Juan Fernandez Chavez||30/04/91|||
+Lucas Herrera||27/06/04|||
+Marco Luchi||08/09/92|||
+Ciro Maknis||15/02/07|||
+Valentin Micheri||07/04/07|||
+Federico Perez||11/10/90|||
+Lautaro Suarez||17/03/94|||
+@Gimnasia (Santa Fe)
+León Alfonso||31/05/97|||
+Tomás Gomez||10/07/99|||
+Justo Gutierrez Pravisani||24/09/07|||
+Manuel Hernandez||24/07/08|||
+Juan Montenegro||03/03/08|||
+Renzo Novatti||03/05/08|||
+Inti Peon||16/11/05|||
+Gonzalo Sabatini||16/02/91|||
+Julian Salaberry||26/05/98|||
+Jeremias Salvatelli||16/07/03|||
+Santiago Saudejaud Obregon||22/08/06|||
+Iñaki Uriona||24/06/04|||
+@Hercules|Charata
+Cesar Cativa||12/08/04|||
+Franco Ferraria Amici||28/05/01|||
+Gabriel Frencia||13/02/97|||
+Marino Frontalini||22/06/03|||
+Santiago Ledesma||30/07/06|||
+Rodrigo Leguizamon||24/06/08|||
+Gaston Maldonado||10/05/06|||
+Marco Morassi||11/11/96|||
+Octavio Nazzetta||22/11/08|||
+Facundo Pereira||18/08/07|||
+Christian Schoppler||05/01/86|||
+Leonardo Segovia||15/05/08|||
+Ignacio Torrente||10/01/04|||
+Lucas Varela||25/11/08|||
+Ian Zain Stival||07/12/06|||
+@Hindu (Resistencia)
+Santiago Barreto||20/04/96|||
+Lucas Coronel||08/04/97|||
+Facundo de Jesus||26/04/96|||
+Juan Delon Barle||13/04/00|||
+Juan Faria Sanchez||12/04/08|||
+Alvaro Ghidini||03/07/98|||
+Alvaro Lange||03/03/07|||
+Santiago Masdeu||02/07/05|||
+Marcos Mijaluk||18/05/05|||
+Lautaro Moreau||03/10/01|||
+Matias Rosales Torres||05/01/05|||
+Matias Sabadini Vittorello||09/01/08|||
+Rodrigo Valussi||17/05/07|||
+@Independiente (Avellaneda)
+Juan Aguas||18/07/99|||
+Santiago Briola||13/07/05|||
+Juan Bueno||16/03/07|||
+Cesar Chaine||26/12/86|||
+Mauro Franchino||16/08/93|||
+Juan Lancieri D'Angelo||05/04/95|||
+Agustin Mastrofilippo||14/07/07|||
+Tobias Polo||15/01/05|||
+David Schargorodosky||26/11/97|||
+Luka Skliar||21/06/06|||
+Milo Slafer Spritz||12/08/07|||
+Matias Stachiotti||04/01/05|||
+Francisco Vazquez||07/11/95|||
+@Independiente (General Pico)
+Joaquin Baeza||07/08/86|||
+Santiago Ballarena||20/08/05|||
+Esteban Caffaro||11/04/03|||
+Juan Carnelli||10/01/08|||
+Julian Costa||09/04/08|||
+Ezequiel Dupuy||20/08/97|||
+Carlos Hurtado Tarira||14/03/06|||
+Jorge Mas Delfino||10/01/97|||
+Valentin Ojeda||19/04/06|||
+Joaquin Raffaelli||22/04/05|||
+Joaquin Roig||28/08/06|||
+Gian Rossi||07/01/05|||
+Facundo Sanz||18/09/96|||
+Cristian Scaramuzzino||20/03/92|||
+@Independiente (Neuquén)
+Manuel Algranati||09/02/08|||
+Tiziano Bianchi Mansilla||11/07/05|||
+Julian Fedele||05/01/92|||
+Santiago Isolabella||28/10/03|||
+Nicholas Jenkins||31/10/08|||
+Maximiliano Leyton González||24/08/05|||
+Joaquin Marcon||05/11/01|||
+Pedro Martelli||19/04/05|||
+David Oviedo||05/06/86|||
+Carlos Paredes||07/04/92|||
+Drazen Sinigoj||17/03/05|||
+Juan Sánchez||11/05/08|||
+Gino Veronesi||04/11/97|||
+@Independiente (Tandil)
+Bautista Anselmi||04/12/08|||
+Alejandro Arca||13/06/88|||
+Matias Beltramella||20/12/06|||
+Bautista Buffa||13/05/08|||
+Agustin Cordeiro||05/05/06|||
+Bautista Drysdale||30/10/08|||
+Matías Gutkin||04/08/91|||
+Segundo Lasarte||22/07/08|||
+Tobias Rodriguez||05/03/04|||
+Ariel Weisbeck||26/08/94|||
+Alvaro Yarza||25/09/00|||
+Ignacio Zulberti||01/06/96|||
+@Jose Hernandez
+Tomas Alvarenga||22/03/05|||
+Gaston Bumaschny||07/01/04|||
+Franco Cabanillas Passera||08/01/05|||
+Ignacio Cabanillas Passera||01/09/07|||
+Roman Cordoba Sanchez||03/09/07|||
+Matias Diorio||20/03/96|||
+Franco Duarte Arauz||29/07/06|||
+Valentin Evangelista||16/07/00|||
+Valentin Frias||07/01/03|||
+Oscar Guillamondegui||06/08/92|||
+Tomas Nardelli||23/12/03|||
+Giovanni Tornato||21/07/05|||
+@La Armonia|Colon
+Lisandro Achur||25/08/06|||
+Gonzalo Ballarin Alaniz||16/07/07|||
+Hugo Benitez||25/01/05|||
+Pablo Bilat||11/07/95|||
+Leonardo Catelotti||29/09/91|||
+Guido Ciccardini||24/01/07|||
+Francisco Gonzalez Sagun||05/08/07|||
+Patricio Gonzalez Sagun||05/08/07|||
+Patricio Impini||20/06/97|||
+Santino Lanzi||27/03/06|||
+Bruno Ledesma Alvarez||12/12/05|||
+Luca Lugrin||12/02/04|||
+Martiniano Peña||20/05/02|||
+Thiago Raim Aguero||22/01/08|||
+Diego Salinas||04/06/03|||
+@Los Indios|Moreno
+Thiago Airala Palacios||29/10/05|||
+Lautaro Exposito||11/11/98|||
+Sebastian Figueroa||02/11/95|||
+Eduardo Garcia||23/01/04|||
+Mateo Pantanali||23/05/08|||
+Matias Peccia||14/06/06|||
+Matias Pereyra Murray||09/01/05|||
+Mariano Piaggio||17/09/87|||
+Marcelo Rodriguez||15/10/93|||
+Facundo Sanchez||06/12/98|||
+Santiago Sanguinetti Pugliese||19/03/07|||
+@Maria Juana
+Federico Andereggen||03/05/97|||
+Segundo Astulfi Boglic||03/05/05|||
+Gaspar Bauducco||02/09/00|||
+Amaro Bodrone Vegetti||23/12/05|||
+Bautista Brandolin||30/08/03|||
+Gastón Cornalis||03/06/82|||
+Luigi Marelli||03/01/05|||
+Facundo Pautasso||22/08/93|||
+Laureano Rassetto||22/12/04|||
+Julian Rodriguez Merlino||18/07/05|||
+Joaquin Schipper||23/08/08|||
+Lucas Vicario||22/06/00|||
+Gustavo Vivas||03/05/95|||
+@Matienzo
+Tomas Abba||11/09/01|||
+Thomas Aragon||08/01/07|||
+Ignacio Bruno||20/04/05|||
+Federico Colla||30/03/01|||
+Lautaro Farias Prez||12/09/05|||
+Benjamin Giorgetti||21/11/03|||
+Jeronimo Maidana||20/10/04|||
+Mariano Marin||25/04/06|||
+Juan Montenegro Werlen||01/12/05|||
+Jeremias Ocampo||01/11/04|||
+Lautaro Salteño||27/10/01|||
+Thiago Sanzano||02/03/01|||
+Lautaro Suzzara||23/04/06|||
+@Midland
+Joaquin Galvan||13/01/06|||
+Alessandro Garavaglia||05/05/05|||
+Dante Garrote||15/08/07|||
+Santiago Juarez||17/06/92|||
+Alejo Mascazzini||10/04/07|||
+Federico Michelini||09/11/91|||
+Juan Moltedo||14/09/05|||
+Benjamín Morales||08/08/06|||
+Leandro Portillo||07/10/85|||
+Franco Porto||14/11/04|||
+Stefano Rampello||22/12/05|||
+Joaquin Thorp||08/01/97|||
+@Mitre|Posadas
+Carlos Benitez Gavilan||10/05/93|||
+Valentin Clara||29/05/08|||
+Francisco Conca||10/03/05|||
+Lucas di Muccio||23/01/03|||
+Mariano Gallo Torres||01/03/06|||
+Santiago Gattari||28/01/05|||
+Joaquin Gonzalez||27/12/06|||
+Maximo Koziarski||12/10/06|||
+Jose Montero||02/01/95|||
+Martin Pérez Douthat||24/10/99|||
+Tomas Rossi||11/11/95|||
+Francisco Stassi||28/09/94|||
+Luciano Tantos||16/03/88|||
+@Montmartre
+Lautaro Achur||25/08/04|||
+Franco Andrada||03/06/06|||
+Lautaro Aragon||24/10/05|||
+Mateo Aragon||30/05/07|||
+Maximiliano Avila||10/10/85|||
+Fabricio Brizuela del Moral||14/04/96|||
+Julio Carrizo Trujillo||03/04/95|||
+Santiago Cufre||17/12/02|||
+Pablo del Valle Comelli||13/04/91|||
+Alejo Freites||05/08/07|||
+Giona Fuentes Foddis||11/02/05|||
+Facundo Peralta||09/02/06|||
+Nelson Peralta||12/01/92|||
+Joaquin Reyes||29/11/82|||
+@Moron
+Matias Aranda||22/04/97|||
+Agustin Bavasso||16/01/97|||
+Agustin Benitez||19/05/06|||
+Ignacio Biondi||08/10/97|||
+Felipe Brignone||23/04/07|||
+Nazareno Diaz||01/09/06|||
+Agustin Falcinelli Ruiz||02/08/05|||
+Ernesto Guerreiro||22/04/05|||
+Henyerberth Mata Varela||06/04/05|||
+Ludwin Polanco Vargas||27/02/92|||
+Thiago Ravalli||07/12/05|||
+Alex Rolon||24/09/04|||
+Gonzalo Toledo Britez||11/10/07|||
+Eduardo Vallejos||17/03/99|||
+Juan Vidal Ojeda||16/03/08|||
+@Nautico Hacoaj
+Agustin Actis||20/01/93|||
+Lucas Anegon||03/11/02|||
+Santiago Borsutzky||07/12/04|||
+Matias Brener||28/12/06|||
+Tomas Brener||14/06/03|||
+Sebastian Ceriscioli||18/12/06|||
+Mateo Delgado||21/05/08|||
+Leonel Freiberg||04/11/06|||
+Tobias Glaser||15/06/07|||
+Juan Herrera de Miguel||25/08/07|||
+Santiago Horl||15/10/08|||
+Joel Jablonski||14/05/05|||
+Hernan Losito||21/10/00|||
+Ramiro Postol||19/07/05|||
+Maximiliano Rocco||12/04/07|||
+Pedro Szuldman||23/06/04|||
+@Náutico|Rosario
+Blas Alberti||20/07/07|||
+Tomas Arlego||16/11/00|||
+Facundo Castro||18/12/03|||
+Franco Falcone||29/07/04|||
+Gonzalo Garrofe||29/06/96|||
+Francisco Marinelli||21/05/08|||
+Tomas Mondolo||22/04/98|||
+Santiago Nomdedeu||02/01/07|||
+Ignacio Parejas||26/01/07|||
+Facundo Saez Larrañaga||28/07/97|||
+Yago Sainz Benito||03/04/05|||
+Juan Stegmayer||02/07/91|||
+Donato Vitulli||25/09/06|||
+@Olimpia|Venado Tuerto
+Bautista Bazzetti||13/01/01|||
+Alvaro Chervo||23/02/99|||
+Marcelo Cinquini||19/07/08|||
+Leandro Gerez||01/08/87|||
+Franco Montemagio||22/03/01|||
+Damian Palacios||06/10/85|||
+Marcelo Piuma||29/12/83|||
+Nicolas Rizzotti||07/05/08|||
+Heraldo Russo||14/07/00|||
+Manuel Sagardia||04/06/05|||
+@Pacífico|Neuquén
+Tomas Blazquez||10/02/06|||
+Santino Lacava||29/08/07|||
+Gustavo Maranguello||12/09/83|||
+Lucas Romera||04/07/89|||
+Marco Roumec||22/08/03|||
+Exequiel Sanchez||03/07/05|||
+Giuliano Sasso Marinelli||05/10/06|||
+Alex Soria||15/02/01|||
+Matias Stanic||07/12/05|||
+Mateo Vazquez||22/07/06|||
+David Veliz||26/10/00|||
+@Petrolero|Plaza Huincul
+Josko Agnic||24/10/06|||
+Pablo Almendra Grisolia||25/11/90|||
+Matias Arias||21/07/94|||
+Bautista Baumgartner Woodman||10/06/08|||
+Ricardo Brite||03/01/99|||
+Fernando Canales||29/03/04|||
+Juan Castillo||24/10/07|||
+Francisco Gendana||14/02/07|||
+Ignacio Mosquera Chinchilla||21/11/05|||
+Sebastian Ojeda||21/06/05|||
+Pablo Perez Martinez||11/07/03|||
+Julian Roumec||10/10/97|||
+Bautista Schwindt||22/05/06|||
+Naim Soto||18/07/05|||
+Mateo Uzandizaga Dubois||09/01/04|||
+@Pinocho
+Bautista Ayala||07/01/06|||
+Juan Baquero||21/07/90|||
+Santino Bracci||10/03/05|||
+Ezequiel Ferster||30/05/06|||
+Jose Gaytan||26/09/91|||
+Santiago Giamperi||21/03/05|||
+Bautista Goldammer||11/02/07|||
+Guillermo Lopez||14/08/95|||
+Pedro Lorusso||30/07/96|||
+Mauricio Marin Lucero||02/06/99|||
+Santiago Pilo||16/04/08|||
+Alejo Sanchez||05/10/05|||
+Thomas Schneider||19/05/05|||
+Andre Sulaisman||20/01/05|||
+Joaquin Taboh||25/04/06|||
+@Plottier
+Lautaro Bur Simian||04/01/07|||
+Roman Carrasco Ortiz||24/06/08|||
+Paolo Casale||09/04/91|||
+Jose Copesky||22/06/06|||
+Santiago Daconte||19/06/08|||
+Juan Escudero||03/01/05|||
+Benjamin Loncon||23/10/07|||
+Joaquin Morandini Silva||09/05/03|||
+Benjamin Patroniti||13/01/07|||
+Mirko Saffe Carrasco||01/07/06|||
+Angelo Sasso Marinelli||05/07/01|||
+Gabriel Spinaci||02/03/02|||
+Leandro Tapia Cazayous||09/12/02|||
+Oscar Zidek||05/02/08|||
+@Presidente Derqui
+Nehuen Alvite||15/02/01|||
+Mateo Apalategui||27/10/06|||
+Darko Belaich||15/02/08|||
+Lautaro Cabrera||03/11/00|||
+Lautaro Casemayor||24/10/05|||
+Felipe Cerella||09/04/06|||
+Joaquin Cordera||20/02/08|||
+Luca Gagliardi||11/11/05|||
+Elias Iñiguez||25/02/99|||
+Tomas Mondrik||26/02/08|||
+Mauricio Pane||16/10/98|||
+Emilio Polese Serafini||08/01/02|||
+Juan Siboldi||11/12/06|||
+Tomas Tabarez Zuccaro||22/12/07|||
+Ivan Torres Intrieri||09/11/06|||
+@Pérfora|Plaza Huincul
+Santiago Candia||03/04/05|||
+Mateo Cides Muñoz||20/08/08|||
+Facundo Drobec||24/03/05|||
+Pedro Emilio||16/09/00|||
+Ignacio Figueroa||04/09/06|||
+Matias Godoy Vega||11/09/93|||
+Tomas Gutierrez||24/03/06|||
+Lucas Mohnen Vitabar||16/02/01|||
+Santiago Pizarro||14/03/08|||
+Julian Ruiz||29/04/98|||
+Nahuel Vicentin||17/11/97|||
+@Quique|Parana
+Franco Barcos||15/09/05|||
+Leandro Chorvat Avalos||01/03/00|||
+Aquiles Feder Ponce||06/11/07|||
+Theo Fernandez||25/03/02|||
+Facundo Folmer Bellman||11/09/03|||
+Emiliano Gonzalez||11/05/00|||
+Uriel Lejtman||01/11/00|||
+Martin Planas||05/10/01|||
+Maximo Sanchez||22/03/05|||
+Bautista Schenone||29/05/07|||
+Franco Tomiozzo||08/02/05|||
+Santino Valdemarin||23/07/06|||
+Ignacio Varisco||27/08/01|||
+@Racing (Olavarría)
+Bautista Besmalinovich||13/06/05|||
+Thiago Ciappina||22/07/08|||
+Tomás Ciuffetelli||04/11/00|||
+Bautista Cuadrillero Ramundo||30/01/06|||
+Martín Delgado||26/01/94|||
+Tomás Diaz Herrera||01/07/06|||
+Bruno Dieser Cataldo||21/08/07|||
+Sebastián Dupín||16/12/03|||
+Joaquín Hoffmann Vicente||15/07/08|||
+Genaro Larregina||06/04/06|||
+Juan Pereyra||17/01/06|||
+Marcos Risso||30/03/01|||
+Matias Santana||20/08/88|||
+Matias Sesto||28/11/91|||
+Bruno Venzi||09/02/08|||
+Manuel Yaben Fernández||28/09/98|||
+@Recreativo|Parana
+Juan Benet Tinta||09/11/06|||
+Juan Berta||27/01/05|||
+Pablo Bogado||18/09/96|||
+Facundo Buffa||04/08/05|||
+Francisco Fravega||16/06/98|||
+Lucio Fravega||14/09/94|||
+Alan Guanco||10/06/93|||
+Luciano Harik||11/12/02|||
+Juan Krapp||09/09/02|||
+Facundo Mackinnon||02/07/01|||
+Santiago Perez||10/08/07|||
+Ignacio Temon||12/05/08|||
+@Red Star|Catamarca
+Andres Alderete||25/06/98|||
+Francisco Bonader||02/12/07|||
+Jorge Cirillo Tomassi||10/05/05|||
+Mateo Codigoni Diaz||04/12/00|||
+Matias Cuenca||24/03/04|||
+Juan Herrera||18/01/00|||
+Gabriel Mirolo||23/03/99|||
+Gustavo Nieva||02/01/07|||
+Bautista Ogas||04/01/08|||
+Esteban Sanchez||04/05/05|||
+Francisco Segura Bernardez||07/07/91|||
+Alan Senteno||10/11/06|||
+Javier Silva Marcolli||23/09/08|||
+Gabriel Sosa||10/02/88|||
+Ignacio Soto||21/07/08|||
+Oscar Varela Segura||21/07/87|||
+@Regatas (Resistencia)
+Carlos Banegas Riquelme||09/12/98|||
+Maximiliano Barrios||14/03/96|||
+Walter Colussi||17/07/08|||
+Lautaro de Bortoli||05/05/07|||
+Alexis Garcia||08/10/02|||
+Gonzalo Garcia||29/07/02|||
+Federico Hoferek||29/11/97|||
+Braian Maglier||15/08/02|||
+Fernando Margosa||19/02/02|||
+Lautaro Oviedo||28/12/07|||
+Francisco Perotti||25/09/08|||
+Tiago Sosa||26/10/07|||
+Emanuel Wendler||08/02/05|||
+@Regatas (San Nicolás)
+Jonatan Basualdo||05/01/99|||
+Santiago Bilbao||04/01/05|||
+Omar Canton||27/08/82|||
+Joaquin Capurro Blaiotta||26/08/05|||
+Federico Contrera||27/11/05|||
+Benjamín de Felipe||17/12/05|||
+Jose Diaz Rocha||23/08/06|||
+Nicolas Ferreyra||29/01/85|||
+Diego Garcia||02/06/05|||
+Nicolás Lemme||17/03/03|||
+Benjamin Levato||16/02/99|||
+Juan Manzano||03/10/05|||
+Juan Navarrete Cofre||09/06/05|||
+Federico Repetti||15/03/00|||
+Jonas Rossi||22/02/08|||
+Martin Sanchez||18/11/08|||
+Ramiro Tizi||12/05/08|||
+@Rivadavia Juniors|Santa Fe
+Alan Acosta||28/04/99|||
+Lorenzo Antoniazzi||26/04/05|||
+Tadeo Ballina||22/05/08|||
+Juan Borsatti||09/11/06|||
+Joaquin Cabré||25/03/99|||
+Franco Carniel||25/10/05|||
+Sebastian Correnti||07/03/95|||
+Martin Dentesano Poupeau||19/12/07|||
+Agustin Masino||15/02/08|||
+Mauro Natta||10/04/96|||
+Marco Peralta||02/07/07|||
+Lucas Quilici||19/09/05|||
+Francisco Spicchiali||23/04/93|||
+Estanislao Verga||04/04/02|||
+Luka Zilli||01/06/05|||
+@River
+Julian Aprea||02/12/87|||
+Lautaro Carranza||06/12/06|||
+Alejo Digon||26/10/98|||
+Mateo Fazzini||26/11/05|||
+Ramiro Gallo||20/12/06|||
+Nicolas Kelman||31/05/06|||
+Genaro Lorio||23/09/97|||
+Felipe Pais||02/01/90|||
+Franco Penacino||27/03/06|||
+Andres Sawchuk||22/01/07|||
+Juan Venegas Schaefer||06/02/00|||
+@Rosario Central
+Franco Baratti||18/06/06|||
+Mauro Burgos||13/05/98|||
+Valentino Dallari||23/05/08|||
+Franco Fernandez||06/11/02|||
+Santiago Garcia Facal||14/09/04|||
+Simón Martoccia||20/06/05|||
+Matías Martínez||26/08/06|||
+Juan Mecoli||02/04/02|||
+Jeremías Minzer||12/01/02|||
+Andres Montani||09/08/06|||
+Alejo Paoloni||15/01/02|||
+Valentino Verdaro||20/07/05|||
+Alvaro Zabala||17/04/08|||
+@San Andres
+Gaston Arce||10/02/04|||
+Santiago Boscariol Tubio||26/01/08|||
+Facundo Caceres||09/11/06|||
+Ivan Campos Gayol||13/06/02|||
+Tomas Chavez Leiva||21/02/05|||
+Ivan Fernandez Mancini||04/08/05|||
+Santiago Fernandez||13/05/06|||
+Joaquin Freidzon Adler||13/12/07|||
+Pedro Grossi||05/09/06|||
+Tomas Jürgensen||28/12/02|||
+Juan Mosquera||14/08/06|||
+Pedro Mosquera||06/09/02|||
+Valentino Nievas||10/01/07|||
+Juan Pacheco||16/12/03|||
+Agustin Pirovani||19/10/91|||
+Martin Sesarego Espiña||06/09/01|||
+@San Fernando
+Nahuel Agüero||26/04/98|||
+Juan Aldunate||21/05/05|||
+Facundo Consolini Casaccia||19/10/08|||
+Tobias Consolini||23/03/05|||
+Felipe Curetti||16/01/06|||
+Victor Flores||17/03/00|||
+Fabrizio Guttelsohn||28/12/94|||
+Luciano Guttelsohn||11/05/93|||
+Matias Melo||24/07/87|||
+Federico Mendieta||15/11/94|||
+Tobias Nella||16/11/05|||
+Justo Presaras||13/07/05|||
+Matias Tovar||23/07/04|||
+Tomas Yañez||07/11/07|||
+@San Lorenzo (Monte Caseros)
+Gabriel Benitez||22/02/07|||
+Maximiliano Bottaro||22/03/07|||
+Tiago Cutrona Ocampo||11/02/05|||
+Héctor Fochesatto||30/01/07|||
+Juan Frigerio||03/09/03|||
+Gonzalo Gerez||25/10/00|||
+Benjamín Lopez||22/07/00|||
+Tiziano Osuna||17/07/06|||
+Agustín Samaniego||28/06/00|||
+Sergio Sandoval||18/03/08|||
+Leonardo Solís||04/08/00|||
+Benjamín Tomei del Río||09/10/06|||
+@San Martín (Marcos Juárez)
+Luis Alderete||10/09/02|||
+Agustin Barros||13/06/05|||
+Matias Bonavia||18/11/98|||
+Valentino Carmona Mancini||21/12/07|||
+Ignacio Cuesta||01/02/02|||
+Juan Dassie||20/08/02|||
+Marco Espindola||27/08/05|||
+Juan Evangelista||09/01/02|||
+Nicolas Eydallin||25/11/05|||
+Leandro Graef||15/01/06|||
+Mateo Grosso||03/03/08|||
+Octavio Lagger||26/08/97|||
+German Molina Mallet||15/07/05|||
+Bautista Rodriguez Begil||12/10/08|||
+Francisco Secco||10/07/04|||
+@San Miguel
+Galo Alvarez Castaldo||12/07/08|||
+Lucas Camiña||24/08/00|||
+Oziel Cruel||17/02/07|||
+Lautaro Franco||23/05/03|||
+Matias Gonzalez Hollo||05/07/08|||
+Federico Karaman||11/11/94|||
+Alan Koleff||02/01/98|||
+Joaquin Lema||26/07/91|||
+Ignacio Mariño Vazquez||27/01/06|||
+Martín Merindol||01/09/04|||
+Agustin Sosa||08/09/04|||
+@Sanjustino|San Justo
+Benjamin Armendia Masin||01/11/07|||
+Emanuel Bender||05/01/07|||
+Esteban Espinoza||04/04/05|||
+Matías Fleury||15/01/01|||
+Matias Galligani||25/06/96|||
+Jordi Godoy||26/07/96|||
+Gonzalo Lozicki||26/09/07|||
+Lucas Musante||17/03/05|||
+Lautaro Pascual||09/02/04|||
+Felipe Peirone||12/05/08|||
+Tomas Pereyra||27/04/06|||
+Ramiro Rattero||04/08/00|||
+Facundo Salomon||21/10/08|||
+Leonardo Strack||25/06/93|||
+@Sionista|Parana
+Viktor Bender||21/10/06|||
+Fausto Bria||24/04/07|||
+Jeronimo Folmer Bellmann||13/05/07|||
+Franco Gonzalez||23/04/04|||
+Nicolas Guaita||23/07/99|||
+Arik Levin||30/06/02|||
+Tiago Levy||22/06/06|||
+Eduar Montaña Lugo||19/04/98|||
+Lucas Nieto||18/09/00|||
+Juan Pagnone||29/10/05|||
+Caetano Pajares Marizza||22/01/08|||
+Adolfo Rau||27/03/06|||
+Dante Rewes||18/05/04|||
+Bautista Rigo||19/05/06|||
+Luciano Santana||30/01/03|||
+Sebastian Trinadori||26/02/07|||
+@Somisa|San Nicolás
+Vicente Aquadro||05/02/04|||
+Faustino Brovarone||08/07/05|||
+Genaro Calcaterra||20/02/01|||
+Juan Cognigni Bacile||13/04/90|||
+Emanuel Ferreyra||03/02/06|||
+Lautaro Garcia||11/01/06|||
+Lucio Gonzalez Roveda||23/04/06|||
+Benjamin Neugebauer||12/03/08|||
+Felipe Paez||15/07/08|||
+Juan Pedemonte||25/10/98|||
+Guillermo Romero||28/05/95|||
+Sebastian Uranga||31/07/89|||
+Santino Vitangeli||22/10/04|||
+@Sportivo Escobar
+Tobías Espelet||06/07/05|||
+André Gambale||17/05/06|||
+Edgardo Koellner Balut||19/05/04|||
+Renato Lopes||15/06/07|||
+Felipe Molinari||18/11/02|||
+Ian Morera||26/08/08|||
+Juan Márquez||17/07/08|||
+Matías Ortiz||30/08/06|||
+Gabriel Patiño||05/10/04|||
+Fausto Perez||23/03/03|||
+Lucas Sedani||11/11/03|||
+Juan Urunde||17/04/07|||
+Brian Vargas||06/02/06|||
+@Sportivo Pilar
+Erich Bachmann||18/02/06|||
+Pablo Bruna Trucchi||07/05/87|||
+Alejandro Irigoyen||14/03/87|||
+Leonel Luna||15/08/05|||
+Julian Mendoza||07/09/02|||
+Bautista Menna||01/06/99|||
+Julian Passini||16/01/06|||
+Franco Petruzzi||15/04/00|||
+Francisco Ruiz||08/11/96|||
+Juan Saldeña||29/06/05|||
+Ignancio Scarafia||01/11/05|||
+Lautaro Vieira||23/09/05|||
+@Sparta|Villa María
+Jeremias Andrada Biga||22/08/07|||
+Abel Aristimuño||12/09/91|||
+Stefano Bachiochi||15/11/00|||
+Renzo Baudino||28/04/95|||
+Julian Brochero||09/03/05|||
+Marco Ceppo||03/01/03|||
+Renzo Ferracini||15/09/97|||
+Geremias Giaccone||12/08/02|||
+Felipe Giraudo||09/06/06|||
+Felipe Gómez D'Alberto||28/11/07|||
+Jorge León||03/06/06|||
+Romeo Liendo Rojas||23/10/08|||
+Genaro Martinez||17/10/06|||
+Santino Piaggio Cerrolaza||27/12/07|||
+Gonzalo Rubin||18/05/04|||
+Facundo Verra||18/10/04|||
+@Talleres|Tafí Viejo
+Octavio Aguaisol||01/10/06|||
+Martiniano Ayusa Haad||06/08/02|||
+Octavio Ayusa Haad||11/06/05|||
+Lucas Barreto Rocha de Almeida Perei||31/08/96|||
+Juan Díaz Pérez||09/02/04|||
+Conrado Echevarria||05/12/98|||
+Sergio Espíndola||16/06/97|||
+Joaquín García||08/04/06|||
+Camilo Jimenez||07/03/07|||
+Francesco Maddalena||13/07/05|||
+Lucas Ogas||08/01/06|||
+Juan Palacios||04/06/07|||
+Jerónimo Solórzano Ayusa||05/07/88|||
+Cristian Soria||04/04/87|||
+Pablo Walter||03/03/86|||
+@Temperley|Rosario
+Luca Amigo||14/05/99|||
+Lucio Beltramino||10/12/03|||
+Nicolas Boixader||28/08/97|||
+Augusto Capra||26/03/98|||
+Franco Correa||20/08/99|||
+Lucas Filippelli||14/01/05|||
+Gaston Fredes||15/09/02|||
+Santiago Garcia Cano||19/04/05|||
+Bautista Ordoñez Ponce||27/12/07|||
+Santiago Rodriguez||01/03/07|||
+Mateo Teglia Rodriguez||27/10/06|||
+Martin Tessandori||27/04/08|||
+Gregorio Traglia||15/05/02|||
+@Tokio|Posadas
+Nicolas Alisio||16/02/05|||
+Eduardo Barlocchi||17/10/05|||
+Augusto Duarte||30/03/01|||
+Lisandro Gomez Quintero||01/07/95|||
+Nestor Gonzalez Gayoso||11/02/08|||
+Santiago Gonzalez||17/11/83|||
+Lucas Landi||18/01/02|||
+Adrian Lange Ferre||14/02/05|||
+Juan Libutzki||14/01/05|||
+Mateo Moscoso||02/03/06|||
+Valentin Pleszak||14/09/98|||
+Leandro Tabbia||05/04/93|||
+Ignacio Zapata||14/11/01|||
+@Tres de Febrero
+Franco Barrionuevo||31/05/04|||
+Ezequiel Corvalan||26/06/86|||
+Tobías Flossi||08/02/05|||
+Luka Garcia Oulego||02/06/08|||
+Tomas Gomez Colloca||19/07/00|||
+Martin González Celano||31/01/06|||
+Agustin Heredia||18/10/00|||
+Joaquin Lopez||24/10/07|||
+Santiago Lovera||23/08/07|||
+Lautaro Manrique||18/05/02|||
+Santiago Martinez||31/05/98|||
+Santiago Terrera||01/02/04|||
+@Union y Juventud|Bandera
+Francisco Arrua||20/02/05|||
+Brahian Buticci||05/05/96|||
+Lazaro Cancinos||12/03/06|||
+Juan Centurion||28/03/94|||
+Gabriel Coronel||19/05/06|||
+Alejo Crotti||10/08/92|||
+Ramiro Infante del Castaño||28/04/04|||
+Josue Santillan Paz||17/08/02|||
+Ezequiel Taborda||17/01/06|||
+Edgardo Torne||09/04/89|||
+Milton Vittar||13/02/91|||
+@Unión (Oncativo)
+Juan Bono||17/11/05|||
+Gabriel Ceballos||10/01/08|||
+Kevin Cufré||04/09/01|||
+Rodrigo Fillol||19/10/95|||
+Lucas Gimenez||29/08/05|||
+Santino Macagno Rossi||08/07/07|||
+Fabricio Martina||14/06/05|||
+Nicolás Nieto||04/09/00|||
+Francisco Peralta||27/04/05|||
+Tomás Rainero||21/11/00|||
+Santiago Ramallo||28/12/95|||
+Ivan Villarreal||23/05/97|||
+@Unión Central|Villa María
+Roberto Barrientos||04/07/91|||
+Mateo Cardonnet||21/12/05|||
+Eduardo Castro Almiron||13/05/02|||
+Juan Conte Grand Alfonso||20/01/02|||
+Sebastian Cuevas Paccoret||25/04/99|||
+Alvaro Diaz Gonzalez||27/03/07|||
+Lautaro Escribano||21/09/05|||
+Valentino Ferrari Coggiola||12/05/07|||
+Enzo Marusich Minin||30/04/07|||
+Francisco Moral||30/01/06|||
+Ciro Ritta||15/09/08|||
+Juan Ritta||20/02/07|||
+Santiago Rosso||01/10/97|||
+Juan Serenelli||16/01/98|||
+Agustin Suarez||17/01/99|||
+Octavio Villarreal Fillipi||13/05/08|||
+@Unión Vecinal|Munro
+Ezequiel Amaya||17/03/94|||
+Federico Caballero||02/10/02|||
+Julian Coronel||29/06/02|||
+Manuel Jara||25/05/05|||
+Yago Larco Delgado||17/04/05|||
+Bautista Lopez Herrero||15/03/07|||
+Jose Martinez||12/01/98|||
+Joaquin Olmedo||13/12/83|||
+Juan Paoletta||13/07/05|||
+Facundo Rojas||02/03/05|||
+Ignacio Romani||05/05/90|||
+Sebastian Sevegnani||01/09/83|||
+Felipe Soñora||12/01/07|||
+@Urquiza (San Juan)
+Facundo Aguero Martin||17/03/95|||
+Pedro Amoros Rittel||27/01/95|||
+Gonzalo Bustos Jordan||04/01/06|||
+Facundo Bustos Sayegh||28/08/01|||
+Federico Bustos Sayegh||26/05/07|||
+Emanuel Cabañas Rivera||01/09/03|||
+Lucas Cabañas Rivera||30/06/99|||
+Pablo Cabañas Rivera||26/01/06|||
+Leandro Correa Jofre||23/05/08|||
+Martin Molini Villalba||03/02/05|||
+Matias Muñoz||02/08/05|||
+Santiago Nesman Ibañez||01/04/04|||
+Ismael Sarruff||22/12/93|||
+@Urquiza (Santa Elena)
+Marcos Acevedo||16/08/01|||
+Jonathan Beron||24/04/07|||
+Fabrizio Cosolito||22/11/93|||
+Santino Galli||08/09/06|||
+Salvador Godoy||26/03/99|||
+Luis Lima Alvez||11/02/05|||
+Jonathan Monzon||28/09/98|||
+Marcos Revello||27/10/99|||
+Franco Sanchez Trocello||13/02/06|||
+Lahuel Silva||09/03/96|||

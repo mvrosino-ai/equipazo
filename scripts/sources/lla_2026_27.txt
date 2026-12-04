@@ -1,0 +1,492 @@
+# Liga Argentina de Básquet 2026/27: planteles completos (marcapersonalweb.com.ar, 14/10/2026, basado en Básquet Plus)
+# @Club ; Nombre|Marcas|FdN|Lugar de nacimiento|Altura|Puesto ; DT|Nombre
+@Amancay
+Gonzalo Alonso||05/08/02|San Miguel de Tucumán|1.79|Base
+Ángel Azúcar|U21|18/01/06|Posadas, MIS|1.98|Pivote
+Matías Bernan||31/10/01|San Miguel de Tucumán|2.00|Ala pivote
+Conrado Echevarria||05/12/98|San Miguel de Tucumán|1.96|Alero
+Joel Escalante||10/07/99|San Fernando del Valle de Catamarca|1.90|Escolta
+Joaquín Fuentes|U21|11/02/05|La Rioja|1.76|Base
+Ignacio Lezano|J|13/05/09|La Rioja|1.75|Base
+Bautista Ogas|J|04/01/08|Mendoza|1.91|Alero
+Pablo Osores||29/08/86|San Miguel de Tucumán|1.92|Alero
+Taiel Gómez Quintero||12/05/99|San Juan|1.86|Base
+Nicolás Peralta|U21|02/04/03|Mendoza|1.87|Escolta
+Maximiliano Tabieres||02/06/89|Berazategui, BA|1.98|Pivote
+DT|Gabriel Albornoz
+@Barrio Jardín
+Facundo Ahumada|J|03/06/09|San Miguel de Tucumán|1.79|Alero
+Matías Akemeier|U21|01/10/05|San Miguel de Tucumán|1.77|Base
+Oliver Amajoyi|E|27/08/96|Rancho Cucamonga, CAL (EEUU)|2.03|Pivote
+Patricio Aranda||06/05/89|San Miguel de Tucumán|1.97|Ala pivote
+Nicolás Ayala|J|11/04/07|Santa Sylvina, CHA|1.78|Base
+Galo Borges|J|05/06/08|San Miguel de Tucumán|2.00|Ala pivote
+Augusto Cárdenas|E, U21|20/04/06|Asunción (Paraguay)|1.87|Base
+Franco Ciarrocca||12/06/04|Ciudad de Buenos Aires|2.02|Alero
+Franco Ferraría||28/05/01|Trelew, CHU|1.98|Alero
+Gabriel Marcote|J|29/01/08|San Miguel de Tucumán|1.85|Alero
+Avery Martinez|E|24/09/99|Heredia (Costa Rica)|1.97|Alero
+Lautaro Mercado|J|20/08/09|San Miguel de Tucumán|1.78|Escolta
+Juan Cruz Rodríguez||23/10/01|San Miguel de Tucumán|1.83|Base
+Joaquín Saracho|J|10/04/09|San Miguel de Tucumán|1.79|Escolta
+Benjamín Paz|U21|15/07/06|San Miguel de Tucumán|1.77|Base
+Lautaro Velázquez||06/08/02|Chilecito, LR|2.00|Ala pivote
+DT|Mario Vildoza
+@Barrio Parque
+Esteban Cantarutti||28/09/88|Córdoba|1.85|Base
+Julián Garate||25/05/91|Córdoba|1.89|Escolta
+Jorge García Guerrero|E|01/12/03|Esmeraldas (Ecuador)|2.00|Ala pivote
+Blas Lino||05/02/03|Santa Rosa, LP|2.00|Ala pivote
+Máximo Lomello|U21|09/03/05|Bell Ville, CBA|2.04|Pivote
+Mateo Pérez||17/07/02|Rosario, SF|1.92|Base
+Matías Quiroz|J|22/06/08|Córdoba|1.84|Base
+Lautaro Rivata||11/10/87|Córdoba|1.88|Alero
+Augusto Roveres||08/02/00|Ciudad de Buenos Aires|2.08|Pivote
+Santiago Scavolini|J|01/10/07|Córdoba|1.80|Base
+Ignacio Segura||17/07/00|Ciudad de Buenos Aires|1.95|Alero
+Lautaro Suzzara|J|23/04/06|Córdoba|1.80|Base
+Tomás Vispo|U21|15/09/06|Villa María, CBA|1.89|Escolta
+DT|Cristian Colli
+@Bochas Sport Club
+Jeremías Barco||05/01/04|Córdoba|2.01|Alero
+Miguel Caicedo Bazán|E|05/02/01|Buenaventura (Colombia)|2.00|Pivote
+Ignacio Beltramino||03/11/03|San Justo, SF|1.93|Alero
+Tomás Benetti|J|18/10/05|Villa Mercedes, SL|1.93|Ala pivote
+Pedro Edwards||19/09/03|Jesús María, CBA|1.87|Alero
+Alejo García|J|17/03/08|Córdoba|1.98|Alero
+Ibar Hateluk|U21|22/03/04|Córdoba|1.93|Alero
+Andrés Jaimes|E|01/01/04|Piedecuesta (Colombia)|1.98|Ala pivote
+Agustín Jure||24/11/91|Córdoba|1.80|Escolta
+Tomás La Rivera|E, U21|07/09/06|Viña del Mar (Chile)|1.82|Base
+Joaquín Martínez|J|01/04/07|Cruz del Eje, CBA|1.80|Escolta
+Santiago Pettinaroli|J|01/09/08|Río Ceballos, CBA|2.01|Ala pivote
+Agustín Sigel||28/09/01|Formosa|1.75|Base
+Nicolás Zurschmitten||02/08/95|Córdoba|1.83|Base
+DT|Jeremías Mussina
+@Comunicaciones
+Tomás Allende||25/10/02|San Miguel de Tucumán|1.90|Alero
+Agustín Bruner|U21|24/08/04|Las Breñas, CHA|1.82|Base
+Tobías Franchela||08/04/01|Junín, BA|1.82|Base
+Alejo Giles|J|28/08/09|Goya, COR|1.83|Alero
+Mirko Ibarra Greloy|J|06/08/09|Mercedes, COR|1.78|Escolta
+Santiago Lezcano|J|31/03/09|Mercedes, COR|1.81|Alero
+Aquiles Montani Wortzel||29/10/94|Cañada de Gómez, SF|1.90|Alero
+Tomás Nally||16/10/02|Mendoza|2.04|Pivote
+Edwin Niebles|E, U21|11/01/05|Barranquilla (Colombia)|2.11|Pivote
+José Otaduy Arreche|J|21/06/08|Mercedes, COR|1.75|Escolta
+Marcos Panozzo||25/11/04|Mercedes, COR|1.98|Alero
+Lautaro Pividori||10/08/01|Paraná, ER|1.83|Base
+Nicolás Quiroga||18/05/03|Sunchales, SF|1.87|Escolta
+Renzo Valente|J|11/06/09|Goya, COR|1.96|Alero
+Facundo Wolinsky|U21|22/03/05|Ciudad de Buenos Aires|1.87|Escolta
+DT|Ignacio Barsanti
+@El Ceibo
+Ulises Amaya|U21|10/06/05|San Miguel de Tucumán|1.86|Alero
+Santiago Andrione||14/07/03|Suardi, SF|1.80|Escolta
+Matteo Blengini|U21|04/10/06|San Francisco, CBA|1.79|Base
+Santiago Bosso|J|05/12/08|San Francisco, CBA|1.98|Ala pivote
+Esteban Cáffaro||11/04/03|Piamonte, CBA|2.00|Alero
+Emanuel Córdoba|U21|07/08/06|Sunchales, SF|1.87|Escolta
+Tobías Cravero||09/09/99|Morteros, CBA|1.98|Ala pivote
+Francisco Dobler|J|28/06/07|San Francisco, CBA|1.90|Ala pivote
+Julian Eydallín||12/04/00|Gálvez, SF|1.93|Escolta
+Pablo Grosso|U21|12/10/03|Rafaela, SF|1.92|Ala pivote
+Carlos Hurtado|E, U21|14/03/06|Esmeraldas (Ecuador)|2.12|Pivote
+Manuel Morán|J|02/03/07|San Francisco, CBA|1.81|Base
+Joaquín Prata|J|22/11/07|Cañada de Gómez, SF|1.86|Ala pivote
+Juan Manuel Rovedatti|J|27/07/08|San Francisco, CBA|1.85|Escolta
+Mateo Scarmagnan|J|07/01/08|Morteros, CBA|1.89|Escolta
+DT|Eduardo Blengini
+@Hindú Club
+Lucas Arn||29/04/89|Chivilcoy, BA|2.00|Ala pivote
+Justin Everett|E|04/06/96|California (EEUU)|2.06|Pivote
+Francisco Beltramo|J|12/10/07|San Francisco, CBA|1.96|Alero
+Bruno Abratte||17/07/04|Córdoba|1.80|Base
+Juan Manuel Bejar||11/07/02|Córdoba|1.86|Escolta
+Facundo Mathieu|J|09/02/09|Córdoba|1.84|Base
+Renato Fontanetti|J|14/02/08|Córdoba|1.98|Alero
+Federico Pedano||20/02/00|Córdoba|1.90|Escolta
+Tomás Ligorria||20/06/94|Córdoba|1.95|Pivote
+Santiago Bruno||28/09/01|Las Varillas, CBA|1.85|Base
+Joaquín Folmer|U21|25/02/06|Crespo, ER|1.93|Alero
+Lautaro Juárez|J|08/07/10|Córdoba|1.90|Alero
+DT|Gustavo Miravet
+@Independiente BBC
+Cristian Amicucci||16/07/85|Junín, BA|2.02|Pivote
+Lorenzo Amicucci|J|18/06/10|Santiago del Estero|1.85|Base
+Facundo Campos||30/09/04|Córdoba|1.90|Escolta
+Santiago Candia|U21|03/04/05|Bahía Blanca, BA|1.78|Base
+Juan Delón||13/04/00|Resistencia, CHA|2.00|Ala pivote
+Lucas Díaz||12/01/92|Córdoba|2.01|Ala pivote
+Facundo Folmer||11/09/03|Crespo, ER|2.00|Alero
+Fabio Gauto||01/08/02|Corrientes|1.93|Escolta
+Jonathan Machuca||21/03/89|Villa Dolores, CBA|1.82|Base
+Matías Morra|J|01/03/08|Santiago del Estero|1.82|Base
+Ignacio Pizarro|U21|02/05/06|Río Cuarto, CBA|1.93|Alero
+Julián Roumec||10/10/97|Necochea, BA|1.88|Escolta
+Lorenzo Rueda|J|21/02/09|Santiago del Estero|1.94|Ala pivote
+Ian Saavedra|J|09/05/07|Santiago del Estero|1.87|Ala pivote
+Matías Stanic|U21|07/12/05|Córdoba|1.86|Escolta
+DT|Javier Montenegro
+@Jujuy Básquet
+Santiago Ballarena|U21|28/05/05|Rosario, SF|1.98|Alero
+Mateo Beigier||04/01/01|Florida, BA|1.89|Escolta
+Jerson Caicedo|E|12/10/04|Palmira (Colombia)|2.04|Pivote
+Alfredo Celis|J|06/02/08|San Pedro, JY|1.90|Base
+Santiago Corbalán|J|13/07/10|San Salvador de Jujuy|1.85|Base
+Lucas Di Muccio||23/01/03|Lanús, BA|1.87|Base
+Juan Cruz Kusnier||21/01/05|Villa Ángela, CHA|1.94|Alero
+Alexander López Allebrandt|E|29/05/00|Hohenau (Paraguay)|2.03|Pivote
+Thiago Nistal|J|19/12/09|San Salvador de Jujuy|1.90|Alero
+Ramiro Stehli|U21|27/03/03|Moreno, BA|1.92|Escolta
+Luciano Tambucci||06/12/98|Olavarría, BA|1.94|Ala pivote
+DT|Guillermo Tasso
+@Bartolomé Mitre
+Romeo Amprimo|U21|19/04/05|Gálvez, SF|1.86|Base
+Valentín Clara|J|29/05/08|Posadas, MIS|1.88|Escolta
+Bautista Corsi|U21|14/09/05|Río Cuarto, CBA|2.00|Alero
+Matthew Alexander Dade|E|11/04/01|Philadelphia, PEN (EEUU)|1.98|Ala pivote
+Gennaro Ferreyra|U21|21/11/06|Bella Vista, COR|1.99|Ala pivote
+Lautaro López||08/01/99|Resistencia, CHA|1.90|Base
+Alejo Montes||05/09/91|Posadas, MIS|1.91|Escolta
+Lucas Núñez||16/12/97|Mar del Plata, BA|2.00|Pivote
+Diego Tonarelli|J|10/09/07|Junín, BA|2.01|Ala pivote
+Martín Pérez Douthat||24/10/99|Resistencia, CHA|2.00|Alero
+Luciano Tantos||16/03/88|Quilmes, BA|1.78|Base
+Matías Martinho||08/05/91|Ciudad de Buenos Aires||
+@Riachuelo
+Augusto Bruera||12/03/98|Córdoba|1.99|Ala pivote
+Mateo Corso||30/08/03|Chilecito, LR|1.86|Escolta
+Jerónimo Guerrero|U21|31/07/05|La Rioja|1.94|Base
+Fabrizio Formia||26/06/05|La Rioja|1.96|Alero
+Keiver Marcano|E|02/02/03|Caracas (Venezuela)|2.05|Pivote
+Marcos Risso||30/03/01|Olavarría, BA|1.90|Base
+Juan Manuel Rodríguez||21/08/02|San Juan|1.91|Escolta
+Agustín Pica|U21|09/03/05|La Rioja|1.80|Base
+Lautaro Trigo|U21|25/10/05|Chilecito, LR|1.83|Base
+Matías Vergara||07/12/93|La Rioja|1.80|Base
+Eduardo Yaryura||07/05/03|Chepes, LR|1.95|Ala pivote
+DT|Pablo Pereyro
+@Salta Basket
+Facundo Arias Binda||06/04/93|Salta|1.93|Escolta
+Martín Cabrera||19/01/96|Córdoba|1.80|Base
+Federico Gobetti||01/11/99|Pergamino, BA|1.93|Alero
+Samuel Givens|E|09/08/89|Philadelphia, PEN (EEUU)|1.98|Ala pivote
+José González|E, U21|06/12/06|Querétaro (México)|2.06|Pivote
+Thiago Grifiell|J|29/12/06|Salta|1.83|Escolta
+Agustín Jara||06/07/98|Villa Ángela, CHA|1.86|Escolta
+Adrián Lange||14/02/05|Santiago del Estero|1.88|Escolta
+Diego Peralta||30/05/94|San Roque, SAL|1.95|Alero
+José Peralta||26/12/95|San Francisco, CBA|2.03|Ala pivote
+Salvador Stucky|J|16/04/08|Campo Quijano, SAL|1.88|Escolta
+DT|Ariel Rearte
+@San Isidro
+Simon Chemez|J|21/12/07|Santa Fe|1.98|Alero
+Tomás Botta||28/01/00|Santa Fe|1.85|Base
+Nahuel Buchaillot||07/08/00|Mendoza|1.77|Base
+Chris Hooper|E|24/12/91|Bronx, NY (EEUU)|1.98|Pivote
+Luciano Ortiz||09/02/98|San Miguel de Tucumán|2.00|Alero
+Manuel Lambrisca||02/07/97|Junín, BA|1.93|Alero
+Ramiro Ledesma||30/08/00|Oliva, CBA|2.00|Ala pivote
+Maximiliano Lizarraga|J|23/05/08|Metán, SAL|1.89|Escolta
+Jerónimo Suñé||13/05/02|Santa Fe|1.85|Escolta
+Tiago Tomatis|U21|25/10/06|San Francisco, CBA|1.94|Escolta
+DT|Sebastián Porta
+@Santa Paula
+Florian Amprimo|J|01/09/09|Gálvez, SF|1.85|Escolta
+Tiago Biava|J|11/06/09|Gálvez, SF|1.88|Alero
+Damir Brooks|E|06/08/02|New York (EEUU)|1.98|Pivote
+Joseph Caicedo|E|06/09/04|Esmeraldas (Ecuador)|1.96|Ala pivote
+Valentín Campano|U21|26/07/05|Pico Truncado, SC|1.95|Alero
+Bakir Cleveland|E|24/05/03|Newark, NJ (EEUU)|1.96|Alero
+Jerónimo Díaz Müller||29/01/02|Recreo, SF|1.80|Base
+Juan Cruz Frontera||15/08/02|Cruz del Eje, CBA|1.84|Base
+Santiago Ibarra||10/09/98|Baradero, BA|1.94|Ala pivote
+Santiago Passarino|J|13/07/08|Gálvez, SF|1.70|Base
+Matías Pikaluk|U21|03/04/06|Las Breñas, CHA|1.88|Escolta
+Juan Manuel Rivero||02/02/85|Gálvez, SF|1.91|Alero
+DT|Francisco Blanc
+@Sportivo Suardi
+Sahir Abdala||23/01/04|La Banda, SDE|1.85|Escolta
+Sebastián Braida||01/10/00|Suardi, SF|1.93|Ala pivote
+Jorge Díaz Giménez|U21|04/10/06|Corzuela, CHA|1.90|Base
+Nahuel Fino||28/09/00|Santa Fe|1.91|Alero
+Manuel Frugoni Zavala|J|08/02/08|Suardi, SF|2.01|Pivote
+Luciano Lizarraga||08/01/91|Tostado, SF|1.93|Alero
+Pablo Martínez||03/03/91|Monte Quemado, SDE|2.02|Pivote
+Santiago Pinetti|J|27/04/07|Suardi, SF|1.86|Base
+Gabriel Prado|U21|07/12/05|Concarán, SL|2.05|Pivote
+Horacio Rigada||30/12/89|Concepción del Uruguay, ER|1.92|Pivote
+Nahuel Tilio|U21|29/07/06|Suardi, SF|1.87|Alero
+Milton Vittar||13/02/91|Bandera, SDE|1.85|Base
+DT|Andrés Óscar Poi
+@Unión|Santa Fe
+Facundo Chamorro|U21|12/09/04|Coronda, SF|1.90|Base
+Agustín Ferrari|U21|04/09/05|Esperanza, SF|1.80|Base
+Germán González||23/07/92|Goya, ER|1.85|Escolta
+Kobe Julien|E|07/10/99|Baton Rouge, LOU (EEUU)|1.98|Ala pivote
+Philip Lockett||12/03/88|Netanya (Israel)|2.02|Pivote
+Santiago Ludueña||13/11/93|Córdoba|1.78|Base
+Martín Gómez||29/08/96|Santa Fe|1.98|Alero
+Lucas Peralta|U21|01/02/05|Santa Fe|1.91|Escolta
+Pedro Spajic|J|07/03/08|San Justo, SF|2.04|Ala pivote
+Pablo Spies|J|18/04/07|Esperanza, SF|1.89|Base
+DT|Juan Siemienczuck
+@Villa San Martín
+Mauro Araujo||29/01/94|Junín, BA|1.86|Escolta
+Gael Carrasco|J|22/09/09|Resistencia, CHA|1.89|Escolta
+Valentín Costa||25/10/99|Zárate, BA|1.82|Base
+Avery Diggs|E|22/05/98|Brandon, FLO (EEUU)|2.10|Pivote
+Lautaro Florito||01/11/00|Villa Mercedes, SL|1.89|Escolta
+Fabio González|E, J|11/02/08|Coronel Oviedo (Paraguay)|2.02|Pivote
+Benjamín Marchiaro||28/05/04|Ceres, SF|1.97|Alero
+Yildon Mendoza|E|08/09/96|Santa Marta (Colombia)|2.06|Ala pivote
+Emir Pérez Barrios|U21|04/03/05|Resistencia, CHA|1.88|Base
+Santiago Rath|U21|24/05/05|Sáenz Peña, CHA|1.83|Base
+Estéfano Simondi||22/11/96|Oliva, CBA|2.02|Ala pivote
+DT|Eduardo Jápez
+@Centenario
+Máximo Araujo||13/09/02|San Francisco, CBA|1.83|Escolta
+Matías Aristu||14/02/95|Rosario, SF|1.92|Alero
+Farid Celador||12/10/03|Córdoba|1.95|Ala pivote
+Mariano Forconi|U21|26/03/05|Firmat, SF|1.91|Alero
+Leyton Herrmann|J|10/05/10|Málaga (España)|1.90|Escolta
+Messiah Jones|E|15/12/99|Chicago, ILL (EEUU)|1.98|Ala pivote
+Gonzalo Lozicki|J|26/09/07|Esperanza, SF|1.93|Ala pivote
+Nicolás Rizzotti|J|07/05/08|Venado Tuerto, SF|1.82|Base
+Gaspar Ruiz||29/06/01|Río Ceballos, CBA|1.84|Base
+Jacob Tryon|E|22/09/98|Temecula, CAL (EEUU)|2.11|Pivote
+Cristian Zenclussen||20/08/97|San Javier, SF|1.86|Base
+DT|Víctor Daitch
+@Central Entrerriano
+Valentino Berna|J|30/04/10|Gualeguaychú, ER|1.94|Pivote
+Tomás Caballero|J|19/06/07|Gualeguaychú, ER|1.79|Escolta
+Santiago Cansina|J|07/04/08|Gualeguaychú, ER|2.00|Pivote
+Johu Castillo|E|04/10/99|Limones (Ecuador)|2.00|Ala pivote
+Justo Javier Catalín||02/08/99|La Paz, ER|1.80|Escolta
+Simón Fux|J|17/03/09|Gualeguaychú, ER|1.90|Base
+Manuel Gómez||15/04/96|Gualeguay, ER|1.83|Base
+Benjamín Lado|U21|31/05/06|Gualeguaychú, ER|1.92|Ala pivote
+Nahir Martínez|J|14/03/08|Gualeguaychú, ER|1.84|Escolta
+Fausto Moussa||26/10/04|Paraná, ER|1.96|Escolta
+Ignacio Ortega||15/03/04|Villa María, CBA|2.05|Pivote
+Juan Faustino Otaran|J|16/02/09|Gualeguaychú, ER|1.83|Alero
+Cristian Pérez||22/03/01|Corrientes|1.82|Base
+Damián Pineda||22/09/88|Mar del Plata, BA|1.94|Ala pivote
+Juan Siboldi|U21|11/12/06|Gualeguaychú, ER|1.88|Escolta
+DT|Martín Pascal
+@Ciclista Juninense
+Alejo Barrales||18/02/91|Chivilcoy, BA|1.75|Base
+Nicolás Henriques||04/02/99|Derqui, BA|1.89|Alero
+Benjamín Herrera||15/03/99|Santa Rosa, LP|1.94|Alero
+Juan Larraza||26/12/03|Plaza Huíncul, NQN|2.00|Pivote
+Franco Lombardi||06/10/98|Junín, BA|1.87|Alero
+Francisco Pagura|J|26/02/08|Junín, BA|1.83|Escolta
+Pedro Recalt|J|11/01/07|Junín, BA|1.85|Escolta
+Álvaro Saucedo|J|10/04/07|Puerto Rico, MIS|1.78|Base
+Drazen Sinigoj|U21|17/03/05|Neuquén|1.92|Base
+Joaquín Soberano|J|29/05/08|Junín, BA|1.93|Alero
+Damián Tintorelli||04/12/81|Junín, BA|2.05|Pivote
+Samuel Villa|E, U21|28/06/04|Itagüi (Colombia)|2.00|Pivote
+Cameron Williams|E|26/10/99|St. Louis, MIS (EEUU)|1.88|Escolta
+DT|Leandro Genovese
+@Deportivo Norte
+Santiago Bruera||12/03/98|Córdoba|2.06|Pivote
+Celestino Cupulutti||18/11/94|Cañada de Gómez, SF|1.83|Escolta
+Hans Feder Ponce||05/06/99|Salamanca (España)|1.95|Alero
+Matías Felcaro||19/01/01|Esperanza, SF|1.93|Base
+Juan Pablo Leiva|U21|05/10/06|Gualeguaychú, ER|1.84|Alero
+Franco Piccoli|J|07/07/10|Bandera, SDE|2.06|Escolta
+Francisco Rizzotti|U21|01/08/05|Venado Tuerto, SF|1.80|Escolta
+Augusto Rodríguez|J|29/04/07|Armstrong, SF|1.80|Base
+Nicolás Rodríguez||21/10/02|San Nicolás, BA|1.94|Alero
+Mateo Rojas|J|27/10/08|Rosario, SF|1.99|Ala pivote
+Francisco Rossarola|U21|07/06/06|Venado Tuerto, SF|1.91|Alero
+Francisco Rovatti|U21|21/05/06|Armstrong, SF|1.84|Escolta
+Favio Vieta||12/01/96|Resistencia, CHA|1.87|Escolta
+Emiliano Vives||21/12/98|Armstrong, SF|1.95|Pivote
+DT|Alejandro Cupulutti
+@Deportivo Viedma
+Gastón Bertona||13/07/01|San Guillermo, SF|1.77|Base
+Luciano Cáceres||16/12/01|San Fernando del Valle, CAT|1.75|Base
+Lautaro Delucchi||25/09/03|Patagones, BA|1.94|Pivote
+Lucas González||26/01/94|Viedma, RN|1.96|Ala pivote
+Joaquín Flores|J|03/07/07|San Martín de Los Andes, NQN|1.86|Base
+Enzo Lara|J|09/01/07|Puerto Madryn, CHU|2.00|Pivote
+Valentín Lengyel|U21|13/06/04|El Bolsón, RN|1.80|Escolta
+Mateo Macrini||17/11/02|Olavarría, BA|1.96|Ala pivote
+Jeffrey Merchant||09/09/97|Olavarría, BA|1.98|Ala pivote
+Martiniano Mujica|J|28/02/08|Patagones, BA|1.91|Base
+Marcelo Pérez|E|25/04/99|Talca (Chile)|1.96|Alero
+Joaquín Petre|U21|14/05/04|Patagones, BA|1.84|Escolta
+Alfredo Ventura|U21|29/09/05|General Roca, RN|2.01|Pivote
+DT|Guillermo Bogliacino
+@Gimnasia y Esgrima|La Plata
+Juan Francisco Boffelli||15/11/98|Concepción del Uruguay, ER|1.94|Escolta
+Lucio Castellani||21/11/94|Rosario, SF|1.97|Ala pivote
+Bradley Cimperman|E|03/09/02|Saint Paul, MIN (EEUU)|1.93|Alero
+Matías Cueva||20/05/97|Mina Clavero, CBA|1.83|Escolta
+Anderson García|E, U21|13/10/05|Cumaná (Venezuela)|2.08|Pivote
+Joan Gutiérrez Conde|E, U21|14/08/03|La Habana (Cuba)|1.92|Escolta
+Raúl Pelorosso||22/10/94|Cañuelas, BA|1.78|Base
+Pedro Pérez Disalvo||20/09/89|La Plata, BA|1.80|Base
+Facundo Sanz||18/09/96|Mendoza|1.98|Ala pivote
+Matías Sanz Pierlorenzi|J|11/09/07|Corrientes|1.85|Escolta
+DT|Fernando Calvi
+@La Unión|Colón
+Máximo Andrioli|J|27/05/10|Colón, ER|1.80|Base
+Gonzalo Bernasconi|J|04/06/10|Colón, ER|1.91|Alero
+Guido Cabrera||11/04/00|San José, ER|1.89|Base
+Matías Caire||07/08/99|Concepción del Uruguay, ER|1.90|Alero
+Ignacio Dacunda||25/01/04|Concordia, ER|1.92|Alero
+Ignacio Eder||14/02/05|General Roca, RN|1.85|Escolta
+Ignacio García||26/02/04|Villaguay, ER|1.90|Base
+Bautista Grassi|J|18/03/09|Colón, ER|1.82|Base
+Mirko Kozar|U21|21/04/05|Embalse, CBA|1.95|Escolta
+Lucio Longoni||10/10/01|Esperanza, SF|2.07|Pivote
+Tiziano Prome|U21|28/02/05|Mar del Plata, BA|1.97|Pivote
+Joaquín Sánchez||16/01/98|Bahía Blanca, BA|1.88|Escolta
+Gian Franco Sinconi||10/02/94|San Antonio Oeste, RN|2.04|Pivote
+DT|Martín Guastavino
+@Pergamino Básquet
+Francisco Martín Bonja||27/08/98|Mercedes, COR|2.05|Pivote
+Lorenzo Capponi||28/10/94|Viedma, RN|1.91|Escolta
+Federico Contrera|U21|27/01/05|Burzaco, BA|1.75|Base
+Luciano González||02/02/98|Pergamino, BA|1.88|Escolta
+Thiago Gronda||22/10/04|Resistencia, CHA|1.85|Base
+Jeremías Ledesma||04/11/96|Bandera, SDE|1.94|Ala pivote
+Adriano Maretto||11/03/99|Ciudad de Buenos Aires|1.87|Base
+Facundo Peralta|J|23/05/07|Mendoza|1.88|Escolta
+Federico Repetti||15/03/00|Bahía Blanca, BA|2.00|Pivote
+Francisco Ruíz|U21|10/06/05|Bahía Blanca, BA|2.06|Pivote
+DT|Julián Pagura
+@Pico Football Club
+Valentín Allier|U21|09/09/04|General Pico, LP|1.83|Escolta
+Felipe Bonfigli||22/08/00|Vicente López, BA|1.98|Ala pivote
+José Copeski|U21|22/06/06|Caleta Olivia, SC|1.84|Base
+Fabricio Díaz|U21|15/02/06|Aimogasta, LR|2.04|Pivote
+Marco Luchi||08/09/92|Rosario, SF|2.01|Pivote
+Pablo Menichelli|U21|11/05/06|General Pico, LP|1.97|Ala pivote
+Joaquín Noblega||07/07/97|Tafí Viejo, TUC|1.87|Base
+Ignacio Porta|J|08/07/09|General Pico, LP|1.84|Base
+Lucio Reinaudi||16/06/95|Río Tercero, CBA|1.90|Escolta
+Joaquín Ríos||19/11/95|Rosario, SF|1.93|Alero
+Juan Ignacio Rodríguez Suppi||01/07/91|Santa Elena, ER|1.78|Base
+Rodrigo Sánchez||25/08/89|Rosario, SF|1.98|Ala pivote
+Agustín Sosa|J|05/09/09|San Juan|1.92|Alero
+DT|Juan Manuel Varas
+@Provincial
+Fausto Abbas|U21|17/05/06|Chabás, SF|1.99|Pivote
+Francisco Dalpino||19/11/03|Rosario, SF|1.82|Base
+Mariano Fierro||16/03/86|Chascomús, BA|2.00|Pivote
+Gastón Gerbaudo||01/06/03|María Juana, SF|1.82|Base
+Bautista Gobetti|J|16/07/08|Pergamino, BA|1.92|Alero
+Tomás Gómez Platia||24/06/02|Rosario, SF|1.90|Ala pivote
+Tadeo Laphitzborde|U21|30/10/06|Resistencia, CHA|1.85|Base
+Felipe Morello|U21|21/07/06|Rosario, SF|1.96|Escolta
+Santiago Simón|U21|07/06/06|Rosario, SF|1.78|Base
+Thiago Simon|U21|07/06/06|Rosario, SF|1.86|Escolta
+Gonzalo Torres||16/07/94|Bahía Blanca, BA|2.00|Pivote
+Martín Torriani|J|22/03/07|Villa Ramallo, BA|1.89|Escolta
+DT|Esteban Gatti
+@Quilmes
+Rafael Alberton|E|12/02/01|Sapucaia do Sul (Brasil)|2.14|Pivote
+Pablo Alderete||02/03/93|Mar del Plata, BA|1.95|Pivote
+Augusto Alonso||12/05/98|Ceres, SF|1.87|Base
+Manuel Alonso||06/04/99|Ceres, SF|1.93|Alero
+Santiago Aman|U21|08/04/05|Olavarría, BA|1.93|Alero
+Bryce Beamer|E|25/08/98|Odessa (EEUU)|1.97|Alero
+Franco Cattini|U21|17/05/06|Necochea, BA|1.90|Base
+Matías Domine|J|18/02/07|Mar del Plata, BA|1.88|Base
+Valentín Duvanced||30/09/00|Bahía Blanca, BA|1.99|Ala pivote
+Federico Elías||24/09/99|Bahía Blanca, BA|1.88|Escolta
+Tiago Labrador|U21|01/12/06|Mar del Plata, BA|1.85|Alero
+Leonel Luna|U21|15/08/05|San Miguel de Tucumán|1.83|Base
+Agustín Segurola|U21|14/12/05|Mar del Plata, BA|1.74|Base
+Alexander Wilches|U21|05/02/06|El Carmen, JY|2.04|Pivote
+DT|Sebastián Saborido
+@Racing Club
+Isaac de Jesús Ballesteros|U21|24/09/05|Ciudad de Buenos Aires|2.02|Pivote
+Matías Borsatti||06/06/97|Santa Fe|1.91|Alero
+Matías Carneglia||27/04/02|Mar del Plata, BA|2.00|Ala pivote
+Joaquín Castro Coria|J|07/05/08|Lanús, BA|1.92|Ala pivote
+Facundo Della Negra|U21|12/05/06|Ramos Mejía, BA|2.00|Ala pivote
+Mariano Fernández Gago||06/04/01|Berazategui, BA|1.88|Base
+Luca Gagliardi|U21|11/11/05|Quilmes, BA|1.98|Pivote
+Leonel Iturre|J|07/03/07|Wilde, BA|1.87|Escolta
+Tiago López Estela|J|19/02/08|Wilde, BA|1.89|Escolta
+Matías Núñez||01/01/95|Lanús, BA|1.99|Pivote
+Nicolás Remolina||24/03/98|Temperley, BA|1.80|Base
+Rafael Rosende||06/06/97|La Plata, BA|1.95|Ala pivote
+Luciano Silva||11/11/96|Concordia, ER|1.90|Escolta
+José Torrens|U21|13/10/04|Pilar, BA|1.97|Ala pivote
+DT|Juan Pablo Boadaz
+@Regatas|San Nicolás
+Matías Acosta||13/12/99|Resistencia, CHA|1.87|Escolta
+Carlos Báez||04/06/93|Campo Viera, MIS|2.05|Pivote
+Nicolás Ferreyra||29/04/85|San Nicolás, BA|1.87|Base
+Valentín Ingrata||10/02/96|San Nicolás, BA|1.80|Escolta
+Nicolás Lemme|U21|17/03/03|San Nicolás, BA|1.75|Base
+Benjamín Levato||16/02/99|Pergamino, BA|1.88|Alero
+Juan Manzano|U21|03/10/05|San Nicolás, BA|1.82|Base
+Jonatan Rossi|J|22/02/08|San Nicolás, BA|1.95|Alero
+Tomás Rossi||11/11/95|Santa Rosa, LP|2.03|Pivote
+Martín Sánchez|J|18/11/08|San Nicolás, BA|1.85|Escolta
+Leonel Singh|U21|01/11/05|Rojas, BA|1.93|Alero
+Maurice Walton|E|05/06/98|Mesa, ARZ (EEUU)|2.06|Pivote
+DT|Pablo Dastugue
+@River Plate
+Julián Aprea||02/12/87|Ciudad de Buenos Aires|2.10|Pivote
+Matías Berenbroek|J|02/04/10|Ciudad de Buenos Aires|1.75|Escolta
+Lautaro Carranza|U21|06/12/06|San Fernando, BA|1.98|Ala pivote
+Juan Cruz Conte Grand||20/01/02|Neuquén|1.93|Alero
+Alejo Digón||26/10/98|Ciudad de Buenos Aires|1.96|Alero
+Nicolás Kelman|U21|31/05/06|Ciudad de Buenos Aires|1.81|Base
+Genaro Lorio||23/09/97|Junín, BA|1.93|Alero
+Máximo Milovich||17/04/01|Ciudad de Buenos Aires|2.01|Alero
+Felipe Pais||02/01/90|Concepción del Uruguay, ER|1.85|Escolta
+Agustín Pantano|U21|12/09/06|San Martín, BA|1.82|Base
+Franco Penacino|U21|27/03/06|Ciudad de Buenos Aires|1.93|Alero
+Juan Pablo Venegas|E|06/02/00|Lima (Perú)|1.80|Base
+DT|Agustín Bajz
+@Tomás de Rocamora
+Maximiliano Acevedo||26/04/03|Oberá, MIS|2.07|Pivote
+Valentino Biagi|J|09/03/07|Concepción del Uruguay, ER|1.75|Base
+Jeremías Diotto||14/11/02|Marcos Juárez, CBA|2.05|Pivote
+Kevin Herrera|J|11/05/07|Concepción del Uruguay, ER|1.85|Alero
+Juan Cruz Krapp||09/09/02|Paraná, ER|1.88|Base
+Lucas Latorre||28/08/02|Ciudad de Buenos Aires|1.90|Escolta
+Tomás Losada|J|05/05/07|Concepción del Uruguay, ER|1.77|Base
+Franco Maeso||29/08/00|Mar del Plata, BA|1.98|Ala pivote
+Bautista Mangioni|J|06/12/07|Concepción del Uruguay, ER|1.90|Pivote
+Valentino Occhi|U21|10/11/04|Concepción del Uruguay, ER|2.00|Ala pivote
+Pascual Santini|J|17/04/08|Concepción del Uruguay, ER|1.75|Base
+Agustín Sarjanovich|U21|02/08/06|Concepción del Uruguay, ER|1.83|Escolta
+Juan Cruz Scacchi||15/02/01|Paraná, ER|1.98|Ala pivote
+DT|Sebastián Amato
+@Unión|Mar del Plata
+Joaquín Cabrera||29/03/02|La Plata, BA|1.90|Escolta
+Joaquín Casares|J|24/05/07|Mar del Plata, BA|1.84|Base
+Esteban Corroto|U21|16/07/06|Sunchales, SF|1.85|Alero
+Juan Esteban De La Fuente||17/11/00|Mar del Plata, BA|1.95|Escolta
+Thiago Flossi|U21|05/07/04|Lomas del Mirador, BA|1.80|Base
+Eric Kibi|E|04/08/90|Québec (Canadá)|1.98|Pivote
+Mika Montoya|U21|31/08/05|Mar del Plata, BA|1.83|Escolta
+Guillermo Navarro|E|07/05/03|Ciudad de Panamá (Panamá)|1.81|Base
+Patricio Piñero||30/08/95|Mar del Plata, BA|1.97|Ala pivote
+Juan Vignolo|J|26/04/08|Mar del Plata, BA|1.93|Alero
+León Zarini|J|16/07/08|Pigüé, BA|1.95|Ala pivote
+DT|Juan Aquino
+@Villa Mitre
+Segundo Alimenti|U21|04/02/05|Coronel Suárez, BA|1.78|Base
+Sebastian Basualdo|U21|12/12/05|Bahía Blanca, BA|1.90|Alero
+Lázaro Beruatto|U21|08/04/05|Ciudad de Buenos Aires|2.07|Pivote
+Alejo Blanco|U21|24/05/05|Bahía Blanca, BA|1.83|Base
+Emilio Boyé|U21|10/01/05|Bahía Blanca, BA|1.95|Alero
+Jahsim Floyd|E|31/03/99|Parlin, NJ (EEUU)|2.06|Pivote
+Federico Harina||01/06/91|Villa Regina, RN|1.86|Escolta
+Manuel Iglesias||12/09/03|Puerto Madryn, CHU|1.94|Alero
+Bautista Iguacel|J|07/11/07|Bahía Blanca, BA|1.94|Pivote
+Joaquin Jasen|U21|20/03/05|Bahía Blanca, BA|1.86|Alero
+Álvaro Yarza||25/09/00|Tandil, BA|1.90|Escolta
+DT|Sebastián Ginóbili

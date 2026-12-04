@@ -135,14 +135,60 @@ for line in open(os.path.join(SRC, 'lpf_2026.txt'), encoding='utf-8'):
 
 # 4. Liga Nacional de Básquet 2026/27 + históricos
 bb = books['basket']
-for line in open(os.path.join(SRC, 'lnb_2026_27.txt'), encoding='utf-8'):
-    clubname, name, pos, nat = line.strip().split('|')
-    ex = bb.find(name)
-    if ex and ex['c'] == nat:
-        ex['a'] = clubname
-        merge_into(ex, {'x': {'src': 'lnb2026'}})
-        continue
-    bb.add(base(name, nat, pos, '', clubname, [], '2020', 7 if pos == 'DT' else 6, [], 'M', src='lnb2026', league='Liga Nacional'), merge=False)
+# Liga Argentina 2026/27 (segunda división): planteles completos
+LLA_POS = {'base': 'Base', 'escolta': 'Escolta', 'alero': 'Alero', 'ala pivote': 'Ala-pívot', 'pivote': 'Pívot', 'pivot': 'Pívot'}
+LLA_NAT = {'EEUU': 'EE.UU.', 'Brasil': 'Brasil', 'Paraguay': 'Paraguay', 'Colombia': 'Colombia', 'Ecuador': 'Ecuador', 'Chile': 'Chile', 'Venezuela': 'Venezuela', 'Cuba': 'Cuba', 'Perú': 'Perú', 'México': 'México', 'Costa Rica': 'Costa Rica', 'Canadá': 'Canadá', 'Panamá': 'Panamá', 'España': 'España', 'Israel': 'Israel'}
+_bclubs = [c for c in json.load(open(os.path.join(OUT, 'clubs.json'), encoding='utf-8')) if c['sport'] == 'basket'] if os.path.exists(os.path.join(OUT, 'clubs.json')) else []
+_STOP = {'club', 'atletico', 'ca', 'cs', 'fc', 'cd', 'de', 'del', 'la', 'el', 'y', 'social', 'deportivo', 'sportivo', 'and', 'the', 'basket', 'bbc', 'sc', 'cf'}
+def _ckey(s):  # igual que clubKey() de la app
+    s = unicodedata.normalize('NFD', s)
+    s = re.sub(r'[\u0300-\u036f]', '', s).lower()
+    s = re.sub(r'[^a-z0-9 ]', ' ', s)
+    return ' '.join(w for w in s.split() if w not in _STOP)
+def lla_club(name, city):
+    cities = {c.get('city', '') for c in _bclubs if _ckey(c['name']) == _ckey(name)}
+    m = next((c for c in _bclubs if c['name'] == name and (not city or city in c.get('city', ''))), None)
+    if m and len(cities) > 1 and m.get('city'):
+        return f"{name} ({m['city']})"
+    return name
+def load_roster(fname, srctag, league):
+  club = ''
+  added = set()
+  for line in open(os.path.join(SRC, fname), encoding='utf-8'):
+      line = line.rstrip('\n')
+      if not line or line.startswith('#'):
+          continue
+      if line.startswith('@'):
+          h = line[1:].split('|')
+          club = lla_club(h[0], h[1] if len(h) > 1 else '')
+          continue
+      f = line.split('|')
+      if f[0] == 'DT':
+          bb.add(base(f[1], 'Argentina', 'DT', '', club, [], '2020', 6, [], 'M', src=srctag, league=league), merge=False)
+          continue
+      name, marks, dob, place, h, pos = (f + [''] * 6)[:6]
+      mc = re.search(r'\(([^)]+)\)\s*$', place)
+      nat = LLA_NAT.get(mc.group(1), mc.group(1)) if mc else 'Argentina'
+      pos = LLA_POS.get(pos.strip().lower(), pos.strip())
+      h = h.replace('.', ',').strip()
+      yy = dob[-2:]
+      year = (2000 + int(yy)) if yy.isdigit() and 2000 + int(yy) <= 2012 else (1900 + int(yy) if yy.isdigit() else '')
+      born = ' · '.join(str(v) for v in (year, re.sub(r'\s*\([^)]*\)\s*$', '', place)) if v)
+      tags = [t.strip() for t in marks.split(',') if t.strip()]
+      note = 'Juvenil' if 'J' in tags else ('Sub-21' if 'U21' in tags or '21' in tags else '')
+      ex = bb.find(name)
+      if ex and ex['c'] == nat and id(ex) not in added:
+          added.add(id(ex))
+          ex['a'] = club
+          if not ex.get('h') and h: ex['h'] = h
+          if not ex.get('p'): ex['p'] = pos
+          merge_into(ex, {'x': {'src': srctag, 'born': born}})
+          continue
+      bb.add(base(name, nat, pos, h, club, [], '2020', 5 if note else 6, [], 'M', src=srctag, league=league, born=born, note=note), merge=False)
+
+load_roster('lnb_2026_27_full.txt', 'lnb2026', 'Liga Nacional')
+load_roster('lla_2026_27.txt', 'lla2026', 'Liga Argentina')
+
 for line in open(os.path.join(SRC, 'lnb_hist.txt'), encoding='utf-8'):
     name, nat, clubs, e = line.strip().split('|')
     ex = bb.find(name)
@@ -230,10 +276,209 @@ for name, country, pos, h, act, teams, e, price, span in opt('nba.json'):
         continue
     bb.add(base(name, country, pos, h, act, [c for c in teams.split(';') if c], e, price, [], 'M', nba=span, src='nba'), merge=False)
 
+# 9. NBA y WNBA actuales con país (ESPN) — completa a los activos sin país
+for name, country, pos, h, team, g, by in opt('espn_rosters.json'):
+    ex = bb.find(name)
+    if same_person(ex, country, g):
+        if not ex['c']:
+            ex['c'] = country
+        if not ex['p']:
+            ex['p'] = pos
+        if not ex['h']:
+            ex['h'] = h
+        if ex['a'] in ('', None):
+            ex['a'] = team
+        merge_into(ex, {'x': {'src': 'espn'}})
+        continue
+    bb.add(base(name, country, pos, h, team, [], '2020', 7, [], g, born=by if by.isdigit() else '', src='espn',
+                league='WNBA' if g == 'F' else 'NBA'), merge=False)
+
+# 10. Selecciones FIBA 2012-2026 (todas las confederaciones)
+for name, country, pos, h, by, seasons in opt('fiba.json'):
+    ys = seasons.split(',')
+    ex = bb.find(name)
+    x = {'fiba': f'{ys[0]}–{ys[-1]}' if len(ys) > 1 else ys[0], 'src': 'fiba'}
+    if same_person(ex, country):
+        if not ex['c']:
+            ex['c'] = country
+        if not ex['p']:
+            ex['p'] = pos
+        if not ex['h']:
+            ex['h'] = h
+        ex.setdefault('x', {}).setdefault('fiba', x['fiba'])
+        merge_into(ex, {'x': {'src': 'fiba'}})
+        continue
+    bb.add(base(name, country, pos, h, '' if ys[-1] >= '2020' else 'R', [], '2020' if ys[-1] >= '2018' else '2010',
+                min(14, 5 + len(ys)), [], 'M', born=by, **x), merge=False)
+
+# 11. Clubes: historia de EuroLiga / Liga ACB (basketball-reference) y de clubes de la Liga Nacional (es.wikipedia)
+def add_club_history(path, default_country, league_of):
+    if not os.path.exists(path):
+        return []
+    league, season, seen = '', '', []
+    for line in open(path, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        if line.startswith('@'):
+            league, season = line[1:].split('|')
+            continue
+        club, names = line.split(':', 1)
+        club = club.strip()
+        seen.append((club, league or league_of))
+        for name in [n.strip() for n in names.split(';') if len(n.strip().split()) >= 2]:
+            ex = bb.find(name)
+            if ex and ex['g'] == 'M':
+                if club != ex['a'] and club not in ex['pr']:
+                    ex['pr'] = ex['pr'] + [club]
+                merge_into(ex, {'x': {'src': 'clubes'}})
+                continue
+            e = era(int(season[:4]) + 1) if season else ''
+            bb.add(base(name, default_country, '', '', 'R' if season and season < '2023' else '', [club], e, 6, [], 'M',
+                        src='clubes', league=league or league_of), merge=False)
+    return seen
+
+
+def born_year(p):
+    b = str(p.get('x', {}).get('born', ''))[:4]
+    return int(b) if b.isdigit() else 0
+
+
+def match(book, name, country, by, g='M'):
+    ex = book.find(name)
+    if ex is None or ex['g'] != g:
+        return None
+    eb = born_year(ex)
+    if eb and by and abs(eb - by) > 1:
+        return None
+    if eb and by:
+        return ex
+    return ex if (not ex['c'] or not country or ex['c'] == country) else None
+
+
+# 12. Fútbol: planteles por temporada de 35 ligas, Mundiales, Euros, Copa América y Copa Africana (footballsquads)
+for name, country, pos, h, by, clubs_s, y1, y2, nts, g in opt('squads.json'):
+    clubs = [c for c in clubs_s.split(';') if c]
+    nt = [t for t in nts.split(';') if t]
+    ex = match(fb, name, country, by, g)
+    if ex:
+        for k, v in (('p', pos), ('h', h), ('c', country)):
+            if not ex[k] and v:
+                ex[k] = v
+        merge_into(ex, {'pr': [c for c in clubs if c != ex['a']], 'x': {'src': 'squads'}})
+        if nt and 'torneos' not in ex.get('x', {}):
+            ex['x']['torneos'] = ', '.join(nt[-6:])
+        if by and not born_year(ex):
+            ex['x']['born'] = str(by)
+        continue
+    act = clubs[-1] if y2 >= 2024 and clubs else ('R' if y2 < 2021 else '')
+    price = min(18, 5 + len(clubs) // 2 + 2 * len(nt) + (y2 - y1) // 4)
+    x = {'src': 'squads'}
+    if by:
+        x['born'] = str(by)
+    if nt:
+        x['torneos'] = ', '.join(nt[-6:])
+    fb.add(base(name, country, pos, h, act, [c for c in clubs if c != act], era((y1 + y2) // 2), price, [], g, **x), merge=False)
+
+# 13. Fútbol: todos los jugadores de la historia de clubes argentinos, grandes de Sudamérica y de Europa (worldfootball.net)
+for name, country, pos, by, clubs_s in opt('club_history.json'):
+    clubs = [c for c in clubs_s.split(';') if c]
+    ex = match(fb, name, country, by)
+    if ex:
+        if not ex['p']:
+            ex['p'] = pos
+        merge_into(ex, {'pr': [c for c in clubs if c != ex['a'] and c not in ex['pr']], 'x': {'src': 'historia'}})
+        if by and not born_year(ex):
+            ex['x']['born'] = str(by)
+        continue
+    x = {'src': 'historia'}
+    if by:
+        x['born'] = str(by)
+    fb.add(base(name, country, pos, '', 'R' if by and by < 1992 else '', clubs, era(by + 27) if by else '', 6, [], 'M', **x), merge=False)
+
+# 14. Básquet: 49 ligas del mundo 1999-2020 (RealGM vía jacobbaruch)
+for name, country, h, by, ligas, y1, y2 in opt('basket_leagues.json'):
+    ex = match(bb, name, country, by)
+    if ex:
+        for k, v in (('h', h), ('c', country)):
+            if not ex[k] and v:
+                ex[k] = v
+        ex.setdefault('x', {}).setdefault('ligas', ligas.replace(';', ', '))
+        if by and not born_year(ex):
+            ex['x']['born'] = str(by)
+        merge_into(ex, {'x': {'src': 'ligas'}})
+        continue
+    x = {'src': 'ligas', 'ligas': ligas.replace(';', ', ')}
+    if by:
+        x['born'] = str(by)
+    bb.add(base(name, country, '', h, '' if y2 >= 2020 else 'R', [], era((y1 + y2) // 2), 6, [], 'M', **x), merge=False)
+
+# 15. Básquet: registro de jugadores y jugadoras FIBA de 199 países
+for name, country, h, by, g, sel in opt('fiba_registry.json'):
+    ex = match(bb, name, country, by, g)
+    if ex:
+        for k, v in (('h', h), ('c', country)):
+            if not ex[k] and v:
+                ex[k] = v
+        if by and not born_year(ex):
+            ex.setdefault('x', {})['born'] = str(by)
+        merge_into(ex, {'x': {'src': 'registro'}})
+        continue
+    x = {'src': 'registro'}
+    if by:
+        x['born'] = str(by)
+    if sel:
+        x['note'] = f'Juega para la selección de {sel}'
+    bb.add(base(name, country, '', h, 'R' if by and by < 1986 else '', [], era(by + 27) if by else '', 5, [], g, **x), merge=False)
+
+euro_clubs = add_club_history(os.path.join(SRC, 'europa_clubes.txt'), '', '')
+arg_hist = add_club_history(os.path.join(SRC, 'arg_basquet_clubes.txt'), '', 'Liga Nacional')
+
 # Salida
+CORE_SRC = {'manual', 'seleccion', 'lpf2026', 'lnb2026', 'lla2026', 'lnbhist', 'mundiales', 'tm', 'olympedia', 'nba', 'espn', 'fiba'}
+
+
+def clean_prev(p):
+    # "Independiente" + "Independiente del Valle" en la misma lista: queda solo el nombre largo
+    pr = p['pr']
+    p['pr'] = [c for c in pr if not any(o != c and o.startswith(c + ' ') for o in pr + [p['a'] or ''])]
+
+
+def compact(items):
+    strings, idx = [], {}
+
+    def si(v):
+        if v not in idx:
+            idx[v] = len(strings); strings.append(v)
+        return idx[v]
+    rows = []
+    for p in items:
+        clean_prev(p)
+        x = dict(p.get('x', {}))
+        rows.append([p['n'], si(p['c']), p['p'], p['h'], si(p['a']), [si(c) for c in p['pr']], p['e'], p['$'], p['t'], p['g'], x or 0])
+    return {'v': 2, 's': strings, 'r': rows}
+
+
+PARTS = {}
 for sp, book in books.items():
     items = book.items
-    json.dump(items, open(os.path.join(OUT, f'players-{sp}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    TOP = {'manual', 'seleccion', 'lpf2026', 'lnb2026', 'lla2026', 'lnbhist'}
+    def fame(p):
+        s = set(p.get('x', {}).get('src', '').split(','))
+        return (bool(TOP & s), bool(CORE_SRC & s), p['$'], len(p['t']))
+    ranked = sorted(items, key=fame, reverse=True)
+    core, extra = ranked[:12000], ranked[12000:]
+    for f in os.listdir(OUT):  # borra partes viejas
+        if f.startswith(f'players-{sp}'):
+            os.remove(os.path.join(OUT, f))
+    json.dump(compact(core), open(os.path.join(OUT, f'players-{sp}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    # El resto en partes de ~12.000 jugadores (archivos chicos: GitHub web y móviles los manejan mejor)
+    CH = 12000
+    parts = [extra[i:i + CH] for i in range(0, len(extra), CH)]
+    for i, part in enumerate(parts, 1):
+        json.dump(compact(part), open(os.path.join(OUT, f'players-{sp}-{i}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    PARTS[sp] = len(parts)
+    print(sp, 'base', len(core), 'extra', len(extra))
     print(sp, len(items), Counter(p['g'] for p in items), Counter(p.get('x', {}).get('src', '?').split(',')[0] for p in items).most_common())
 
 # Clubes
@@ -245,9 +490,16 @@ for c in ar:
 ar_names = {norm(c['name']) for c in ar}
 ar_ff = [{'name': n, 'city': city.replace(' › ', ', '), 'country': 'Argentina', 'sport': 'futbol', 'league': 'Otros clubes de Argentina', 'level': 8, 'g': 'M'}
          for n, c, city in json.load(open(os.path.join(SRC, 'clubs_ff.json'))) if c == 'Argentina' and norm(n) not in ar_names]
-clubs = ar + ar_ff + world
+eu = {}
+for club, league in euro_clubs:
+    eu.setdefault(club, league)
+euro_b = [{'name': c, 'city': '', 'country': 'Europa', 'sport': 'basket', 'league': l, 'level': 9, 'g': 'M'} for c, l in eu.items()]
+ar_b_names = {norm(c['name']) for c in ar if c['sport'] == 'basket'}
+ar_hist_b = [{'name': c, 'city': '', 'country': 'Argentina', 'sport': 'basket', 'league': 'Históricos de la Liga Nacional', 'level': 4, 'g': 'M'}
+             for c, _ in arg_hist if norm(c.split(' (')[0]) not in ar_b_names]
+clubs = ar + ar_hist_b + ar_ff + world + euro_b
 json.dump(clubs, open(os.path.join(OUT, 'clubs.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('clubs', len(clubs), Counter(c['country'] == 'Argentina' for c in clubs))
 meta = {'updated': __import__('datetime').date.today().isoformat(),
-        'counts': {sp: len(b.items) for sp, b in books.items()}, 'clubs': len(clubs)}
+        'counts': {sp: len(b.items) for sp, b in books.items()}, 'clubs': len(clubs), 'parts': PARTS}
 json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), ensure_ascii=False)

@@ -10,8 +10,11 @@
     "data": "python3 scripts/build_data.py"
   },
   "dependencies": {
+    "@neondatabase/neon-js": "^0.9.0-beta",
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^1.4.1",
     "html-to-image": "^1.11.11",
+    "jose": "^6.2.19",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

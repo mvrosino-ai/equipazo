@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Sheet, Icon, toast, short } from './ui.jsx'
 import { api, vkey, signInGoogle, signOut, track } from '../lib/api.js'
-import { useSession } from '../lib/session.js'
+import { useSession, useFav, setFav } from '../lib/session.js'
 import { decodeTeam } from '../lib/store.js'
 import { FORMATIONS, ROLE_NAME, MODES } from '../lib/rules.js'
 
@@ -11,7 +11,7 @@ const G_LOGO = <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true
 export function GoogleButton({ back, label = 'Entrar con Google' }) {
   const [busy, setBusy] = useState(false)
   return (
-    <button className="btn google" disabled={busy} onClick={async () => { setBusy(true); try { await signInGoogle(back) } catch { toast('No se pudo abrir el login'); setBusy(false) } }}>
+    <button className="btn google" disabled={busy} onClick={async () => { setBusy(true); try { await signInGoogle(back) } catch (e) { toast(e.message || 'No se pudo abrir el login'); setBusy(false) } }}>
       {G_LOGO}{busy ? 'Abriendo Google…' : label}
     </button>
   )
@@ -40,7 +40,7 @@ export function Avatar({ user, size = 36 }) {
   const ini = (user?.name || '?').trim().charAt(0).toUpperCase()
   return user?.image
     ? <img src={user.image} alt="" referrerPolicy="no-referrer" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover' }} />
-    : <span className="avatar" style={{ width: size, height: size }}>{ini}</span>
+    : <span className="avatar" style={{ width: size, height: size, fontSize: size * .45 }}>{ini}</span>
 }
 
 export function AccountSheet({ onClose, onPanel }) {
@@ -52,7 +52,9 @@ export function AccountSheet({ onClose, onPanel }) {
         <Avatar user={user} size={56} />
         <div className="grow"><h2 style={{ fontSize: 22 }}>{user.name}</h2><div className="small muted">{user.email}</div></div>
       </div>
-      <div className="card small" style={{ marginBottom: 14 }}>Tus equipos se guardan en tu cuenta y los ves desde cualquier celular o compu.</div>
+      <div className="label">Tu deporte favorito</div>
+      <FavPicker />
+      <div className="card small" style={{ margin: '14px 0' }}>Tus equipos se guardan en tu cuenta y los ves desde cualquier celular o compu.</div>
       {admin && <button className="btn dark" style={{ width: '100%', marginBottom: 10 }} onClick={() => { onClose(); onPanel() }}>Panel de métricas</button>}
       <button className="btn ghost" style={{ width: '100%' }} onClick={async () => { await signOut(); location.reload() }}>Cerrar sesión</button>
     </Sheet>
@@ -75,22 +77,21 @@ function Lineup({ code, sport, label, highlight }) {
   )
 }
 
-function Matchup({ c, e, onVote, first }) {
-  const total = e.va + e.vb
-  const pct = n => (total ? Math.round((n / total) * 100) : 0)
-  const mineLabel = e.mine ? 'Vos' : e.name
+function TeamCard({ c, t, rank, total, onVote, canVote }) {
+  const [open, setOpen] = useState(c.teams.length <= 2 || t.mine)
+  const voted = c.myVote === t.key
   return (
-    <div className="card matchup">
-      <div className="mu-title"><b>{c.creator}</b><span>vs</span><b>{mineLabel}</b></div>
-      <div className="mu-cols">
-        <Lineup code={c.code} sport={c.sport} label={c.isCreator ? 'Tu equipo' : c.creator} highlight={e.vote === 'a'} />
-        <Lineup code={e.code} sport={c.sport} label={e.mine ? 'Tu equipo' : e.name} highlight={e.vote === 'b'} />
+    <div className={'card gteam' + (voted ? ' voted' : '')}>
+      <div className="row" style={{ gap: 10 }}>
+        <span className={'rank r' + rank}>{rank}</span>
+        <button className="grow" style={{ textAlign: 'left' }} onClick={() => setOpen(!open)}>
+          <b style={{ fontFamily: 'var(--head)', fontSize: 16 }}>{t.mine ? 'Tu equipo' : t.name}{t.creator && !t.mine ? ' (desafió)' : ''}</b>
+          <div className="tiny muted">{t.votes} {t.votes === 1 ? 'voto' : 'votos'}{total ? ` · ${Math.round((t.votes / total) * 100)}%` : ''} · {open ? 'ocultar' : 'ver equipo'}</div>
+        </button>
+        {canVote && !t.mine && <button className={'btn sm ' + (voted ? 'dark' : 'soft')} onClick={() => onVote(t.key)}>{voted ? '✓ Votado' : 'Votar'}</button>}
       </div>
-      <div className="mu-vote">
-        <button className={'btn sm ' + (e.vote === 'a' ? 'dark' : 'soft')} onClick={() => onVote(e.id, 'a')}>Mejor el de {c.creator}{total ? ` · ${pct(e.va)}%` : ''}</button>
-        <button className={'btn sm ' + (e.vote === 'b' ? 'dark' : 'soft')} onClick={() => onVote(e.id, 'b')}>Mejor el de {mineLabel}{total ? ` · ${pct(e.vb)}%` : ''}</button>
-      </div>
-      <div className="tiny muted" style={{ textAlign: 'center', marginTop: 8 }}>{total ? `${total} ${total === 1 ? 'voto' : 'votos'}` : first ? 'Sé el primero en votar' : 'Todavía sin votos'}</div>
+      {total > 0 && <div className="bar" style={{ gridTemplateColumns: '1fr', marginTop: 8 }}><div className="meter"><i style={{ width: `${(t.votes / total) * 100}%` }} /></div></div>}
+      {open && <div style={{ marginTop: 10 }}><Lineup code={t.code} sport={c.sport} label={t.mine ? 'Tu equipo' : t.name} /></div>}
     </div>
   )
 }
@@ -103,14 +104,14 @@ export function ChallengeView({ id, onPlay, onBack, onHome }) {
   useEffect(() => { load(); track('challenge_open', { id }) }, [id, user?.id])
   const link = `${location.origin}/d/${id}`
 
-  async function vote(entry, pick) {
-    try { setC(await api('challenges', { method: 'POST', body: { action: 'vote', id, entry, pick, vkey } })); track('challenge_vote', { id }) } catch (e) { toast(e.message) }
+  async function vote(pick) {
+    try { setC(await api('challenges', { method: 'POST', body: { action: 'vote', id, pick, vkey } })); track('challenge_vote', { id }); toast('¡Voto registrado!') } catch (e) { toast(e.message) }
   }
   async function watch() {
     try { setC(await api('challenges', { method: 'POST', body: { action: 'watch', id, vkey } })) } catch (e) { toast(e.message) }
   }
   async function invite() {
-    const msg = c.isCreator ? `Te desafío en Equipazo: ${c.title}. Armá el tuyo sin ver el mío y comparamos 👉` : `Votá quién armó el mejor equipo en Equipazo: ${c.title} 👉`
+    const msg = c.isCreator ? `Te desafío en Equipazo: ${c.title}. Armá el tuyo sin ver el mío y comparamos. Si sos del grupo, juegan todos 👉` : `Sumate al desafío de Equipazo: ${c.title}. Armá el tuyo sin ver los demás y después votamos 👉`
     if (navigator.share) { try { await navigator.share({ title: 'Desafío Equipazo', text: msg, url: link }); return } catch (e) { if (e?.name === 'AbortError') return } }
     window.open(`https://wa.me/?text=${encodeURIComponent(`${msg} ${link}`)}`, '_blank')
   }
@@ -118,7 +119,8 @@ export function ChallengeView({ id, onPlay, onBack, onHome }) {
   if (err) return <><div className="top"><button className="icon" onClick={onBack} aria-label="Volver"><Icon name="back" stroke={2.4} /></button><h1>Desafío</h1></div><div className="pad empty"><b>{err}</b>Puede que el link esté mal copiado.</div></>
   if (!c) return <div className="pad empty" style={{ marginTop: 80 }}>Cargando el desafío…</div>
   const rules = decodeTeam(c.rules) || {}
-  const entries = [...c.entries].sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0))
+  const ranked = [...c.teams].sort((a, b) => b.votes - a.votes)
+  const group = c.teams.length > 2
 
   return (
     <>
@@ -127,19 +129,23 @@ export function ChallengeView({ id, onPlay, onBack, onHome }) {
         <div className="hero">
           <span className="pill">{c.isCreator ? 'Tu desafío' : `${c.creator} te desafió`}</span>
           <h2>{c.title}</h2>
-          <p>{[c.sport === 'basket' ? 'Básquet' : 'Fútbol', modeName(rules.m), rules.sc].filter(Boolean).join(' · ')} · {c.entries.length} {c.entries.length === 1 ? 'respuesta' : 'respuestas'}</p>
+          <p>{[c.sport === 'basket' ? 'Básquet' : 'Fútbol', modeName(rules.m), rules.sc].filter(Boolean).join(' · ')} · {c.teams.length} {c.teams.length === 1 ? 'equipo' : 'equipos'}</p>
           {!c.isCreator && !c.mine && <button className="btn" onClick={() => onPlay(rules, c)}>Aceptar el desafío</button>}
-          {(c.isCreator || c.mine) && <button className="btn" onClick={invite}>{c.isCreator ? 'Desafiar a más amigos' : 'Pedirle a otros que voten'}</button>}
+          {(c.isCreator || c.mine) && <button className="btn" onClick={invite}>{c.isCreator ? 'Sumar más amigos o un grupo' : 'Invitar a más gente'}</button>}
         </div>
 
         {!c.revealed && <div className="card">
           <b style={{ fontFamily: 'var(--head)', fontSize: 17 }}>¿Cómo funciona?</b>
-          <p className="small" style={{ margin: '6px 0 0' }}>Armás tu equipo con las mismas reglas, sin ver el de {c.creator}. Cuando lo mandás, se muestran los dos lado a lado y todos pueden votar cuál es mejor.</p>
+          <p className="small" style={{ margin: '6px 0 0' }}>Armás tu equipo con las mismas reglas, sin ver el de {c.creator} ni el de los demás. Cuando lo mandás se ven todos y cada uno vota el mejor (no vale votarse). Puede ser mano a mano o todo un grupo de WhatsApp.</p>
           <button className="btn ghost sm" style={{ marginTop: 12 }} onClick={watch}>Solo quiero ver y votar</button>
         </div>}
 
-        {c.revealed && entries.length === 0 && <div className="invite"><b>Todavía nadie aceptó</b>Mandale el link a tus amigos para que armen el suyo.</div>}
-        {c.revealed && entries.map((e, i) => <Matchup key={e.id} c={c} e={e} onVote={vote} first={i === 0} />)}
+        {c.revealed && c.answers === 0 && <div className="invite"><b>Todavía nadie aceptó</b>Mandá el link a un amigo o a un grupo de WhatsApp: juegan todos contra todos.</div>}
+        {c.revealed && c.answers > 0 && <>
+          <h3 className="h3" style={{ margin: '6px 0 0' }}>{group ? 'Ranking del grupo' : 'Mano a mano'}</h3>
+          <p className="tiny muted" style={{ margin: 0, fontWeight: 700 }}>{c.myVote ? 'Podés cambiar tu voto cuando quieras.' : 'Votá el equipo que te parece mejor.'} {c.totalVotes} {c.totalVotes === 1 ? 'voto' : 'votos'} en total.</p>
+          {ranked.map((t, i) => <TeamCard key={t.key} c={c} t={t} rank={i + 1} total={c.totalVotes} onVote={vote} canVote />)}
+        </>}
 
         <button className="btn soft" onClick={onHome}>Armar mi propio desafío</button>
       </div>
@@ -223,5 +229,14 @@ export function Panel({ onBack }) {
         </>}
       </div>
     </>
+  )
+}
+
+export function FavPicker() {
+  const fav = useFav()
+  return (
+    <div className="grid2">
+      {[['futbol', '⚽ Fútbol'], ['basket', '🏀 Básquet']].map(([v, l]) => <button key={v} className={'btn sm ' + (fav === v ? 'dark' : 'soft')} onClick={() => { setFav(v); toast(`Listo: te mostramos más ${v === 'basket' ? 'básquet' : 'fútbol'}`) }}>{l}</button>)}
+    </div>
   )
 }

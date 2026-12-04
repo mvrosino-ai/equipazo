@@ -33,7 +33,8 @@ export async function signInGoogle(back) {
   try { sessionStorage.setItem('equipazo:after-login', back || location.hash || '') } catch {}
   track('login', { step: 'start' })
   await flush()
-  await c.signIn.social({ provider: 'google', callbackURL: location.origin + '/' })
+  const r = await c.signIn.social({ provider: 'google', callbackURL: location.origin + '/' })
+  if (r?.error) throw new Error(r.error.code === 'INVALID_CALLBACKURL' ? 'Este dominio no está habilitado para entrar con Google' : r.error.message || 'No se pudo abrir el login')
 }
 
 export async function signOut() {

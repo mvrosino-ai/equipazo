@@ -52,3 +52,17 @@ export function requireLogin(reason, back) {
   return null
 }
 export const loginAvailable = hasAuth
+
+// Deporte favorito: ordena el inicio, la comunidad y los clubes
+const favSubs = new Set()
+let fav = (() => { try { return localStorage.getItem('equipazo:fav') || '' } catch { return '' } })()
+export const getFav = () => fav
+export function setFav(v) {
+  fav = v; try { localStorage.setItem('equipazo:fav', v) } catch {}
+  track('fav_sport', { s: v }); favSubs.forEach(f => f(v))
+}
+export function useFav() {
+  const [v, set] = useState(fav)
+  useEffect(() => { favSubs.add(set); return () => favSubs.delete(set) }, [])
+  return v
+}

@@ -1,30 +1,32 @@
-// Desafío 1 vs 1: el que desafía arma su equipo; cada amigo arma el suyo sin verlo y después se comparan y se vota.
+// Desafío 1 vs 1 o grupal: el que desafía arma su equipo; cada amigo arma el suyo sin verlo y después se comparan y se vota.
 import { handler, getUser, sql, send, clip, okSport, firstName, shortId } from './_lib.js'
 
+// Un mismo link sirve para 1 vs 1 o para un grupo: todos arman a ciegas y después cada uno vota UN equipo (no el propio).
+// Los votos se guardan en challenge_votes con entry_id = -1 y pick = 'c' (el que desafió) o el id de la respuesta.
 async function load(id, vkey, user) {
   const c = (await sql.query(
     `select id, creator_id, creator_name, sport, title, rules, code, extract(epoch from created_at)*1000 as created
      from challenges where id = $1`, [id]))[0]
   if (!c) return null
   const entries = await sql.query(
-    `select e.id, e.name, e.code, e.vkey, e.user_id,
-            count(v.*) filter (where v.pick = 'a')::int as va, count(v.*) filter (where v.pick = 'b')::int as vb
-     from challenge_entries e left join challenge_votes v on v.entry_id = e.id
-     where e.challenge_id = $1 group by e.id order by e.created_at asc limit 200`, [id])
+    `select id, name, code, vkey, user_id from challenge_entries where challenge_id = $1 order by created_at asc limit 200`, [id])
+  const votes = await sql.query(
+    `select pick, count(*)::int as n from challenge_votes where challenge_id = $1 and entry_id = -1 group by pick`, [id])
+  const nv = k => votes.find(v => v.pick === k)?.n || 0
   const isCreator = !!user && user.id === c.creator_id
   const mine = entries.find(e => (vkey && e.vkey === vkey) || (user && e.user_id === user.id))
   const voter = user ? user.id : vkey ? `v:${vkey}` : ''
-  const myVotes = voter ? await sql.query('select entry_id, pick from challenge_votes where challenge_id = $1 and voter = $2', [id, voter]) : []
+  const myVote = voter ? (await sql.query('select pick from challenge_votes where challenge_id = $1 and entry_id = -1 and voter = $2', [id, voter]))[0]?.pick || null : null
   const revealed = isCreator || !!mine || !!vkey && (await sql.query('select 1 from events where vkey = $1 and name = $2 and props->>\'id\' = $3 limit 1', [vkey, 'challenge_watch', id])).length > 0
+  const teams = [
+    { key: 'c', name: firstName(c.creator_name), creator: true, mine: isCreator, code: revealed ? c.code : null, votes: nv('c') },
+    ...entries.map(e => ({ key: String(e.id), name: firstName(e.name), mine: mine?.id === e.id, code: revealed ? e.code : null, votes: nv(String(e.id)) })),
+  ]
   return {
     id: c.id, sport: c.sport, title: c.title, rules: c.rules, creator: firstName(c.creator_name), created: Number(c.created),
-    isCreator, revealed, mine: mine ? mine.id : null,
-    code: revealed ? c.code : null,
-    entries: entries.map(e => ({
-      id: e.id, name: firstName(e.name), mine: mine?.id === e.id,
-      code: revealed ? e.code : null, va: e.va, vb: e.vb,
-      vote: myVotes.find(v => Number(v.entry_id) === Number(e.id))?.pick || null,
-    })),
+    isCreator, revealed, mine: mine ? String(mine.id) : null, myVote,
+    answers: entries.length, totalVotes: teams.reduce((a, t) => a + t.votes, 0),
+    teams,
   }
 }
 
@@ -74,12 +76,17 @@ export default handler(async (req, res, body) => {
 
   if (body.action === 'vote') {
     const voter = user ? user.id : vkey ? `v:${vkey}` : ''
-    const pick = body.pick === 'a' ? 'a' : body.pick === 'b' ? 'b' : null
+    const pick = clip(body.pick, 20)
     if (!voter || !pick) return send(res, 400, { error: 'Voto inválido' })
+    const c = await load(id, vkey, user)
+    if (!c) return send(res, 404, { error: 'Ese desafío no existe' })
+    const t = c.teams.find(x => x.key === pick)
+    if (!t) return send(res, 400, { error: 'Ese equipo no existe' })
+    if (t.mine) return send(res, 400, { error: 'No vale votarte a vos 😉' })
     await sql.query(
-      `insert into challenge_votes (challenge_id, entry_id, voter, pick) values ($1,$2,$3,$4)
+      `insert into challenge_votes (challenge_id, entry_id, voter, pick) values ($1,-1,$2,$3)
        on conflict (challenge_id, entry_id, voter) do update set pick = excluded.pick`,
-      [id, Number(body.entry), voter, pick])
+      [id, voter, pick])
     return send(res, 200, await load(id, vkey, user))
   }
   send(res, 400, { error: 'Acción no válida' })

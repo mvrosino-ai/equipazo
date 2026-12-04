@@ -3,8 +3,8 @@ import { SPORTS, MODES, weekly, BUDGET, FORMATIONS } from './lib/rules.js'
 import { loadPlayers, stopListening, loadClubs, loadMeta, countries, ERAS, eraLabel, norm } from './lib/data.js'
 import { store, decodeTeam, encodeTeam } from './lib/store.js'
 import { api, vkey, track, hasAuth } from './lib/api.js'
-import { initSession, useSession, deleteCloud, requireLogin } from './lib/session.js'
-import { LoginGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel } from './components/Social.jsx'
+import { initSession, useSession, deleteCloud, requireLogin, useFav, getFav } from './lib/session.js'
+import { LoginGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel, FavPicker } from './components/Social.jsx'
 import Builder, { newTeam } from './components/Builder.jsx'
 import { teamSubtitle } from './components/ShareSheet.jsx'
 import { Logo, Toaster, Sheet, toast, Icon, Seg } from './components/ui.jsx'
@@ -86,7 +86,7 @@ export default function App() {
     {tab === 'teams' && <Teams onOpen={t => setTeam(t)} onNew={() => setSetup({})} />}
     {tab === 'clubs' && <Clubs onStart={start} />}
     {tab === 'community' && <Community onOpen={o => setTeam({ ...newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n }), _resolve: true, _raw: o })} />}
-    {tab === 'info' && <Info theme={theme} setTheme={setTheme} />}
+    {tab === 'info' && <Info theme={theme} setTheme={setTheme} onPanel={() => setPanel(true)} />}
     {setup && <Setup init={setup} onClose={() => setSetup(null)} onStart={start} />}
     {acct && <AccountSheet onClose={() => setAcct(false)} onPanel={() => setPanel(true)} />}
     <nav className="nav"><div>
@@ -111,6 +111,9 @@ const STEP_C = [['var(--red-soft)', 'var(--red-dark)'], ['var(--green-soft)', 'v
 
 function Home({ onSetup, onStart, onAccount }) {
   const w = weekly()
+  const fav = useFav()
+  const order = fav === 'basket' ? [w.basket, w.futbol] : [w.futbol, w.basket]
+  const sports = SPORTS.filter(s => s.live).sort((a, b) => (b.id === fav) - (a.id === fav))
   const [meta, setMeta] = useState(null)
   useEffect(() => { loadMeta().then(setMeta) }, [])
   const total = meta ? meta.counts.futbol + meta.counts.basket : null
@@ -119,8 +122,12 @@ function Home({ onSetup, onStart, onAccount }) {
     <>
       <div className="top"><h1><Logo />Equipazo</h1><AccountButton onAccount={onAccount} /></div>
       <div className="pad stack" style={{ paddingTop: 6 }}>
+        {!fav && <div className="card favask">
+          <b>¿Qué te gusta más?</b><span>Te mostramos primero los desafíos y equipos de tu deporte. Lo cambiás cuando quieras.</span>
+          <FavPicker />
+        </div>}
         <div className="weekly">
-          {[w.futbol, w.basket].map(c => (
+          {order.map(c => (
             <div key={c.s} className={'hero wk ' + c.s}>
               <span className="pill">{c.s === 'basket' ? '🏀 Básquet' : '⚽ Fútbol'} · Semana #{w.week}</span>
               <h2>{c.t}</h2>
@@ -133,7 +140,7 @@ function Home({ onSetup, onStart, onAccount }) {
         <div style={{ marginTop: 22 }}>
           <h3 className="h3">¿Qué armamos hoy?</h3>
           <div className="grid2">
-            {SPORTS.filter(s => s.live).map(s => (
+            {sports.map(s => (
               <button key={s.id} className="sport" onClick={() => onSetup({ sport: s.id })}>
                 <div className={'art ' + s.id} />
                 <div className="body"><b>{s.name}</b><span>{meta ? `${n(meta.counts[s.id])} jugadores` : 'Cargando…'}</span></div>
@@ -159,7 +166,7 @@ function Home({ onSetup, onStart, onAccount }) {
 }
 
 function Setup({ init, onClose, onStart }) {
-  const [sport, setSport] = useState(init.sport || 'futbol')
+  const [sport, setSport] = useState(init.sport || getFav() || 'futbol')
   const [g, setG] = useState('M')
   const [mode, setMode] = useState(init.mode || 'seleccion')
   const [scope, setScope] = useState('')
@@ -260,7 +267,7 @@ function Teams({ onOpen, onNew }) {
 }
 
 function Clubs({ onStart }) {
-  const [sport, setSport] = useState('futbol')
+  const [sport, setSport] = useState(getFav() || 'futbol')
   const [all, setAll] = useState(null)
   const [q, setQ] = useState('')
   const [open, setOpen] = useState('')
@@ -309,7 +316,7 @@ function Clubs({ onStart }) {
 }
 
 function Community({ onOpen }) {
-  const [sport, setSport] = useState('futbol')
+  const [sport, setSport] = useState(getFav() || 'futbol')
   const [sort, setSort] = useState('week')
   const [list, setList] = useState(null)
   const [err, setErr] = useState(false)
@@ -351,7 +358,8 @@ function Community({ onOpen }) {
   )
 }
 
-function Info({ theme, setTheme }) {
+function Info({ theme, setTheme, onPanel }) {
+  const { user, admin } = useSession()
   const [meta, setMeta] = useState(null)
   useEffect(() => { loadMeta().then(setMeta) }, [])
   const n = v => (v ? v.toLocaleString('es-AR') : '…')
@@ -364,6 +372,8 @@ function Info({ theme, setTheme }) {
           <Logo big />
           <div><h2 style={{ margin: 0, fontSize: 26 }}>Equipazo</h2><div className="small" style={{ opacity: .92 }}>Armá el equipo de tus sueños. Hecho en Argentina.</div></div>
         </div>
+        {admin && <button className="btn dark" onClick={onPanel}>📊 Panel de métricas</button>}
+        <div className="card"><div className="lc-title">Tu deporte favorito</div><FavPicker /></div>
         <div className="stats">
           <div><b>{n(meta?.counts?.futbol)}</b><span>futbolistas</span></div>
           <div><b>{n(meta?.counts?.basket)}</b><span>basquetbolistas</span></div>

@@ -438,7 +438,7 @@ function Info({ theme, setTheme, onPanel }) {
           <span className="grow"><b>Modo oscuro</b></span>
           <span className={'switch' + (dark ? ' on' : '')}><i /></span>
         </button>
-        <p className="tiny muted" style={{ textAlign: 'center' }}>Proyecto de fans, sin relación con ligas ni clubes.</p>
+        <p className="tiny muted" style={{ textAlign: 'center' }}>Proyecto de fans, sin relación con ligas ni clubes.<br /><a href="/privacidad.html">Política de privacidad</a> · <a href="/terminos.html">Términos</a></p>
       </div>
     </>
   )

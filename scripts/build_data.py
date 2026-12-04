@@ -151,6 +151,19 @@ def lla_club(name, city):
     if m and len(cities) > 1 and m.get('city'):
         return f"{name} ({m['city']})"
     return name
+def is_minor(dob):
+  # dd/mm/aa o dd/mm/aaaa; sin fecha -> no se puede asegurar que sea mayor
+  import datetime
+  m = re.match(r'^\s*(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\s*$', dob or '')
+  if not m: return False if (dob or '').strip() == '' and REQUIRE_DOB is False else True
+  d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+  if y < 100: y = 2000 + y if 2000 + y <= datetime.date.today().year else 1900 + y
+  t = datetime.date.today()
+  age = t.year - y - ((t.month, t.day) < (mo, d))
+  return age < 18
+
+REQUIRE_DOB = False  # en LNB/LLA hay DTs y algunos sin fecha: se aceptan; en Liga Federal se exige
+
 def load_roster(fname, srctag, league):
   club = ''
   added = set()
@@ -167,6 +180,8 @@ def load_roster(fname, srctag, league):
           bb.add(base(f[1], 'Argentina', 'DT', '', club, [], '2020', 6, [], 'M', src=srctag, league=league), merge=False)
           continue
       name, marks, dob, place, h, pos = (f + [''] * 6)[:6]
+      if is_minor(dob):  # nunca menores de edad
+          continue
       mc = re.search(r'\(([^)]+)\)\s*$', place)
       nat = LLA_NAT.get(mc.group(1), mc.group(1)) if mc else 'Argentina'
       pos = LLA_POS.get(pos.strip().lower(), pos.strip())
@@ -459,9 +474,19 @@ def compact(items):
     return {'v': 2, 's': strings, 'r': rows}
 
 
+import datetime
+MAX_BORN = datetime.date.today().year - 18  # nacidos después: posibles menores
+def adult(p):
+    b = str(p.get('x', {}).get('born', ''))
+    m = re.match(r'(\d{4})', b)
+    if not m: return True
+    return int(m.group(1)) < MAX_BORN  # el año límite se excluye entero por las dudas
+
 PARTS = {}
 for sp, book in books.items():
-    items = book.items
+    before = len(book.items)
+    items = [p for p in book.items if adult(p)]
+    print(sp, 'menores excluidos:', before - len(items))
     TOP = {'manual', 'seleccion', 'lpf2026', 'lnb2026', 'lla2026', 'lnbhist'}
     def fame(p):
         s = set(p.get('x', {}).get('src', '').split(','))

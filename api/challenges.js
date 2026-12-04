@@ -33,6 +33,23 @@ async function load(id, vkey, user) {
 export default handler(async (req, res, body) => {
   const user = await getUser(req)
 
+  if (req.method === 'GET' && req.query.mine) { // mis desafíos: los que creé y los que acepté
+    const vk = clip(req.query.vkey, 40)
+    const ids = [user?.id, vk ? `v:${vk}` : null].filter(Boolean)
+    if (!ids.length) return send(res, 200, { challenges: [] })
+    const rows = await sql.query(
+      `select c.id, c.title, c.sport, c.creator_name, extract(epoch from c.created_at)*1000 as created,
+         (c.creator_id = any($1)) as mine,
+         (select count(*)::int from challenge_entries e where e.challenge_id = c.id and not e.hidden) as answers,
+         (select count(*)::int from challenge_votes v where v.challenge_id = c.id and v.entry_id = -1) as votes,
+         (select max(e.created_at) from challenge_entries e where e.challenge_id = c.id) as last_answer
+       from challenges c
+       where c.creator_id = any($1)
+          or c.id in (select challenge_id from challenge_entries where user_id = $2 or vkey = $3)
+       order by coalesce((select max(e.created_at) from challenge_entries e where e.challenge_id = c.id), c.created_at) desc
+       limit 40`, [ids, user?.id || '', vk || ''])
+    return send(res, 200, { challenges: rows.map(r => ({ ...r, created: Number(r.created), creator: firstName(r.creator_name), creator_name: undefined })) })
+  }
   if (req.method === 'GET') {
     const c = await load(clip(req.query.id, 20), clip(req.query.vkey, 40), user)
     return c ? send(res, 200, c) : send(res, 404, { error: 'Ese desafío no existe' })

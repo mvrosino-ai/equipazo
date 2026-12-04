@@ -282,3 +282,20 @@ a { color: var(--red) }
 .ltrow.me b, .ltteam.me b { color: var(--red) } .pts { font-family: var(--head); font-size: 18px; min-width: 32px; text-align: right }
 .ltteam { padding: 7px 0; border-bottom: 1px solid var(--line) } .ltteam:last-child { border-bottom: 0 }
 input[type=checkbox] { padding: 0; accent-color: var(--red) }
+.filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; align-items: stretch }
+.filters::-webkit-scrollbar { display: none }
+.fsel { position: relative; flex-shrink: 0; display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 6px 30px 6px 12px; min-width: 104px; max-width: 190px }
+.fsel span { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted) }
+.fsel select { border: 0; padding: 0; background: transparent; font-weight: 800; font-size: 14px; appearance: none; -webkit-appearance: none; width: 100%; text-overflow: ellipsis }
+.fsel::after { content: '▾'; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted) }
+.fsel.on { border-color: var(--ink); background: var(--ink) } .fsel.on span, .fsel.on select, .fsel.on::after { color: var(--bg) }
+.fclear { flex-shrink: 0; font-weight: 800; font-size: 13px; color: var(--red); padding: 0 6px }
+.hgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.hint { background: var(--bg); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0 }
+.hint span { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted) }
+.hint b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.hint.locked b { opacity: .5 }
+.chal { gap: 12px; width: 100% } .chal b { font-family: var(--head); font-size: 16px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.chal-ic { font-size: 26px; flex-shrink: 0 }
+.badge { background: var(--red); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 9px; flex-shrink: 0 }
+.likes-ro { display: inline-flex; gap: 6px; align-items: center; font-weight: 800; padding: 8px 12px; color: var(--muted) }

@@ -100,7 +100,11 @@ export default function ShareSheet({ team, score, onClose }) {
           <input placeholder="Tu nombre (lo ve tu amigo)" maxLength={24} value={gname} onChange={e => setGname(e.target.value)} autoFocus />
           <button className="btn gold" disabled={busy || !gname.trim()} onClick={challenge}>Listo</button>
         </div>}
-        {dlink && <button className="btn soft" style={{ width: '100%' }} onClick={() => copy(dlink, 'Link del desafío copiado')}><Icon name="link" size={18} />Copiar link del desafío</button>}
+        {dlink && <div className="grid2">
+          <button className="btn soft" onClick={() => copy(dlink, 'Link del desafío copiado')}><Icon name="link" size={18} />Copiar link</button>
+          <button className="btn soft" onClick={() => { onClose(); location.hash = '#c=' + dlink.split('/d/')[1] }}>Ver respuestas</button>
+        </div>}
+        {dlink && <p className="tiny muted" style={{ margin: 0, textAlign: 'center' }}>Cuando tus amigos respondan, lo ves en Mis equipos → Desafíos.</p>}
         <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={png}>{busy ? 'Un momento…' : 'Descargar / compartir imagen'}</button>
         <div className="grid2">
           <a className="btn soft" target="_blank" rel="noreferrer" onClick={() => track('share_x', { sport: team.sport })} href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}><Icon name="x" size={18} />Publicar en X</a>

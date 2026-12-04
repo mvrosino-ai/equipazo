@@ -25,6 +25,7 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
   const [role, setRole] = useState('')
   const [era, setEra] = useState(initial.mode === 'epoca' ? initial.scope : '')
   const [country, setCountry] = useState('')
+  const [club, setClub] = useState('')
   const [active, setActive] = useState(null) // {k:'xi'|'bench'|'dt', i}
   const [sheet, setSheet] = useState(null)
   const [cmp, setCmp] = useState(null)
@@ -72,15 +73,22 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
       if (wantRole && !fits(p, wantRole)) return false
       if (era && p.e !== era) return false
       if (country && p.c !== country) return false
+      if (club && p.a !== club && !(p.pr || []).includes(club)) return false
       if (budget && !ids.has(p.id) && (p.$ || 5) > maxPrice) return false // solo lo que te alcanza
       return true
     })
     const chem = !k && active ? 1 : 0
     const score = p => (chem ? chemWith(p, t) * 2 : 0) + (wide && homeIds.has(p.id) ? 500 : 0) + (wantRole === 'DT' && p.p === 'DT' ? 1000 : 0) + (wantRole && p.p === wantRole ? 50 : 0) + (p.$ || 0) + (p.x?.src?.includes('manual') ? 8 : 0) + (p.p ? 3 : 0)
     return r.sort((a, b) => score(b) - score(a)).slice(0, 80)
-  }, [pool, dq, wantRole, era, country, wide, homeIds, maxPrice, active, t.xi])
+  }, [pool, dq, wantRole, era, country, club, wide, homeIds, maxPrice, active, t.xi])
 
-  const ctry = useMemo(() => countries(pool).slice(0, 40), [pool])
+  const ctry = useMemo(() => countries(pool).sort((a, b) => a[0].localeCompare(b[0], 'es')), [pool])
+  const clubOpts = useMemo(() => { // clubes del grupo filtrado (país/época), alfabéticos
+    const m = new Map()
+    for (const p of pool) { if (country && p.c !== country) continue; if (era && p.e !== era) continue; for (const c of [p.a, ...(p.pr || [])]) if (c && c !== 'R') m.set(c, (m.get(c) || 0) + 1) }
+    return [...m.entries()].filter(([, n]) => n >= 2).sort((a, b) => a[0].localeCompare(b[0], 'es')).slice(0, 400)
+  }, [pool, country, era])
+  useEffect(() => { if (club && !clubOpts.some(([c]) => c === club)) setClub('') }, [clubOpts])
 
   function place(p, target = active) {
     if (ids.has(p.id)) return toast('Ya está en tu equipo')
@@ -200,10 +208,13 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
         <input className="grow" placeholder={active ? `Buscar ${active.k === 'dt' ? 'DT' : active.k === 'xi' ? (ROLE_NAME[slots[active.i].role] || slots[active.i].role).toLowerCase() : 'suplente'}…` : 'Buscar jugador o club…'} value={q} onChange={e => setQ(e.target.value)} />
         <button className="btn ghost sm" style={{ borderRadius: 14, padding: '11px 14px' }} onClick={() => setAdding(true)}>+ Cargar</button>
       </div>
-      {!active && <Chips items={[['', 'Todas'], ...ROLES[t.sport].map(r => [r, ROLE_NAME[r] || r])]} value={role} onChange={setRole} />}
-      {t.mode !== 'epoca' && <Chips items={[['', 'Toda la historia'], ...[...ERAS].reverse().map(e => [e, eraLabel(e)])]} value={era} onChange={setEra} />}
-      {(['libre', 'epoca', 'presupuesto', 'club'].includes(t.mode) || wide) && ctry.length > 1 &&
-        <Chips items={[['', 'Todos los países'], ...ctry.map(([c, n]) => [c, `${c} ${n}`])]} value={country} onChange={setCountry} />}
+      <div className="filters pad">
+        {!active && <label className={'fsel' + (role ? ' on' : '')}><span>Puesto</span><select value={role} onChange={e => setRole(e.target.value)}><option value="">Todos</option>{ROLES[t.sport].map(r => <option key={r} value={r}>{ROLE_NAME[r] || r}</option>)}</select></label>}
+        {t.mode !== 'epoca' && <label className={'fsel' + (era ? ' on' : '')}><span>Época</span><select value={era} onChange={e => setEra(e.target.value)}><option value="">Todas</option>{[...ERAS].reverse().map(e => <option key={e} value={e}>{eraLabel(e)}</option>)}</select></label>}
+        {(t.mode !== 'seleccion' || wide) && ctry.length > 1 && <label className={'fsel' + (country ? ' on' : '')}><span>País</span><select value={country} onChange={e => setCountry(e.target.value)}><option value="">Todos</option>{ctry.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}</select></label>}
+        {t.mode !== 'club' && clubOpts.length > 1 && <label className={'fsel' + (club ? ' on' : '')}><span>Club</span><select value={club} onChange={e => setClub(e.target.value)}><option value="">Todos</option>{clubOpts.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}</select></label>}
+        {(role || era || country || club) && <button className="fclear" onClick={() => { setRole(''); setEra(t.mode === 'epoca' ? era : ''); setCountry(''); setClub('') }}>Limpiar</button>}
+      </div>
 
       <div className="list" style={{ marginTop: 6 }}>
         {active && !dq && all && results.length > 0 && <div className="label" style={{ padding: '4px 2px' }}>✨ Sugeridos para este lugar (los primeros combinan con tu equipo)</div>}

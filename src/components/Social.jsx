@@ -1,7 +1,7 @@
 // Login, cuenta, desafío 1 vs 1 y panel de métricas.
 import { useEffect, useState } from 'react'
 import { Sheet, Icon, toast, short } from './ui.jsx'
-import { api, vkey, signInGoogle, signOut, track, authDiag } from '../lib/api.js'
+import { api, vkey, signInGoogle, signOut, track } from '../lib/api.js'
 import { useSession, useFav, setFav } from '../lib/session.js'
 import { decodeTeam } from '../lib/store.js'
 import { FORMATIONS, ROLE_NAME, MODES } from '../lib/rules.js'
@@ -36,15 +36,6 @@ export function LoginGate() {
   )
 }
 
-function Diag() {
-  const [d, setD] = useState(null)
-  useEffect(() => { authDiag().then(setD) }, [])
-  if (!d) return null
-  const b = d.body || {}
-  const txt = d.status === 200 ? `cuenta ok · ${b.user?.email || 'sin email'} · admin: ${b.admin ? 'sí' : 'no'} · lista: ${b.adminSet ? 'sí' : 'no'}` : `error ${d.status || ''} · token: ${d.hasToken ? d.parts + ' partes' : 'no'} · ${b.why || b.error || d.error || ''}`
-  return <p className="tiny muted" style={{ textAlign: 'center', margin: '0 0 10px' }}>Diagnóstico: {txt}</p>
-}
-
 export function Avatar({ user, size = 36 }) {
   const ini = (user?.name || '?').trim().charAt(0).toUpperCase()
   return user?.image
@@ -65,7 +56,6 @@ export function AccountSheet({ onClose, onPanel }) {
       <FavPicker />
       <div className="card small" style={{ margin: '14px 0' }}>Tus equipos se guardan en tu cuenta y los ves desde cualquier celular o compu.</div>
       {admin && <button className="btn dark" style={{ width: '100%', marginBottom: 10 }} onClick={() => { onClose(); onPanel() }}>Panel de métricas</button>}
-      {!admin && <Diag />}
       <button className="btn ghost" style={{ width: '100%' }} onClick={async () => { await signOut(); location.reload() }}>Cerrar sesión</button>
     </Sheet>
   )
@@ -332,4 +322,27 @@ export function SurveyGate() {
 export async function report(kind, id) {
   if (!confirm('¿Reportar este contenido como ofensivo o inapropiado?')) return
   try { await api('community', { method: 'POST', body: { action: 'report', kind, id, vkey } }); toast('Gracias, lo vamos a revisar') } catch (e) { toast(e.message) }
+}
+
+// Mis desafíos: los que mandé y los que acepté, con respuestas nuevas
+export function MyChallenges({ onOpen }) {
+  const { user } = useSession()
+  const [list, setList] = useState(null)
+  useEffect(() => { api('challenges', { query: { mine: 1, vkey } }).then(r => setList(r.challenges)).catch(() => setList([])) }, [user?.id])
+  const seen = id => { try { return Number(localStorage.getItem('equipazo:seen:' + id) || 0) } catch { return 0 } }
+  if (list === null) return <div className="empty">Cargando…</div>
+  if (!list.length) return <div className="invite"><b>Todavía no hay desafíos</b>Armá un equipo, tocá “Compartir” y después “Desafiar”. Acá vas a ver quién aceptó y los equipos de cada uno.</div>
+  return list.map(c => {
+    const fresh = c.mine && c.answers > seen(c.id)
+    return (
+      <button key={c.id} className="card row chal" onClick={() => { try { localStorage.setItem('equipazo:seen:' + c.id, String(c.answers)) } catch {} onOpen(c.id) }}>
+        <span className="chal-ic">{c.sport === 'basket' ? '🏀' : '⚽'}</span>
+        <div className="grow" style={{ textAlign: 'left', minWidth: 0 }}>
+          <b>{c.title}</b>
+          <div className="small muted">{c.mine ? 'Tu desafío' : `Desafío de ${c.creator}`} · {c.answers} {c.answers === 1 ? 'respuesta' : 'respuestas'} · {c.votes} {c.votes === 1 ? 'voto' : 'votos'}</div>
+        </div>
+        {fresh ? <span className="badge">Nuevo</span> : <span style={{ fontSize: 22, color: 'var(--muted)' }}>›</span>}
+      </button>
+    )
+  })
 }

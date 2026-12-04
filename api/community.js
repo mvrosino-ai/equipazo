@@ -31,6 +31,7 @@ export default handler(async (req, res, body) => {
       const id = clip(body.id, 40)
       const liker = user ? user.id : body.vkey ? `v:${clip(body.vkey, 40)}` : ''
       if (!id || !liker) return send(res, 400, { error: 'Falta información' })
+      if (user && (await sql.query('select 1 from teams where id = $1 and user_id = $2', [id, user.id])).length) return send(res, 400, { error: 'No vale darle like a tu propio equipo 😉' })
       const ins = await sql.query('insert into likes (team_id, liker) values ($1, $2) on conflict do nothing returning team_id', [id, liker])
       if (ins.length) await sql.query('update teams set likes = likes + 1 where id = $1', [id])
       const r = await sql.query('select likes from teams where id = $1', [id])

@@ -23,6 +23,10 @@ export function dailyPlayer(all, day, sport) {
   const pool = dailyPool(all)
   return pool.length ? pool[hash(day * 7 + (sport === 'basket' ? 3 : 0)) % pool.length] : null
 }
+// candidatos para escribir: solo jugadores conocidos (así la lista no tiene miles de nombres)
+export function guessPool(all) {
+  return all.filter(p => p.g === 'M' && p.p && p.p !== 'DT' && ((p.$ || 0) >= 14 || ((p.$ || 0) >= 9 && p.t?.length)))
+}
 const H = p => parseFloat(String(p.h || '').replace(',', '.')) || 0
 export function compare(g, s) {
   const club = g.ck.some(c => c && s.ck.includes(c))
@@ -53,12 +57,25 @@ export default function Daily({ onBack }) {
   const rows = guesses.map(n => byName.get(n)).filter(Boolean).map(g => ({ g, r: compare(g, secret) }))
   const won = rows.some(x => x.r.win)
   const over = won || rows.length >= MAX
+  const gpool = useMemo(() => (all ? guessPool(all) : []), [all])
   const opts = useMemo(() => {
     const k = norm(q)
     if (!all || k.length < 2) return []
-    return all.filter(p => p.p !== 'DT' && p.g === 'M' && p.k.includes(k) && !guesses.includes(p.n))
+    return gpool.filter(p => p.k.includes(k) && !guesses.includes(p.n))
       .sort((a, b) => (b.$ || 0) - (a.$ || 0)).slice(0, 8)
-  }, [q, all, guesses])
+  }, [q, gpool, guesses])
+  // pistas: arrancás con 2 y se destapa una más por cada intento fallado
+  const clubs = secret ? [secret.a, ...(secret.pr || [])].filter(c => c && c !== 'R') : []
+  const hints = secret ? [
+    ['Puesto', ROLE_NAME[secret.p] || secret.p],
+    ['Época', `Años ${String(secret.e).slice(2)}`],
+    ['País', secret.c],
+    ['Altura', secret.h ? `${secret.h} m` : '—'],
+    ['Jugó en', clubs[clubs.length - 1] || clubs[0] || '—'],
+    ['Ganó', secret.t?.[0] || '—'],
+    ['Iniciales', secret.n.split(/\s+/).map(w => w[0]).join('. ') + '.'],
+  ] : []
+  const shown = Math.min(hints.length, 2 + rows.filter(x => !x.r.win).length)
 
   function guess(p) {
     if (over) return
@@ -82,11 +99,20 @@ export default function Daily({ onBack }) {
       <div className="top"><button className="icon" onClick={onBack} aria-label="Volver"><Icon name="back" stroke={2.4} /></button><h1>Jugador del día</h1></div>
       <div className="pad stack">
         <Seg items={[['futbol', 'Fútbol'], ['basket', 'Básquet']]} value={sport} onChange={setSport} />
-        <p className="small muted" style={{ margin: 0, fontWeight: 600 }}>Adiviná el jugador en {MAX} intentos. 🟩 coincide · 🟨 cerca (la flecha te dice para dónde) · ⬛ no. Cambia todos los días a la medianoche.</p>
+        <p className="small muted" style={{ margin: 0, fontWeight: 600 }}>Adiviná el jugador en {MAX} intentos con las pistas. Cada nombre que probás te dice qué coincide: 🟩 igual · 🟨 cerca (la flecha indica para dónde) · ⬛ no.</p>
         {!all && <div className="empty">Cargando…</div>}
         {all && !secret && <div className="empty">Hoy no hay jugador. Volvé mañana.</div>}
         {all && secret && <>
-          <div className="dgrid head"><span>Jugador</span><span>País</span><span>Puesto</span><span>Época</span><span>Altura</span><span>Club</span></div>
+          <div className="card hints">
+            <div className="lc-title">Pistas {over ? '' : `· ${shown} de ${hints.length}`}</div>
+            <div className="hgrid">
+              {hints.map(([k, v], i) => (
+                <div key={k} className={'hint' + (i < shown || over ? '' : ' locked')}><span>{k}</span><b>{i < shown || over ? v : '🔒'}</b></div>
+              ))}
+            </div>
+            {!over && <p className="tiny muted" style={{ margin: '8px 0 0' }}>Cada intento fallado destapa una pista nueva.</p>}
+          </div>
+          {rows.length > 0 && <div className="dgrid head"><span>Jugador</span><span>País</span><span>Puesto</span><span>Época</span><span>Altura</span><span>Club</span></div>}
           {rows.map(({ g, r }) => (
             <div key={g.id} className="dgrid">
               <span className="dn">{g.n}</span>

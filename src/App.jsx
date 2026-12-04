@@ -4,7 +4,7 @@ import { loadPlayers, stopListening, loadClubs, loadMeta, countries, ERAS, eraLa
 import { store, decodeTeam, encodeTeam } from './lib/store.js'
 import { api, vkey, track, hasAuth } from './lib/api.js'
 import { initSession, useSession, deleteCloud, requireLogin, useFav, getFav } from './lib/session.js'
-import { LoginGate, SurveyGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel, FavPicker, report } from './components/Social.jsx'
+import { LoginGate, SurveyGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel, FavPicker, report, MyChallenges } from './components/Social.jsx'
 import Builder, { newTeam } from './components/Builder.jsx'
 import Daily from './components/Daily.jsx'
 import { LeaguesList, LeagueView } from './components/Leagues.jsx'
@@ -105,7 +105,7 @@ export default function App() {
 
   return shell(<>
     {tab === 'home' && <Home onSetup={setSetup} onStart={start} onAccount={() => setAcct(true)} onDaily={() => setView('daily')} onLeagues={() => setTab('community')} />}
-    {tab === 'teams' && <Teams onOpen={t => setTeam(t)} onNew={() => setSetup({})} />}
+    {tab === 'teams' && <Teams onOpen={t => setTeam(t)} onNew={() => setSetup({})} onChallenge={id => setChal(id)} />}
     {tab === 'clubs' && <Clubs onStart={start} />}
     {tab === 'community' && <Community onLeague={id => setView({ league: id })} onOpen={o => setTeam({ ...newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n }), _resolve: true, _raw: o })} />}
     {tab === 'info' && <Info theme={theme} setTheme={setTheme} onPanel={() => setPanel(true)} />}
@@ -254,8 +254,9 @@ function Setup({ init, onClose, onStart }) {
   )
 }
 
-function Teams({ onOpen, onNew }) {
+function Teams({ onOpen, onNew, onChallenge }) {
   const { user } = useSession()
+  const [part, setPart] = useState('teams')
   const [list, setList] = useState(store.teams())
   const [cloud, setCloud] = useState(store.cloud())
   useEffect(() => { // trae los equipos de la cuenta (de otros dispositivos)
@@ -268,6 +269,8 @@ function Teams({ onOpen, onNew }) {
   return (
     <>
       <div className="top"><h1>Mis equipos</h1><button className="btn sm" onClick={onNew}>+ Nuevo</button></div>
+      <div className="pad" style={{ marginBottom: 12 }}><Seg items={[['teams', 'Equipos'], ['chal', 'Desafíos']]} value={part} onChange={setPart} /></div>
+      {part === 'chal' ? <div className="pad stack"><MyChallenges onOpen={onChallenge} /></div> : <>
       <p className="pad small muted" style={{ margin: '0 0 14px', fontWeight: 600 }}>
         {user ? 'Se guardan en tu cuenta: los ves desde cualquier celular o compu.' : <>Se guardan en este teléfono. {hasAuth && <button className="linkbtn" onClick={() => requireLogin('Entrá para guardar tus equipos en tu cuenta y verlos desde cualquier lado.')}>Entrá con Google</button>} para no perderlos.</>}
       </p>
@@ -296,6 +299,7 @@ function Teams({ onOpen, onNew }) {
         ))}
         {list.length > 0 && list.every(t => t.sport === list[0].sport) && <div className="invite" style={{ marginTop: 14 }}><b>¿Y si armás uno de {list[0].sport === 'futbol' ? 'básquet' : 'fútbol'}?</b>Tocá “+ Nuevo” y probá el otro deporte.</div>}
       </div>
+      </>}
     </>
   )
 }
@@ -387,7 +391,8 @@ function Community({ onOpen, onLeague }) {
             </button>
             {t.mine ? <button className="icon flat" aria-label="Sacar de la comunidad" onClick={() => unpublish(t)}><Icon name="trash" size={16} /></button>
               : <button className="icon flat" aria-label="Reportar" title="Reportar" onClick={() => report('team', t.id)} style={{ fontSize: 15, opacity: .55 }}>🚩</button>}
-            <button className={'btn sm row ' + (t.liked ? 'dark' : 'soft')} style={{ gap: 6 }} onClick={() => like(t)} aria-label="Me gusta"><Icon name="heart" size={16} />{t.likes}</button>
+            {t.mine ? <span className="likes-ro"><Icon name="heart" size={16} />{t.likes}</span>
+              : <button className={'btn sm row ' + (t.liked ? 'dark' : 'soft')} style={{ gap: 6 }} onClick={() => like(t)} aria-label="Me gusta"><Icon name="heart" size={16} />{t.likes}</button>}
           </div>
         ))}
         </>}

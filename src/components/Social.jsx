@@ -31,7 +31,7 @@ export function LoginGate() {
       <h2>Entrá a Equipazo</h2>
       <p className="sub" style={{ marginBottom: 18 }}>{ask.reason || 'Guardá tus equipos en la nube, desafiá a tus amigos y publicá en la comunidad.'}</p>
       <GoogleButton back={ask.back} />
-      <p className="tiny muted" style={{ marginTop: 14, textAlign: 'center' }}>Solo usamos tu nombre para mostrarlo en tus desafíos y equipos publicados.</p>
+      <p className="tiny muted" style={{ marginTop: 14, textAlign: 'center' }}>Solo usamos tu nombre para mostrarlo en tus desafíos y equipos publicados. <a href="/privacidad.html" target="_blank" rel="noreferrer">Privacidad</a> · <a href="/terminos.html" target="_blank" rel="noreferrer">Términos</a></p>
     </Sheet>
   )
 }

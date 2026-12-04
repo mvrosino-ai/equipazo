@@ -38,23 +38,27 @@ export async function signInGoogle(back) {
 }
 
 export async function signOut() {
+  tokCache = null
   const c = await auth()
   await c.signOut()
 }
 
+let tokCache = null // { t, exp }
 async function token() {
   if (!hasAuth) return null
+  if (tokCache && tokCache.exp > Date.now()) return tokCache.t
+  const keep = t => { if (t) tokCache = { t, exp: Date.now() + 4 * 60e3 }; return t }
+  // 1) endpoint /token de Neon Auth (JWT firmado)
   try {
-    const c = await auth()
-    const t = await c.getJWTToken?.()
-    if (t) return t
-    const s = await c.getSession()
-    if (s?.data?.session?.token) return s.data.session.token
     const r = await fetch(AUTH_URL.replace(/\/$/, '') + '/token', { credentials: 'include' })
-    if (r.ok) return (await r.json())?.token || null
+    if (r.ok) { const t = (await r.json())?.token; if (t) return keep(t) }
   } catch {}
+  // 2) cliente oficial
+  try { const c = await auth(); const t = await c.getJWTToken?.(); if (t) return keep(t) } catch {}
+  try { const c = await auth(); const s = await c.getSession(); if (s?.data?.session?.token) return keep(s.data.session.token) } catch {}
   return null
 }
+export function clearToken() { tokCache = null }
 export async function authDiag() {
   const t = await token()
   let r = null

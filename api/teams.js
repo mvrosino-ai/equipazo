@@ -3,13 +3,13 @@ import { handler, getUser, isAdmin, sql, send, clip, okSport } from './_lib.js'
 
 export default handler(async (req, res, body) => {
   const user = await getUser(req)
-  if (!user) return send(res, 401, { error: 'Tenés que entrar con tu cuenta' })
+  if (!user) return send(res, 401, { error: 'Tenés que entrar con tu cuenta', why: req._why || '' })
 
   if (req.method === 'GET') {
     const rows = await sql.query(
       `select id, name, sport, mode, scope, code, week, published, likes, extract(epoch from updated_at)*1000 as updated
        from teams where user_id = $1 and not hidden order by updated_at desc limit 200`, [user.id])
-    return send(res, 200, { user: { name: user.name, email: user.email, image: user.image }, admin: isAdmin(user), teams: rows })
+    return send(res, 200, { user: { name: user.name, email: user.email, image: user.image }, admin: isAdmin(user), adminSet: !!process.env.ADMIN_EMAILS, teams: rows })
   }
 
   if (req.method === 'POST') {

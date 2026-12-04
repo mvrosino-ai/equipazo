@@ -45,6 +45,11 @@ export default handler(async (req, res) => {
     (async () => (await hasAuthTable()) ? one(`select count(*)::int as n from neon_auth."user"`) : { n: 0 })(),
   ])
 
+  const by = f => q(`select props->>'${f}' as k, count(distinct vkey)::int as n from events where name = 'visit' and ts > ${since} and coalesce(props->>'${f}','') <> '' group by 1 order by 2 desc limit 15`)
+  const AR = { B: 'Buenos Aires', C: 'CABA', K: 'Catamarca', H: 'Chaco', U: 'Chubut', X: 'Córdoba', W: 'Corrientes', E: 'Entre Ríos', P: 'Formosa', Y: 'Jujuy', L: 'La Pampa', F: 'La Rioja', M: 'Mendoza', N: 'Misiones', Q: 'Neuquén', R: 'Río Negro', A: 'Salta', J: 'San Juan', D: 'San Luis', Z: 'Santa Cruz', S: 'Santa Fe', G: 'Santiago del Estero', V: 'Tierra del Fuego', T: 'Tucumán' }
+  const [devices, oss, browsers, countries, regionsRaw, cities] = await Promise.all(['device', 'os', 'browser', 'country', 'region', 'city'].map(by))
+  const regions = (await q(`select props->>'region' as k, count(distinct vkey)::int as n from events where name = 'visit' and ts > ${since} and props->>'country' = 'AR' and coalesce(props->>'region','') <> '' group by 1 order by 2 desc limit 24`)).map(r => ({ k: AR[r.k] || r.k, n: r.n }))
+  const tech = { devices, oss, browsers, countries, regions, cities }
   const survey = await q(`select coalesce(sport,'—') as sport, coalesce(province,'—') as province, coalesce(age,'—') as age, coalesce(club,'') as club, email_ok, skipped from profiles`)
   const cnt = (rows, f) => Object.entries(rows.reduce((a, r) => { const k = f(r); if (k) a[k] = (a[k] || 0) + 1; return a }, {})).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n).slice(0, 15)
   const answered = survey.filter(r => !r.skipped)
@@ -55,5 +60,5 @@ export default handler(async (req, res) => {
     from reports r left join teams t on r.kind = 'team' and t.id = r.target
     left join challenge_entries e on r.kind = 'entry' and e.id::text = r.target
     group by r.kind, r.target, t.name, e.name, t.hidden, e.hidden order by last desc limit 30`)
-  send(res, 200, { profile, reports, days, daily, funnel, shares, sports, modes, refs, players, clubs, totals, retention, users: users.n || 0 })
+  send(res, 200, { tech, profile, reports, days, daily, funnel, shares, sports, modes, refs, players, clubs, totals, retention, users: users.n || 0 })
 })

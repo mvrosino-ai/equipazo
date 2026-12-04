@@ -254,9 +254,15 @@ export function Panel({ onBack }) {
             Cuentas: <b>{d.users}</b> · Equipos en la nube: <b>{d.totals.cloud_teams}</b> · Publicados: <b>{d.totals.published}</b><br />
             Desafíos: <b>{d.totals.challenges}</b> · Respuestas: <b>{d.totals.entries}</b> · Votos: <b>{d.totals.votes}</b>
           </div>
+          {d.tech && <div className="card"><div className="lc-title">Dispositivos y ubicación</div>
+            <Bars rows={d.tech.devices} /><div style={{ height: 10 }} /><Bars rows={d.tech.oss} /><div style={{ height: 10 }} /><Bars rows={d.tech.browsers} />
+            <div className="lc-title" style={{ marginTop: 14 }}>Provincias (Argentina)</div><Bars rows={d.tech.regions} />
+            <div className="lc-title" style={{ marginTop: 14 }}>Ciudades</div><Bars rows={d.tech.cities} />
+            <div className="lc-title" style={{ marginTop: 14 }}>Países</div><Bars rows={d.tech.countries} />
+            <p className="tiny muted" style={{ margin: '8px 0 0' }}>Ubicación aproximada según la conexión. Visitantes únicos.</p></div>}
           {d.profile && <div className="card"><div className="lc-title">Encuesta · {d.profile.answered} de {d.profile.total} respondieron · {d.profile.emailOk} aceptan mails</div>
             <Bars rows={d.profile.sport.map(r => ({ k: r.k === 'basket' ? 'Básquet' : r.k === 'futbol' ? 'Fútbol' : r.k, n: r.n }))} /><div style={{ height: 10 }} />
-            <Bars rows={d.profile.age} /><div style={{ height: 10 }} /><Bars rows={d.profile.province} /><div style={{ height: 10 }} /><Bars rows={d.profile.club} /></div>}
+            <Bars rows={d.profile.age} /><div style={{ height: 10 }} /><Bars rows={d.profile.club} /></div>}
           <Reports rows={d.reports || []} />
           <p className="tiny muted" style={{ textAlign: 'center' }}>Las visitas por fuente de tráfico detalladas también están en Vercel → Analytics.</p>
         </>}
@@ -300,7 +306,7 @@ export function SurveyGate() {
   return (
     <Sheet onClose={() => save(true)}>
       <h2>¡Bienvenido/a! 👋</h2>
-      <p className="sub" style={{ marginBottom: 14 }}>Contanos un poco de vos así te mostramos lo que más te gusta. Es opcional.</p>
+      <p className="sub" style={{ marginBottom: 14 }}>Dos preguntas rápidas para mostrarte lo que más te gusta. Podés saltearlas.</p>
       <label className="label">Tu edad</label>
       <div className="row" style={{ flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {d.ages.map(a => <button key={a} className={'chip' + (f.age === a ? ' on' : '')} onClick={() => setF({ ...f, age: a })}>{AGE_L[a]}</button>)}
@@ -310,13 +316,8 @@ export function SurveyGate() {
         <div className="grid2" style={{ marginBottom: 14 }}>
           {[['futbol', '⚽ Fútbol'], ['basket', '🏀 Básquet']].map(([v, l]) => <button key={v} className={'btn sm ' + (f.sport === v ? 'dark' : 'soft')} onClick={() => setF({ ...f, sport: v })}>{l}</button>)}
         </div>
-        <label className="label" htmlFor="sclub">Tu club</label>
+        <label className="label" htmlFor="sclub">Tu club (opcional)</label>
         <input id="sclub" placeholder="Ej: Boca, Independiente de Pico…" maxLength={60} value={f.club} onChange={e => setF({ ...f, club: e.target.value })} style={{ marginBottom: 14 }} />
-        <label className="label" htmlFor="sprov">Provincia</label>
-        <select id="sprov" value={f.province} onChange={e => setF({ ...f, province: e.target.value })} style={{ marginBottom: 14, width: '100%' }}>
-          <option value="">Elegí…</option>
-          {d.provinces.map(p => <option key={p} value={p}>{p}</option>)}
-        </select>
         <label className="row small" style={{ gap: 10, alignItems: 'flex-start', marginBottom: 16, fontWeight: 600 }}>
           <input type="checkbox" checked={f.email_ok} onChange={e => setF({ ...f, email_ok: e.target.checked })} style={{ width: 20, height: 20, flexShrink: 0 }} />
           <span>Quiero recibir por mail el desafío nuevo de cada semana (lo podés cancelar cuando quieras).</span>

@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
 import { Sheet, toast, short, Icon } from './ui.jsx'
 import { encodeTeam } from '../lib/store.js'
-import { api, track } from '../lib/api.js'
-import { requireLogin, cloudTeam } from '../lib/session.js'
+import { api, track, vkey } from '../lib/api.js'
+import { requireLogin, cloudTeam, getSession } from '../lib/session.js'
 import { FORMATIONS, MODES } from '../lib/rules.js'
 
 const STYLES = [['', 'Cancha'], ['figu-s', 'Figurita'], ['dark', 'Noche']]
@@ -51,12 +51,16 @@ export default function ShareSheet({ team, score, onClose }) {
     try { await api('community', { method: 'POST', body: { action: 'publish', team: cloudTeam(team) } }); track('publish', { sport: team.sport }); toast('¡Publicado en la comunidad!') }
     catch (e) { toast(e.message || 'No se pudo publicar') }
   }
+  const [askName, setAskName] = useState(false)
+  const [gname, setGname] = useState(() => { try { return localStorage.getItem('equipazo:name') || '' } catch { return '' } })
   async function challenge() {
     if (dlink) return sendChallenge(dlink)
-    if (!requireLogin('Para desafiar a un amigo entrá con tu cuenta. Así sabe quién lo desafía.', 'team:' + team.id)) return
+    const user = getSession().user
+    if (!user && !gname.trim()) return setAskName(true) // sin cuenta: alcanza con el nombre
+    if (!user) { try { localStorage.setItem('equipazo:name', gname.trim()) } catch {} }
     setBusy(true)
     try {
-      const r = await api('challenges', { method: 'POST', body: { action: 'create', sport: team.sport, title: ruleTitle(team), rules: encodeTeam(emptyOf(team)), code: encodeTeam(team) } })
+      const r = await api('challenges', { method: 'POST', body: { action: 'create', vkey, name: user ? '' : gname.trim(), sport: team.sport, title: ruleTitle(team), rules: encodeTeam(emptyOf(team)), code: encodeTeam(team) } })
       const link = `${location.origin}/d/${r.id}`
       setDlink(link); track('challenge_create', { sport: team.sport, mode: team.mode })
       await sendChallenge(link)
@@ -92,6 +96,10 @@ export default function ShareSheet({ team, score, onClose }) {
           <div><b>Desafiá a un amigo</b><span>Arma el suyo sin ver el tuyo y después comparan. Los demás votan.</span></div>
           <button className="btn gold" disabled={busy} onClick={challenge}><Icon name="bolt" size={18} />{dlink ? 'Mandar de nuevo' : 'Desafiar'}</button>
         </div>
+        {askName && !dlink && <div className="row" style={{ gap: 8 }}>
+          <input placeholder="Tu nombre (lo ve tu amigo)" maxLength={24} value={gname} onChange={e => setGname(e.target.value)} autoFocus />
+          <button className="btn gold" disabled={busy || !gname.trim()} onClick={challenge}>Listo</button>
+        </div>}
         {dlink && <button className="btn soft" style={{ width: '100%' }} onClick={() => copy(dlink, 'Link del desafío copiado')}><Icon name="link" size={18} />Copiar link del desafío</button>}
         <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={png}>{busy ? 'Un momento…' : 'Descargar / compartir imagen'}</button>
         <div className="grid2">

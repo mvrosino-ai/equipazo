@@ -13,7 +13,7 @@ async function load(id, vkey, user) {
   const votes = await sql.query(
     `select pick, count(*)::int as n from challenge_votes where challenge_id = $1 and entry_id = -1 group by pick`, [id])
   const nv = k => votes.find(v => v.pick === k)?.n || 0
-  const isCreator = !!user && user.id === c.creator_id
+  const isCreator = (!!user && user.id === c.creator_id) || (!!vkey && c.creator_id === `v:${vkey}`)
   const mine = entries.find(e => (vkey && e.vkey === vkey) || (user && e.user_id === user.id))
   const voter = user ? user.id : vkey ? `v:${vkey}` : ''
   const myVote = voter ? (await sql.query('select pick from challenge_votes where challenge_id = $1 and entry_id = -1 and voter = $2', [id, voter]))[0]?.pick || null : null
@@ -42,13 +42,14 @@ export default handler(async (req, res, body) => {
   const vkey = clip(body.vkey, 40)
 
   if (body.action === 'create') {
-    if (!user) return send(res, 401, { error: 'Tenés que entrar con tu cuenta para desafiar' })
+    const guestName = clip(body.name || '', 24).trim()
+    if (!user && (!vkey || !guestName)) return send(res, 400, { error: 'Poné tu nombre para desafiar' })
     const sport = okSport(body.sport)
     if (!sport || !body.code || !body.rules) return send(res, 400, { error: 'Falta el equipo' })
     const id = shortId(7)
     await sql.query(
       'insert into challenges (id, creator_id, creator_name, sport, title, rules, code) values ($1,$2,$3,$4,$5,$6,$7)',
-      [id, user.id, firstName(user.name), sport, clip(body.title || 'Mi equipazo', 80), clip(body.rules, 2000), clip(body.code, 8000)])
+      [id, user ? user.id : `v:${vkey}`, user ? firstName(user.name) : guestName, sport, clip(body.title || 'Mi equipazo', 80), clip(body.rules, 2000), clip(body.code, 8000)])
     return send(res, 200, { id })
   }
 
@@ -60,7 +61,7 @@ export default handler(async (req, res, body) => {
     if (!name) return send(res, 400, { error: 'Poné tu nombre' })
     const c = (await sql.query('select creator_id from challenges where id = $1', [id]))[0]
     if (!c) return send(res, 404, { error: 'Ese desafío no existe' })
-    if (user && user.id === c.creator_id) return send(res, 400, { error: 'No podés aceptar tu propio desafío' })
+    if ((user && user.id === c.creator_id) || c.creator_id === `v:${vkey}`) return send(res, 400, { error: 'No podés aceptar tu propio desafío' })
     await sql.query(
       `insert into challenge_entries (challenge_id, vkey, user_id, name, code) values ($1,$2,$3,$4,$5)
        on conflict (challenge_id, vkey) do update set code = excluded.code, name = excluded.name`,

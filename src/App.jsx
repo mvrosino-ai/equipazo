@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { SPORTS, MODES, weekly, BUDGET, FORMATIONS } from './lib/rules.js'
+import { SPORTS, MODES, weekly, BUDGET, FORMATIONS, activeEvents } from './lib/rules.js'
 import { loadPlayers, stopListening, loadClubs, loadMeta, countries, ERAS, eraLabel, norm } from './lib/data.js'
 import { store, decodeTeam, encodeTeam } from './lib/store.js'
 import { api, vkey, track, hasAuth } from './lib/api.js'
 import { initSession, useSession, deleteCloud, requireLogin, useFav, getFav } from './lib/session.js'
 import { LoginGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel, FavPicker } from './components/Social.jsx'
 import Builder, { newTeam } from './components/Builder.jsx'
+import Daily from './components/Daily.jsx'
+import { LeaguesList, LeagueView } from './components/Leagues.jsx'
 import { teamSubtitle } from './components/ShareSheet.jsx'
 import { Logo, Toaster, Sheet, toast, Icon, Seg } from './components/ui.jsx'
 
@@ -29,6 +31,7 @@ export default function App() {
   const [submit, setSubmit] = useState(null) // equipo listo para mandar al desafío
   const [acct, setAcct] = useState(false)
   const [panel, setPanel] = useState(false)
+  const [view, setView] = useState(null) // 'daily' | { league: id }
   const [theme, setTheme] = useState(() => (localStorage.getItem('equipazo:theme') === 'oscuro' ? 'oscuro' : ''))
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('equipazo:theme', theme) }, [theme])
 
@@ -48,6 +51,9 @@ export default function App() {
 
   function openHash() { // links: #c= desafío 1 vs 1, #t= equipo, #d= desafío viejo, #panel
     if (location.hash === '#panel') { history.replaceState(null, '', '/'); return setPanel(true) }
+    if (location.hash === '#diario') { history.replaceState(null, '', '/'); setTeam(null); return setView('daily') }
+    const lg = location.hash.match(/^#l=([\w-]+)/)
+    if (lg) { history.replaceState(null, '', '/'); setTeam(null); return setView({ league: lg[1] }) }
     const c = location.hash.match(/^#c=([\w-]+)/)
     if (c) { history.replaceState(null, '', '/'); setTeam(null); return setChal(c[1]) }
     const m = location.hash.match(/^#([td])=(.+)/)
@@ -58,6 +64,19 @@ export default function App() {
     const base = newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n })
     setTeam(m[1] === 't' ? { ...base, _resolve: true, _raw: o } : { ...base, formation: FORMATIONS[o.s]?.[o.f] ? o.f : base.formation })
     if (m[1] === 'd') toast('¡Te desafiaron! Armá tu versión')
+  }
+
+  async function submitTeam(t, sc) {
+    if (team._league) {
+      try {
+        await api('leagues', { method: 'POST', body: { action: 'play', id: team._league.id, code: encodeTeam(t), score: sc?.total || 0 } })
+        track('league_play', { sport: t.sport })
+        store.saveTeam({ ...t, _league: undefined, name: `${team._league.name} · fecha`, updated: Date.now() })
+        const id = team._league.id; setTeam(null); setView({ league: id }); toast(`¡Sumaste ${sc?.total || 0} puntos!`)
+      } catch (e) { toast(e.message || 'No se pudo enviar') }
+      return
+    }
+    setSubmit({ t, c: team._challenge })
   }
 
   async function sendChallenge(name) {
@@ -74,18 +93,21 @@ export default function App() {
   const shell = x => <div className="app">{x}<LoginGate /><Toaster /></div>
 
   if (team) return shell(<div style={{ paddingBottom: 30 }}>
-    <Builder key={team.id} initial={team} onBack={() => { setTeam(null); if (team._challenge) setChal(team._challenge.id); else setTab('teams') }} onSubmitChallenge={t => setSubmit({ t, c: team._challenge })} />
+    <Builder key={team.id} initial={team} onBack={() => { setTeam(null); if (team._challenge) setChal(team._challenge.id); else if (team._league) setView({ league: team._league.id }); else setTab('teams') }} onSubmitChallenge={submitTeam} />
     {submit && <SubmitChallenge challenge={submit.c} onSend={sendChallenge} onClose={() => setSubmit(null)} />}
   </div>)
   if (panel) return shell(<Panel onBack={() => setPanel(false)} />)
+  if (view === 'daily') return shell(<Daily onBack={() => setView(null)} />)
+  if (view?.league) return shell(<LeagueView id={view.league} onBack={() => { setView(null); setTab('community') }}
+    onPlay={(l, ch) => setTeam({ ...newTeam({ sport: l.sport, mode: ch.m === 'club' ? 'libre' : ch.m, scope: ch.m === 'club' ? '' : ch.sc, name: `${l.name} · fecha ${l.week}` }), _league: { id: l.id, name: l.name } })} />)
   if (chal) return shell(<ChallengeView id={chal} onBack={() => setChal(null)} onHome={() => { setChal(null); setTab('home') }}
     onPlay={(r, c) => setTeam({ ...newTeam({ sport: c.sport, g: r.g, mode: r.m, scope: r.sc, name: 'Mi respuesta' }), ...(FORMATIONS[c.sport]?.[r.f] ? { formation: r.f } : {}), _challenge: { id: c.id, creator: c.creator } })} />)
 
   return shell(<>
-    {tab === 'home' && <Home onSetup={setSetup} onStart={start} onAccount={() => setAcct(true)} />}
+    {tab === 'home' && <Home onSetup={setSetup} onStart={start} onAccount={() => setAcct(true)} onDaily={() => setView('daily')} onLeagues={() => setTab('community')} />}
     {tab === 'teams' && <Teams onOpen={t => setTeam(t)} onNew={() => setSetup({})} />}
     {tab === 'clubs' && <Clubs onStart={start} />}
-    {tab === 'community' && <Community onOpen={o => setTeam({ ...newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n }), _resolve: true, _raw: o })} />}
+    {tab === 'community' && <Community onLeague={id => setView({ league: id })} onOpen={o => setTeam({ ...newTeam({ sport: o.s, g: o.g, mode: o.m, scope: o.sc, name: o.n }), _resolve: true, _raw: o })} />}
     {tab === 'info' && <Info theme={theme} setTheme={setTheme} onPanel={() => setPanel(true)} />}
     {setup && <Setup init={setup} onClose={() => setSetup(null)} onStart={start} />}
     {acct && <AccountSheet onClose={() => setAcct(false)} onPanel={() => setPanel(true)} />}
@@ -109,7 +131,8 @@ const CH_DESC = {
 }
 const STEP_C = [['var(--red-soft)', 'var(--red-dark)'], ['var(--green-soft)', 'var(--green-ink)'], ['var(--gold-soft)', 'var(--gold-ink)']]
 
-function Home({ onSetup, onStart, onAccount }) {
+function Home({ onSetup, onStart, onAccount, onDaily, onLeagues }) {
+  const events = activeEvents()
   const w = weekly()
   const fav = useFav()
   const order = fav === 'basket' ? [w.basket, w.futbol] : [w.futbol, w.basket]
@@ -137,6 +160,17 @@ function Home({ onSetup, onStart, onAccount }) {
           ))}
         </div>
         <p className="tiny muted" style={{ textAlign: 'center', margin: '-4px 0 0', fontWeight: 700 }}>Los desafíos cambian cada lunes · deslizá para ver los dos</p>
+        {events.map(e => (
+          <div key={e.id} className="card evento">
+            <span className="pill">⭐ Evento especial · {e.s === 'basket' ? 'Básquet' : 'Fútbol'}</span>
+            <b>{e.t}</b><span>{e.d}</span>
+            <button className="btn sm" onClick={() => onStart({ sport: e.s, mode: e.m, scope: e.sc, name: e.t })}>Jugar el evento</button>
+          </div>
+        ))}
+        <div className="grid2">
+          <button className="card quick" onClick={onDaily}><span>🕵️</span><b>Jugador del día</b><small>Adiviná en 6 intentos</small></button>
+          <button className="card quick" onClick={onLeagues}><span>🏆</span><b>Ligas de amigos</b><small>Competí cada semana</small></button>
+        </div>
         <div style={{ marginTop: 22 }}>
           <h3 className="h3">¿Qué armamos hoy?</h3>
           <div className="grid2">
@@ -315,7 +349,8 @@ function Clubs({ onStart }) {
   )
 }
 
-function Community({ onOpen }) {
+function Community({ onOpen, onLeague }) {
+  const [part, setPart] = useState('teams')
   const [sport, setSport] = useState(getFav() || 'futbol')
   const [sort, setSort] = useState('week')
   const [list, setList] = useState(null)
@@ -335,6 +370,8 @@ function Community({ onOpen }) {
     <>
       <div className="top"><h1>Comunidad</h1></div>
       <div className="pad stack">
+        <Seg items={[['teams', 'Equipos'], ['leagues', 'Mis ligas']]} value={part} onChange={setPart} />
+        {part === 'leagues' ? <LeaguesList onOpen={onLeague} /> : <>
         <Seg items={[['futbol', 'Fútbol'], ['basket', 'Básquet']]} value={sport} onChange={setSport} />
         <div className="row" style={{ gap: 8 }}>
           {[['week', '🏆 Ranking de la semana'], ['new', 'Nuevos']].map(([v, l]) => <button key={v} className={'chip' + (sort === v ? ' on' : '')} onClick={() => setSort(v)}>{l}</button>)}
@@ -352,6 +389,7 @@ function Community({ onOpen }) {
             <button className={'btn sm row ' + (t.liked ? 'dark' : 'soft')} style={{ gap: 6 }} onClick={() => like(t)} aria-label="Me gusta"><Icon name="heart" size={16} />{t.likes}</button>
           </div>
         ))}
+        </>}
         <div className="pinkcard small">Compartí tu placa en X o Instagram con <b>#Equipazo</b> y seguinos en <a href={`https://x.com/${X}`} target="_blank" rel="noreferrer" style={{ fontWeight: 800 }}>@{X}</a>.</div>
       </div>
     </>

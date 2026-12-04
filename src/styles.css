@@ -254,3 +254,30 @@ a { color: var(--red) }
 .favask { display: flex; flex-direction: column; gap: 6px } .favask b { font-family: var(--head); font-size: 17px } .favask span { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 6px }
 .gteam.voted { border: 2px solid var(--ink) }
 .label { font-weight: 800; font-size: 13px; margin-bottom: 8px; display: block }
+.scorebar { margin: 12px 18px 0; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; display: flex; gap: 14px; align-items: center }
+.sb-total { display: flex; flex-direction: column; align-items: center; min-width: 64px }
+.sb-total b { font-family: var(--head); font-size: 34px; line-height: 1; color: var(--red) }
+.sb-total span { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; text-align: center }
+.sb-parts { flex: 1; display: flex; flex-direction: column; gap: 5px }
+.sb-row { display: grid; grid-template-columns: 74px 1fr 24px; gap: 8px; align-items: center; font-size: 12px; font-weight: 700 }
+.sb-row .meter { height: 7px } .sb-row b { text-align: right }
+.scorebar.compact { margin: 0; padding: 8px 10px } .scorebar.compact .sb-total b { font-size: 26px }
+.draftopt { text-align: left; display: flex; flex-direction: column; gap: 2px; width: 100% }
+.draftopt b { font-family: var(--head); font-size: 17px } .draftopt span { font-size: 13px; color: var(--muted); font-weight: 700 } .draftopt small { font-size: 12px; color: var(--gold-ink, #8a6400); font-weight: 700 }
+.pnota { display: flex; flex-direction: column; align-items: center; font-size: 9px; font-weight: 800; letter-spacing: .08em; margin-left: 8px }
+.pnota b { font-family: var(--head); font-size: 26px; line-height: 1; letter-spacing: 0 }
+.dgrid { display: grid; grid-template-columns: 1.3fr 1fr 1fr .9fr 1.05fr .75fr; gap: 4px; font-size: 10.5px; font-weight: 700 }
+.dgrid.head { color: var(--muted); font-size: 10px; text-transform: uppercase }
+.dgrid .dn { font-weight: 800; font-size: 12px; align-self: center; overflow: hidden; text-overflow: ellipsis; line-height: 1.15 }
+.dc { border-radius: 8px; padding: 7px 3px; text-align: center; background: #3a3532; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2 }
+.dc.ok { background: #2f9e57 } .dc.near { background: #d9a520; color: #241a00 }
+.dopts { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: var(--card); border: 2px solid var(--line); border-radius: 14px; margin-top: 4px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.12) }
+.dopts button { display: flex; flex-direction: column; width: 100%; text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line) }
+.dopts b { font-size: 14px } .dopts span { font-size: 12px; color: var(--muted); font-weight: 600 }
+.evento { display: flex; flex-direction: column; gap: 6px; border: 2px solid var(--gold); background: var(--gold-soft) }
+.evento b { font-family: var(--head); font-size: 19px } .evento > span:not(.pill) { font-size: 13px; color: var(--muted); font-weight: 600 } .evento .btn { align-self: flex-start; margin-top: 4px } .evento .pill { align-self: flex-start }
+.quick { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 14px }
+.quick span { font-size: 26px } .quick b { font-family: var(--head); font-size: 16px } .quick small { font-size: 12px; color: var(--muted); font-weight: 700 }
+.ltrow { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line) } .ltrow:last-of-type { border-bottom: 0 }
+.ltrow.me b, .ltteam.me b { color: var(--red) } .pts { font-family: var(--head); font-size: 18px; min-width: 32px; text-align: right }
+.ltteam { padding: 7px 0; border-bottom: 1px solid var(--line) } .ltteam:last-child { border-bottom: 0 }

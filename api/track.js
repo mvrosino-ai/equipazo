@@ -4,7 +4,7 @@ import { handler, getUser, sql, send, clip } from './_lib.js'
 const ALLOWED = new Set([
   'visit', 'team_start', 'team_complete', 'team_save', 'share_open', 'share_png', 'share_x', 'share_wa', 'share_link',
   'challenge_create', 'challenge_open', 'challenge_enter', 'challenge_vote', 'publish', 'like', 'login',
-  'player_sheet', 'club_open', 'custom_player', 'fav_sport',
+  'player_sheet', 'club_open', 'custom_player', 'fav_sport', 'draft_open', 'draft_pick', 'daily_play', 'daily_win', 'league_create', 'league_join', 'league_play',
 ])
 
 export default handler(async (req, res, body) => {

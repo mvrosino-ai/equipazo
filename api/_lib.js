@@ -29,6 +29,14 @@ const SCHEMA = [
     id bigserial primary key, ts timestamptz not null default now(), vkey text, user_id text, name text not null, props jsonb)`,
   `create index if not exists events_ts on events (ts)`,
   `create index if not exists events_name_ts on events (name, ts)`,
+  `create table if not exists leagues (
+    id text primary key, owner_id text not null, name text not null, sport text not null, created_at timestamptz not null default now())`,
+  `create table if not exists league_members (
+    league_id text not null, user_id text not null, name text not null, joined_at timestamptz not null default now(), primary key (league_id, user_id))`,
+  `create index if not exists league_members_user on league_members (user_id)`,
+  `create table if not exists league_entries (
+    league_id text not null, week int not null, user_id text not null, name text not null, code text not null, score int not null,
+    updated_at timestamptz not null default now(), primary key (league_id, week, user_id))`,
 ]
 let ready
 export function schema() {
@@ -116,4 +124,9 @@ export function weekStart() {
   const d = (now.getUTCDay() + 6) % 7
   const m = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - d, 3))
   return m.toISOString()
+}
+
+// Número de semana igual al de la app (semana 1 = lunes 29/12/2025, hora argentina)
+export function weekNumber() {
+  return Math.floor((Date.now() - 3 * 3600e3 - Date.UTC(2025, 11, 29)) / 6048e5) + 1
 }

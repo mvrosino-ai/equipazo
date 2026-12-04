@@ -23,7 +23,7 @@ export function ruleTitle(t) {
 }
 const emptyOf = t => ({ ...t, xi: t.xi.map(() => null), bench: t.bench.map(() => null), dt: null })
 
-export default function ShareSheet({ team, onClose }) {
+export default function ShareSheet({ team, score, onClose }) {
   const [style, setStyle] = useState('')
   const [busy, setBusy] = useState(false)
   const ref = useRef()
@@ -77,7 +77,7 @@ export default function ShareSheet({ team, onClose }) {
         {STYLES.map(([v, l]) => <button key={v} className={style === v ? 'on' : ''} onClick={() => setStyle(v)}>{l}</button>)}
       </div>
       <div ref={ref} className={'placa ' + style}>
-        <div className="ph"><div><h3>{team.name}</h3><small>{teamSubtitle(team)}</small></div><span className="brand">EQUIPAZO</span></div>
+        <div className="ph"><div><h3>{team.name}</h3><small>{teamSubtitle(team)}</small></div><span className="brand">EQUIPAZO</span>{score && <span className="pnota"><b>{score.total}</b>NOTA</span>}</div>
         <div className={'pf ' + team.sport}>
           {slots.map((s, i) => team.xi[i] && <div key={i} className="ps" style={{ left: `${s.x}%`, top: `${s.y}%` }}><i /><b>{short(team.xi[i].n)}</b></div>)}
         </div>

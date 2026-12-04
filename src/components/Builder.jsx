@@ -8,6 +8,8 @@ import { Chips, Jersey, Icon, short, toast } from './ui.jsx'
 import PlayerSheet from './PlayerSheet.jsx'
 import ShareSheet, { teamSubtitle } from './ShareSheet.jsx'
 import AddPlayer from './AddPlayer.jsx'
+import { teamScore, chemWith } from '../lib/score.js'
+import { Sheet } from './ui.jsx'
 
 export function newTeam({ sport, g = 'M', mode = 'libre', scope = '', name, week }) {
   const formation = Object.keys(FORMATIONS[sport])[0]
@@ -73,9 +75,10 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
       if (budget && !ids.has(p.id) && (p.$ || 5) > maxPrice) return false // solo lo que te alcanza
       return true
     })
-    const score = p => (wide && homeIds.has(p.id) ? 500 : 0) + (wantRole === 'DT' && p.p === 'DT' ? 1000 : 0) + (wantRole && p.p === wantRole ? 50 : 0) + (p.$ || 0) + (p.x?.src?.includes('manual') ? 8 : 0) + (p.p ? 3 : 0)
+    const chem = !k && active ? 1 : 0
+    const score = p => (chem ? chemWith(p, t) * 2 : 0) + (wide && homeIds.has(p.id) ? 500 : 0) + (wantRole === 'DT' && p.p === 'DT' ? 1000 : 0) + (wantRole && p.p === wantRole ? 50 : 0) + (p.$ || 0) + (p.x?.src?.includes('manual') ? 8 : 0) + (p.p ? 3 : 0)
     return r.sort((a, b) => score(b) - score(a)).slice(0, 80)
-  }, [pool, dq, wantRole, era, country, wide, homeIds, maxPrice])
+  }, [pool, dq, wantRole, era, country, wide, homeIds, maxPrice, active, t.xi])
 
   const ctry = useMemo(() => countries(pool).slice(0, 40), [pool])
 
@@ -123,6 +126,8 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
     else toast('Guardado en este celular. Entrá con Google para tenerlo en todos lados')
   }
   const full = t.xi.filter(Boolean).length
+  const sc = useMemo(() => teamScore(t), [t])
+  const [draft, setDraft] = useState(false)
   const missing = t.xi.findIndex(x => !x)
   const nums = (() => { // dorsales sin repetir: el real si está libre, si no uno del puesto
     const used = new Set(), out = []
@@ -135,8 +140,8 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
       <div className="top">
         <button className="icon" onClick={onBack} aria-label="Volver"><Icon name="back" stroke={2.4} /></button>
         <input aria-label="Nombre del equipo" value={t.name} onChange={e => setT({ ...t, name: e.target.value })} style={{ fontFamily: 'var(--head)', fontWeight: 800, fontSize: 19, border: 0, background: 'transparent', padding: '6px 0', flex: 1, minWidth: 0 }} />
-        {initial._challenge
-          ? <button className="btn sm" onClick={() => onSubmitChallenge(t)} disabled={!isFull}>Enviar</button>
+        {(initial._challenge || initial._league)
+          ? <button className="btn sm" onClick={() => onSubmitChallenge(t, sc)} disabled={!isFull}>Enviar</button>
           : <button className="btn sm" onClick={() => { save(); setShare(true); track('share_open', { sport: t.sport }) }} disabled={!full}>Compartir</button>}
       </div>
       <div className="pad row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
@@ -164,8 +169,11 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
         <span>{missing < 0 ? '✓' : '!'}</span>
         <span>{missing >= 0 ? <><b>Te falta: {(ROLE_NAME[slots[missing].role] || slots[missing].role).toLowerCase()}.</b> Tocá el lugar vacío y elegilo abajo.</>
           : initial._challenge ? <><b>¡Listo!</b> Tocá “Enviar” para comparar con el equipo de {initial._challenge.creator}.</>
+          : initial._league ? <><b>¡Listo!</b> Tocá “Enviar” para sumar tu nota en {initial._league.name}.</>
           : (t.dt && t.bench.every(Boolean)) ? <><b>¡Qué equipazo!</b> Ya podés compartirlo.</> : <><b>¡Titulares completos!</b> Sumá suplentes y DT, o compartilo ya.</>}</span>
       </div>
+      {sc && <ScoreBar sc={sc} />}
+      {missing >= 0 && all && <div className="pad" style={{ marginTop: 8 }}><button className="btn soft" style={{ width: '100%' }} onClick={() => { setDraft(true); track('draft_open', { sport: t.sport }) }}>🎲 ¿Sin ideas? Probá el Draft: elegí entre 3 al azar</button></div>}
       <div className="label" style={{ marginTop: 6, padding: '6px 18px 8px' }}>Banco y DT · {t.bench.filter(Boolean).length} de {t.bench.length} suplentes</div>
       <div className="bench">
         <button className={'bslot' + (t.dt ? ' full' : '') + (active?.k === 'dt' ? ' active' : '')} onClick={() => tapSlot('dt', 0, t.dt)}>
@@ -198,6 +206,7 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
         <Chips items={[['', 'Todos los países'], ...ctry.map(([c, n]) => [c, `${c} ${n}`])]} value={country} onChange={setCountry} />}
 
       <div className="list" style={{ marginTop: 6 }}>
+        {active && !dq && all && results.length > 0 && <div className="label" style={{ padding: '4px 2px' }}>✨ Sugeridos para este lugar (los primeros combinan con tu equipo)</div>}
         {!all && <div className="empty">Calentando a los jugadores…</div>}
         {all && results.length === 0 && <div className="empty"><b>No encontramos a nadie</b>Probá con otro filtro o cargalo vos con “+ Cargar”.</div>}
         {results.map(p => (
@@ -217,13 +226,61 @@ export default function Builder({ initial, onBack, onSubmitChallenge }) {
 
       {sheet && <PlayerSheet p={sheet} inTeam={ids.has(sheet.id)} compareWith={cmp} onClose={() => { setSheet(null); if (cmp && cmp.id !== sheet.id) setCmp(null) }}
         onAdd={() => place(sheet)} onRemove={() => removeP(sheet)} onCompare={() => { setCmp(sheet); setSheet(null); toast('Elegí otro jugador para comparar') }} />}
-      {share && <ShareSheet team={t} onClose={() => setShare(false)} />}
+      {share && <ShareSheet team={t} score={sc} onClose={() => setShare(false)} />}
+      {draft && <Draft t={t} slots={slots} pool={pool} ids={ids} budget={budget} maxPrice={maxPrice} onPick={(p, i) => place(p, { k: 'xi', i })} onClose={() => setDraft(false)} />}
       {adding && <AddPlayer sport={t.sport} g={t.g} club={t.mode === 'club' ? t.scope.replace(/ \((.*)\)$/, ' $1') : ''} onClose={() => setAdding(false)} onDone={p => { setAdding(false); bump(x => x + 1); place(p) }} />}
     </>
   )
 }
 
+export function ScoreBar({ sc, compact }) {
+  return (
+    <div className={'scorebar' + (compact ? ' compact' : '')}>
+      <div className="sb-total"><b>{sc.total}</b><span>{sc.label}</span></div>
+      <div className="sb-parts">
+        {[['Calidad', sc.calidad], ['Química', sc.quimica], ['Equilibrio', sc.equilibrio]].map(([l, v]) => (
+          <div key={l} className="sb-row"><span>{l}</span><div className="meter"><i style={{ width: `${v}%` }} /></div><b>{v}</b></div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Draft: para cada lugar vacío, 3 opciones al azar entre los mejores de ese puesto
+function Draft({ t, slots, pool, ids, budget, maxPrice, onPick, onClose }) {
+  const i = t.xi.findIndex(x => !x)
+  const [seed, setSeed] = useState(0)
+  const opts = useMemo(() => {
+    if (i < 0) return []
+    const role = slots[i].role
+    const c = pool.filter(p => p.p && p.p !== 'DT' && fits(p, role) && !ids.has(p.id) && (!budget || (p.$ || 5) <= maxPrice))
+      .sort((a, b) => (b.$ || 5) - (a.$ || 5)).slice(0, 120)
+    const out = []
+    const bag = [...c]
+    while (out.length < 3 && bag.length) out.push(bag.splice(Math.floor(Math.pow(Math.random(), 1.6) * bag.length), 1)[0])
+    return out
+  }, [i, seed, pool.length])
+  if (i < 0) return <Sheet onClose={onClose}><h2>¡Draft completo!</h2><p className="sub">Ya tenés los titulares. Mirá tu nota y compartilo.</p><button className="btn" style={{ width: '100%', marginTop: 14 }} onClick={onClose}>Ver mi equipo</button></Sheet>
+  return (
+    <Sheet onClose={onClose}>
+      <span className="pill" style={{ marginBottom: 8, display: 'inline-block' }}>Draft · lugar {t.xi.filter(Boolean).length + 1} de {slots.length}</span>
+      <h2>Elegí tu {(ROLE_NAME[slots[i].role] || slots[i].role).toLowerCase()}</h2>
+      <div className="stack" style={{ marginTop: 12 }}>
+        {opts.length === 0 && <div className="empty">No hay opciones para este puesto.</div>}
+        {opts.map(p => (
+          <button key={p.id} className="card draftopt" onClick={() => { onPick(p, i); track('draft_pick', { sport: t.sport }) }}>
+            <b>{p.n}</b><span>{[p.c, p.e && `años ${String(p.e).slice(2)}`, p.a].filter(Boolean).join(' · ')}</span>
+            {p.t?.length > 0 && <small>{p.t.slice(0, 2).join(' · ')}</small>}
+          </button>
+        ))}
+      </div>
+      <button className="btn ghost sm" style={{ width: '100%', marginTop: 12 }} onClick={() => setSeed(seed + 1)}>Otras 3 opciones</button>
+    </Sheet>
+  )
+}
+
 // Equipo compartido por link -> jugadores reales
+export function resolveTeam(o, all, sport) { return resolve(o, all, sport) }
 function resolve(o, all, sport) {
   const by = new Map(all.map(p => [p.n, p]))
   const r = x => (!x ? null : typeof x === 'string' ? by.get(x) || null : { ...x, id: 'c' + x.n, k: norm(x.n), ck: [], x: { src: 'custom' } })

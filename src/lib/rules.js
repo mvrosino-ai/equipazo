@@ -83,3 +83,14 @@ export function weekly(date = new Date()) {
     basket: { ...CH_BASKET[wk % CH_BASKET.length], s: 'basket' },
   }
 }
+
+// Eventos especiales con fecha (se muestran arriba en el inicio mientras están activos)
+export const EVENTS = [
+  { id: 'lanzamiento', s: 'futbol', t: 'Semana de estreno: el 11 de tu vida', d: 'Los jugadores que te hicieron hinchar. Sin reglas, de cualquier época.', m: 'libre', sc: '', from: '2026-12-07', to: '2026-12-14' },
+  { id: 'anio2026', s: 'futbol', t: 'El 11 del año 2026', d: 'Los que la rompieron este año. ¿A quién no podés dejar afuera?', m: 'epoca', sc: '2020', from: '2026-12-14', to: '2027-01-05' },
+  { id: 'fiestas-basket', s: 'basket', t: 'Quinteto de las Fiestas', d: 'Tus 5 de siempre para brindar. Cualquier liga, cualquier época.', m: 'libre', sc: '', from: '2026-12-21', to: '2027-01-05' },
+]
+export function activeEvents(now = new Date()) {
+  const day = new Date(now.getTime() - 3 * 3600e3).toISOString().slice(0, 10)
+  return EVENTS.filter(e => e.from <= day && day < e.to)
+}

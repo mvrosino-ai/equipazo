@@ -44,7 +44,22 @@ export async function signOut() {
 
 async function token() {
   if (!hasAuth) return null
-  try { const c = await auth(); return (await c.getJWTToken?.()) || null } catch { return null }
+  try {
+    const c = await auth()
+    const t = await c.getJWTToken?.()
+    if (t) return t
+    const s = await c.getSession()
+    if (s?.data?.session?.token) return s.data.session.token
+    const r = await fetch(AUTH_URL.replace(/\/$/, '') + '/token', { credentials: 'include' })
+    if (r.ok) return (await r.json())?.token || null
+  } catch {}
+  return null
+}
+export async function authDiag() {
+  const t = await token()
+  let r = null
+  try { r = await fetch('/api/teams', { headers: t ? { Authorization: `Bearer ${t}` } : {} }); r = { status: r.status, body: await r.json() } } catch (e) { r = { error: e.message } }
+  return { hasToken: !!t, parts: t ? t.split('.').length : 0, ...r }
 }
 
 export async function api(path, { method = 'GET', body, query } = {}) {

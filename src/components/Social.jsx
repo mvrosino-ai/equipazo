@@ -1,7 +1,7 @@
 // Login, cuenta, desafío 1 vs 1 y panel de métricas.
 import { useEffect, useState } from 'react'
 import { Sheet, Icon, toast, short } from './ui.jsx'
-import { api, vkey, signInGoogle, signOut, track } from '../lib/api.js'
+import { api, vkey, signInGoogle, signOut, track, authDiag } from '../lib/api.js'
 import { useSession, useFav, setFav } from '../lib/session.js'
 import { decodeTeam } from '../lib/store.js'
 import { FORMATIONS, ROLE_NAME, MODES } from '../lib/rules.js'
@@ -36,6 +36,15 @@ export function LoginGate() {
   )
 }
 
+function Diag() {
+  const [d, setD] = useState(null)
+  useEffect(() => { authDiag().then(setD) }, [])
+  if (!d) return null
+  const b = d.body || {}
+  const txt = d.status === 200 ? `cuenta ok · ${b.user?.email || 'sin email'} · admin: ${b.admin ? 'sí' : 'no'} · lista: ${b.adminSet ? 'sí' : 'no'}` : `error ${d.status || ''} · token: ${d.hasToken ? d.parts + ' partes' : 'no'} · ${b.why || b.error || d.error || ''}`
+  return <p className="tiny muted" style={{ textAlign: 'center', margin: '0 0 10px' }}>Diagnóstico: {txt}</p>
+}
+
 export function Avatar({ user, size = 36 }) {
   const ini = (user?.name || '?').trim().charAt(0).toUpperCase()
   return user?.image
@@ -56,6 +65,7 @@ export function AccountSheet({ onClose, onPanel }) {
       <FavPicker />
       <div className="card small" style={{ margin: '14px 0' }}>Tus equipos se guardan en tu cuenta y los ves desde cualquier celular o compu.</div>
       {admin && <button className="btn dark" style={{ width: '100%', marginBottom: 10 }} onClick={() => { onClose(); onPanel() }}>Panel de métricas</button>}
+      {!admin && <Diag />}
       <button className="btn ghost" style={{ width: '100%' }} onClick={async () => { await signOut(); location.reload() }}>Cerrar sesión</button>
     </Sheet>
   )

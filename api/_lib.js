@@ -68,16 +68,16 @@ async function fromDb(sqlText, params) {
 export async function getUser(req) {
   const h = req.headers.authorization || ''
   const token = h.startsWith('Bearer ') ? h.slice(7) : ''
-  if (!token) return null
+  if (!token) { req._why = 'sin-token'; return null }
   let p = null
-  try { p = await verify(token) } catch (e) { console.warn('jwt no válido:', e.code || e.message, 'partes:', token.split('.').length) }
+  try { p = await verify(token) } catch (e) { req._why = 'jwt:' + (e.code || e.message); console.warn('jwt no válido:', e.code || e.message, 'partes:', token.split('.').length) }
   let id = p ? String(p.sub || p.id || '') : ''
   let name = p?.name, email = p?.email, image = p?.image
   if (!id) {
     const r = await fromDb('select "userId" as uid from neon_auth."session" where token = $1 and "expiresAt" > now()', [token])
     id = r[0]?.uid || ''
   }
-  if (!id) { console.warn('auth: usuario no encontrado'); return null }
+  if (!id) { req._why = (req._why || '') + ' sin-usuario'; console.warn('auth: usuario no encontrado'); return null }
   if (!name || !email) {
     const r = await fromDb('select name, email, image from neon_auth."user" where id = $1', [id])
     if (r[0]) { name = name || r[0].name; email = email || r[0].email; image = image || r[0].image }

@@ -9,7 +9,7 @@ async function load(id, vkey, user) {
      from challenges where id = $1`, [id]))[0]
   if (!c) return null
   const entries = await sql.query(
-    `select id, name, code, vkey, user_id from challenge_entries where challenge_id = $1 order by created_at asc limit 200`, [id])
+    `select id, name, code, vkey, user_id from challenge_entries where challenge_id = $1 and not hidden order by created_at asc limit 200`, [id])
   const votes = await sql.query(
     `select pick, count(*)::int as n from challenge_votes where challenge_id = $1 and entry_id = -1 group by pick`, [id])
   const nv = k => votes.find(v => v.pick === k)?.n || 0

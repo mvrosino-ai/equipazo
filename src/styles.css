@@ -281,3 +281,4 @@ a { color: var(--red) }
 .ltrow { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line) } .ltrow:last-of-type { border-bottom: 0 }
 .ltrow.me b, .ltteam.me b { color: var(--red) } .pts { font-family: var(--head); font-size: 18px; min-width: 32px; text-align: right }
 .ltteam { padding: 7px 0; border-bottom: 1px solid var(--line) } .ltteam:last-child { border-bottom: 0 }
+input[type=checkbox] { padding: 0; accent-color: var(--red) }

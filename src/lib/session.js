@@ -29,6 +29,10 @@ export async function initSession() {
     if (local.length) await api('teams', { method: 'POST', body: { teams: local.map(cloudTeam) } })
     store.setCloud(r.teams)
   } catch {}
+  try { // primera vez: mini encuesta opcional
+    const p = await api('profile')
+    if (!p.profile) setTimeout(() => window.dispatchEvent(new CustomEvent('equipazo:survey', { detail: p })), 1200)
+  } catch {}
   try {
     if (sessionStorage.getItem('equipazo:login-tracked') !== user.id) { track('login', { step: 'done' }); sessionStorage.setItem('equipazo:login-tracked', user.id) }
   } catch {}

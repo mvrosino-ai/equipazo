@@ -45,5 +45,15 @@ export default handler(async (req, res) => {
     (async () => (await hasAuthTable()) ? one(`select count(*)::int as n from neon_auth."user"`) : { n: 0 })(),
   ])
 
-  send(res, 200, { days, daily, funnel, shares, sports, modes, refs, players, clubs, totals, retention, users: users.n || 0 })
+  const survey = await q(`select coalesce(sport,'—') as sport, coalesce(province,'—') as province, coalesce(age,'—') as age, coalesce(club,'') as club, email_ok, skipped from profiles`)
+  const cnt = (rows, f) => Object.entries(rows.reduce((a, r) => { const k = f(r); if (k) a[k] = (a[k] || 0) + 1; return a }, {})).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n).slice(0, 15)
+  const answered = survey.filter(r => !r.skipped)
+  const profile = { total: survey.length, answered: answered.length, emailOk: survey.filter(r => r.email_ok).length,
+    sport: cnt(answered, r => r.sport), province: cnt(answered, r => r.province), age: cnt(answered, r => r.age), club: cnt(answered, r => r.club) }
+  const reports = await q(`select r.kind, r.target, count(*)::int as n, max(r.created_at) as last,
+      coalesce(t.name, e.name) as name, coalesce(t.hidden, e.hidden) as hidden
+    from reports r left join teams t on r.kind = 'team' and t.id = r.target
+    left join challenge_entries e on r.kind = 'entry' and e.id::text = r.target
+    group by r.kind, r.target, t.name, e.name, t.hidden, e.hidden order by last desc limit 30`)
+  send(res, 200, { profile, reports, days, daily, funnel, shares, sports, modes, refs, players, clubs, totals, retention, users: users.n || 0 })
 })

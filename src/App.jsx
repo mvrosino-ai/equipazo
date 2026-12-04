@@ -4,7 +4,7 @@ import { loadPlayers, stopListening, loadClubs, loadMeta, countries, ERAS, eraLa
 import { store, decodeTeam, encodeTeam } from './lib/store.js'
 import { api, vkey, track, hasAuth } from './lib/api.js'
 import { initSession, useSession, deleteCloud, requireLogin, useFav, getFav } from './lib/session.js'
-import { LoginGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel, FavPicker } from './components/Social.jsx'
+import { LoginGate, SurveyGate, AccountSheet, Avatar, ChallengeView, SubmitChallenge, Panel, FavPicker, report } from './components/Social.jsx'
 import Builder, { newTeam } from './components/Builder.jsx'
 import Daily from './components/Daily.jsx'
 import { LeaguesList, LeagueView } from './components/Leagues.jsx'
@@ -90,7 +90,7 @@ export default function App() {
   }
 
   const start = cfg => { setSetup(null); setTeam(newTeam(cfg)) }
-  const shell = x => <div className="app">{x}<LoginGate /><Toaster /></div>
+  const shell = x => <div className="app">{x}<LoginGate /><SurveyGate /><Toaster /></div>
 
   if (team) return shell(<div style={{ paddingBottom: 30 }}>
     <Builder key={team.id} initial={team} onBack={() => { setTeam(null); if (team._challenge) setChal(team._challenge.id); else if (team._league) setView({ league: team._league.id }); else setTab('teams') }} onSubmitChallenge={submitTeam} />
@@ -385,7 +385,8 @@ function Community({ onOpen, onLeague }) {
             <button className="grow" style={{ textAlign: 'left' }} onClick={() => { const o = decodeTeam(t.code); o && onOpen(o) }}>
               <b style={{ fontFamily: 'var(--head)' }}>{t.name}</b><div className="small muted">{[t.author || 'Anónimo', t.scope].filter(Boolean).join(' · ')}</div>
             </button>
-            {t.mine && <button className="icon flat" aria-label="Sacar de la comunidad" onClick={() => unpublish(t)}><Icon name="trash" size={16} /></button>}
+            {t.mine ? <button className="icon flat" aria-label="Sacar de la comunidad" onClick={() => unpublish(t)}><Icon name="trash" size={16} /></button>
+              : <button className="icon flat" aria-label="Reportar" title="Reportar" onClick={() => report('team', t.id)} style={{ fontSize: 15, opacity: .55 }}>🚩</button>}
             <button className={'btn sm row ' + (t.liked ? 'dark' : 'soft')} style={{ gap: 6 }} onClick={() => like(t)} aria-label="Me gusta"><Icon name="heart" size={16} />{t.likes}</button>
           </div>
         ))}

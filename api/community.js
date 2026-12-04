@@ -37,6 +37,20 @@ export default handler(async (req, res, body) => {
       return send(res, 200, { likes: r[0]?.likes ?? 0, liked: true })
     }
 
+    if (action === 'report') { // cualquiera puede reportar; con 3 reportes se oculta solo
+      const kind = body.kind === 'entry' ? 'entry' : 'team'
+      const target = clip(String(body.id || ''), 40)
+      const reporter = user ? user.id : body.vkey ? `v:${clip(body.vkey, 40)}` : ''
+      if (!target || !reporter) return send(res, 400, { error: 'Falta información' })
+      await sql.query('insert into reports (kind, target, reporter, reason) values ($1,$2,$3,$4) on conflict do nothing', [kind, target, reporter, clip(body.reason || '', 120)])
+      const n = (await sql.query('select count(*)::int as n from reports where kind = $1 and target = $2', [kind, target]))[0].n
+      if (n >= 3) {
+        if (kind === 'team') await sql.query('update teams set hidden = true where id = $1', [target])
+        else await sql.query('update challenge_entries set hidden = true where id = $1', [Number(target) || 0])
+      }
+      return send(res, 200, { ok: true })
+    }
+
     if (!user) return send(res, 401, { error: 'Tenés que entrar con tu cuenta' })
 
     if (action === 'publish') {
@@ -61,8 +75,11 @@ export default handler(async (req, res, body) => {
       return send(res, 200, { ok: true })
     }
 
-    if (action === 'hide' && isAdmin(user)) { // moderación
-      await sql.query('update teams set hidden = true where id = $1', [clip(body.id, 40)])
+    if ((action === 'hide' || action === 'unhide') && isAdmin(user)) { // moderación
+      const v = action === 'hide'
+      if (body.kind === 'entry') await sql.query('update challenge_entries set hidden = $2 where id = $1', [Number(body.id) || 0, v])
+      else await sql.query('update teams set hidden = $2 where id = $1', [clip(String(body.id), 40), v])
+      if (!v) await sql.query('delete from reports where kind = $1 and target = $2', [body.kind === 'entry' ? 'entry' : 'team', clip(String(body.id), 40)])
       return send(res, 200, { ok: true })
     }
   }

@@ -98,6 +98,7 @@ function TeamCard({ c, t, rank, total, onVote, canVote }) {
           <b style={{ fontFamily: 'var(--head)', fontSize: 16 }}>{t.mine ? 'Tu equipo' : t.name}{t.creator && !t.mine ? ' (desafió)' : ''}</b>
           <div className="tiny muted">{t.votes} {t.votes === 1 ? 'voto' : 'votos'}{total ? ` · ${Math.round((t.votes / total) * 100)}%` : ''} · {open ? 'ocultar' : 'ver equipo'}</div>
         </button>
+        {!t.mine && !t.creator && <button className="icon flat" aria-label="Reportar" title="Reportar" onClick={() => report('entry', t.key)} style={{ fontSize: 15, opacity: .55 }}>🚩</button>}
         {canVote && !t.mine && <button className={'btn sm ' + (voted ? 'dark' : 'soft')} onClick={() => onVote(t.key)}>{voted ? '✓ Votado' : 'Votar'}</button>}
       </div>
       {total > 0 && <div className="bar" style={{ gridTemplateColumns: '1fr', marginTop: 8 }}><div className="meter"><i style={{ width: `${(t.votes / total) * 100}%` }} /></div></div>}
@@ -194,6 +195,24 @@ function Bars({ rows, label = 'k' }) {
 const EVN = { share_png: 'Imagen descargada', share_x: 'Compartido en X', share_wa: 'Compartido en WhatsApp', share_link: 'Link copiado', challenge_create: 'Desafíos creados', challenge_enter: 'Desafíos aceptados', challenge_vote: 'Votos', publish: 'Publicados', like: 'Likes' }
 const MODE_N = { seleccion: 'Selección', club: 'Mi club', libre: 'Libre', epoca: 'Por época', presupuesto: 'Presupuesto' }
 
+function Reports({ rows }) {
+  const [list, setList] = useState(rows)
+  async function act(r, action) {
+    try { await api('community', { method: 'POST', body: { action, kind: r.kind, id: r.target } }); setList(list.map(x => (x === r ? { ...x, hidden: action === 'hide' } : x)).filter(x => !(action === 'unhide' && x === r))) } catch (e) { toast(e.message) }
+  }
+  return (
+    <div className="card"><div className="lc-title">Reportes</div>
+      {list.length === 0 && <div className="tiny muted">Sin reportes. 🙌</div>}
+      {list.map(r => (
+        <div key={r.kind + r.target} className="row" style={{ gap: 8, padding: '6px 0', borderBottom: '1px solid var(--line)' }}>
+          <div className="grow small"><b>{r.name || '(borrado)'}</b><div className="tiny muted">{r.kind === 'team' ? 'Equipo publicado' : 'Respuesta a desafío'} · {r.n} {r.n === 1 ? 'reporte' : 'reportes'}{r.hidden ? ' · oculto' : ''}</div></div>
+          {r.hidden ? <button className="btn sm soft" onClick={() => act(r, 'unhide')}>Restaurar</button> : <button className="btn sm dark" onClick={() => act(r, 'hide')}>Ocultar</button>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function Panel({ onBack }) {
   const [days, setDays] = useState(7)
   const [d, setD] = useState(null)
@@ -235,6 +254,10 @@ export function Panel({ onBack }) {
             Cuentas: <b>{d.users}</b> · Equipos en la nube: <b>{d.totals.cloud_teams}</b> · Publicados: <b>{d.totals.published}</b><br />
             Desafíos: <b>{d.totals.challenges}</b> · Respuestas: <b>{d.totals.entries}</b> · Votos: <b>{d.totals.votes}</b>
           </div>
+          {d.profile && <div className="card"><div className="lc-title">Encuesta · {d.profile.answered} de {d.profile.total} respondieron · {d.profile.emailOk} aceptan mails</div>
+            <Bars rows={d.profile.sport.map(r => ({ k: r.k === 'basket' ? 'Básquet' : r.k === 'futbol' ? 'Fútbol' : r.k, n: r.n }))} /><div style={{ height: 10 }} />
+            <Bars rows={d.profile.age} /><div style={{ height: 10 }} /><Bars rows={d.profile.province} /><div style={{ height: 10 }} /><Bars rows={d.profile.club} /></div>}
+          <Reports rows={d.reports || []} />
           <p className="tiny muted" style={{ textAlign: 'center' }}>Las visitas por fuente de tráfico detalladas también están en Vercel → Analytics.</p>
         </>}
       </div>
@@ -249,4 +272,63 @@ export function FavPicker() {
       {[['futbol', '⚽ Fútbol'], ['basket', '🏀 Básquet']].map(([v, l]) => <button key={v} className={'btn sm ' + (fav === v ? 'dark' : 'soft')} onClick={() => { setFav(v); toast(`Listo: te mostramos más ${v === 'basket' ? 'básquet' : 'fútbol'}`) }}>{l}</button>)}
     </div>
   )
+}
+
+// Mini encuesta (opcional) la primera vez que alguien entra con Google
+export function SurveyGate() {
+  const [d, setD] = useState(null)
+  const [f, setF] = useState({ sport: '', club: '', province: '', age: '', email_ok: false })
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    const h = e => { setD(e.detail); setF(x => ({ ...x, sport: localStorage.getItem('equipazo:fav') || '' })) }
+    window.addEventListener('equipazo:survey', h)
+    return () => window.removeEventListener('equipazo:survey', h)
+  }, [])
+  if (!d) return null
+  const minor = f.age === 'menor'
+  async function save(skip) {
+    setBusy(true)
+    try {
+      await api('profile', { method: 'POST', body: skip ? { skip: true } : f })
+      if (!skip && f.sport && !minor) { try { localStorage.setItem('equipazo:fav', f.sport) } catch {} }
+      track('survey', { skip: !!skip, age: skip ? '' : f.age })
+      if (!skip) toast('¡Gracias! Ya está todo listo')
+    } catch {}
+    setD(null)
+  }
+  const AGE_L = { menor: 'Menos de 18', '18-24': '18 a 24', '25-34': '25 a 34', '35-44': '35 a 44', '45+': '45 o más' }
+  return (
+    <Sheet onClose={() => save(true)}>
+      <h2>¡Bienvenido/a! 👋</h2>
+      <p className="sub" style={{ marginBottom: 14 }}>Contanos un poco de vos así te mostramos lo que más te gusta. Es opcional.</p>
+      <label className="label">Tu edad</label>
+      <div className="row" style={{ flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+        {d.ages.map(a => <button key={a} className={'chip' + (f.age === a ? ' on' : '')} onClick={() => setF({ ...f, age: a })}>{AGE_L[a]}</button>)}
+      </div>
+      {minor ? <div className="card small" style={{ marginBottom: 14 }}>¡Bienvenido/a! Como sos menor, no te pedimos más datos. Usá Equipazo con permiso de un adulto.</div> : <>
+        <label className="label">Deporte favorito</label>
+        <div className="grid2" style={{ marginBottom: 14 }}>
+          {[['futbol', '⚽ Fútbol'], ['basket', '🏀 Básquet']].map(([v, l]) => <button key={v} className={'btn sm ' + (f.sport === v ? 'dark' : 'soft')} onClick={() => setF({ ...f, sport: v })}>{l}</button>)}
+        </div>
+        <label className="label" htmlFor="sclub">Tu club</label>
+        <input id="sclub" placeholder="Ej: Boca, Independiente de Pico…" maxLength={60} value={f.club} onChange={e => setF({ ...f, club: e.target.value })} style={{ marginBottom: 14 }} />
+        <label className="label" htmlFor="sprov">Provincia</label>
+        <select id="sprov" value={f.province} onChange={e => setF({ ...f, province: e.target.value })} style={{ marginBottom: 14, width: '100%' }}>
+          <option value="">Elegí…</option>
+          {d.provinces.map(p => <option key={p} value={p}>{p}</option>)}
+        </select>
+        <label className="row small" style={{ gap: 10, alignItems: 'flex-start', marginBottom: 16, fontWeight: 600 }}>
+          <input type="checkbox" checked={f.email_ok} onChange={e => setF({ ...f, email_ok: e.target.checked })} style={{ width: 20, height: 20, flexShrink: 0 }} />
+          <span>Quiero recibir por mail el desafío nuevo de cada semana (lo podés cancelar cuando quieras).</span>
+        </label>
+      </>}
+      <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={() => save(false)}>Listo</button>
+      <button className="btn ghost sm" style={{ width: '100%', marginTop: 10 }} disabled={busy} onClick={() => save(true)}>Saltear</button>
+    </Sheet>
+  )
+}
+
+export async function report(kind, id) {
+  if (!confirm('¿Reportar este contenido como ofensivo o inapropiado?')) return
+  try { await api('community', { method: 'POST', body: { action: 'report', kind, id, vkey } }); toast('Gracias, lo vamos a revisar') } catch (e) { toast(e.message) }
 }

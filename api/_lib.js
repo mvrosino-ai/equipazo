@@ -29,6 +29,13 @@ const SCHEMA = [
     id bigserial primary key, ts timestamptz not null default now(), vkey text, user_id text, name text not null, props jsonb)`,
   `create index if not exists events_ts on events (ts)`,
   `create index if not exists events_name_ts on events (name, ts)`,
+  `create table if not exists profiles (
+    user_id text primary key, sport text, club text, province text, age text, email_ok boolean not null default false,
+    welcomed boolean not null default false, skipped boolean not null default false, created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
+  `create table if not exists reports (
+    id bigserial primary key, kind text not null, target text not null, reporter text not null, reason text, created_at timestamptz not null default now(),
+    unique (kind, target, reporter))`,
+  `alter table challenge_entries add column if not exists hidden boolean not null default false`,
   `create table if not exists leagues (
     id text primary key, owner_id text not null, name text not null, sport text not null, created_at timestamptz not null default now())`,
   `create table if not exists league_members (

@@ -11,7 +11,7 @@ export function dayNumber(d = new Date()) {
   const ar = new Date(d.getTime() - 3 * 3600e3) // hora argentina
   return Math.floor(Date.UTC(ar.getUTCFullYear(), ar.getUTCMonth(), ar.getUTCDate()) / 864e5) - 20793 // #1 = 7/12/2026
 }
-const hash = n => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; return x ^ (x >>> 13) }
+const hash = n => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; return (x ^ (x >>> 13)) >>> 0 }
 
 // candidatos: jugadores conocidos con datos completos
 export function dailyPool(all) {
